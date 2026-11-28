@@ -2,7 +2,7 @@
 name: create-playbook
 description: 将已有实践整理成可复用流程、为新需求设计流程，或维护已有 playbook 时使用。日常执行已有流程时沿用该流程。
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # 创建流程
@@ -48,7 +48,7 @@ metadata:
 - 新信息、失败或目标变化如何影响剩余工作及已有结果。
 - 什么结果结束这类工作，暂停后接续需要保留什么。
 
-专业方法保留在相应 Skill 中，项目事实保留在权威材料中。按名称引用 Skill 并说明读取条件。例如，建立或修改验证方法时读取 `create-verification`，执行已有方法时遵循其说明。实际设计问题需要原型或类型设计时，使用 `prototype` 或 `type-driven-design`。用户显式请求状态建模、交错检查或模型维护时，使用 `statechart`。
+专业方法保留在相应 Skill 中，项目事实保留在权威材料中。按名称引用 Skill 并说明读取条件。例如，建立或修改验证方法时读取 `create-verification`，执行已有方法时遵循其说明。实际设计问题需要原型或类型设计时，使用 `prototype` 或 `type-driven-design`。用户显式请求状态建模、交错检查或模型维护时，可使用已安装的实验性 Skill `statechart`。
 
 ## 编写流程
 

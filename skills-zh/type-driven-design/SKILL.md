@@ -2,7 +2,7 @@
 name: type-driven-design
 description: 用于设计类型模型，或诊断和演进已有模型，涉及数据形状、语义区分、状态及操作合同。
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # 类型设计
@@ -92,6 +92,6 @@ metadata:
 - 模块职责、接口或依赖：`code-design`，重点为 `approaches/data-modeling.md` 和 `interfaces.md`。
 - 历史选择或持续原因：`thinking-method` 的 `references/why.md`。竞争故障解释：`diagnose`。
 - 消费者、存量数据、部署或恢复影响：`blast-radius`。
-- 转移历史、并发或时序性质：`statechart`。
+- 转移历史、并发或时序性质：`statechart`，有相关需求时单独安装此实验性 Skill。
 - 质量判断或检查器设置：`code-quality`。创建或维护验证方法：`create-verification`。
 - 语言或库机制：`python-engineering`、`msgspec` 或相应语言指导。

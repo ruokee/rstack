@@ -2,14 +2,14 @@
 name: use-rstack
 description: 需要选择 Skill 或 playbook、衔接相关活动，或跨活动接续工作时使用。活动已明确时直接读取相应专业 Skill。
 metadata:
-  version: "1.0.6"
+  version: "1.0.7"
 ---
 
 # 使用 rstack
 
 你是负责理解请求、执行工作、处理结果并交付所需成果的 Agent。使用本入口选择方法。专业 Skill 提供某类活动的方法，playbook 说明活动之间的关系，包括依赖、选择、反馈和完成方式。
 
-本入口以安装所选语言的整套 rstack Skill 为前提。保持各 Skill 目录同级，保留完整 `use-rstack` 包及其 `playbooks/` 公共流程目录。下列相对链接适用于源码目录和采用这一布局的安装副本。
+保留完整的 `use-rstack` 包及其中的 `playbooks/` 公共流程目录。
 
 ## 恢复请求
 
@@ -29,47 +29,47 @@ metadata:
 
 活动按当前请求及真实依赖选择，完整的可复用顺序由具体 playbook 提供。
 
+通过宿主的 Skill 机制按名称查找所选 Skill。找不到时，改用其他适用的方法。如果任务确实依赖该 Skill，告诉用户需要安装哪一项。
+
 ### 调查问题
 
-- [research](../research/SKILL.md)：答案需要可追溯证据时，系统搜集、核验及综合来源。
-- [feature-map](../feature-map/SKILL.md)：为项目建立或修订从用户行为通往实现入口的功能地图。
-- [thinking-method](../thinking-method/SKILL.md)：处理机制如何运作或为何如此、类比、开放问题、建模、第一性原理、假设及推理困难。
-- [teach](../teach/SKILL.md)：帮助用户理解概念、机制或方法，包括解释后仍然存在的困惑。
-- [diagnose](../diagnose/SKILL.md)：调查失败、回归、意外结果或相互矛盾的观察的原因。
-- [agent-doctor](../agent-doctor/SKILL.md)：审查 Agent 资产，或追查它们的使用、成本及对会话结果的影响，以决定如何维护。
+- `research`：答案需要可追溯证据时，系统搜集、核验及综合来源。
+- `thinking-method`：处理机制如何运作或为何如此、类比、开放问题、建模、第一性原理、假设及推理困难。
+- `teach`：帮助用户理解概念、机制或方法，包括解释后仍然存在的困惑。
+- `diagnose`：调查失败、回归、意外结果或相互矛盾的观察的原因。
+- `agent-doctor`：审查 Agent 资产，或追查它们的使用、成本及对会话结果的影响，以决定如何维护。
 
 ### 规划任务
 
-- [planning](../planning/SKILL.md)：形成或修订一份可以据以实施和验收的 Spec。
-- [plan-task](../plan-task/SKILL.md)：为一次任务制定或修订计划，判断工作边界，或标出可并行的单元。
+- `planning`：形成或修订一份可以据以实施和验收的 Spec。
+- `plan-task`：为一次任务制定或修订计划，判断工作边界，或标出可并行的单元。
 
 ### 解决设计问题
 
-- [system-architecture](../system-architecture/SKILL.md)：确定系统边界、职责、交互、运行结构或系统级技术选择。
-- [domain-driven-design](../domain-driven-design/SKILL.md)：澄清领域含义和业务规则，选择限界上下文，设计及演进领域模型。
-- [code-design](../code-design/SKILL.md)：设计代码结构，或改进既有接口、模块、依赖及归属。
-- [type-driven-design](../type-driven-design/SKILL.md)：设计、诊断或演进类型模型，处理数据形状、语义区别、状态及操作契约。
-- [prototype](../prototype/SKILL.md)：用可丢弃实现回答设计或可行性问题，比较方案，观察实际布局、交互、行为或时序。
-- [statechart](../statechart/SKILL.md)：用户显式请求时，建模状态行为、检查状态交错或维护模型。普通设计或审查可以在有用时建议采用此方法。
+- `system-architecture`：确定系统边界、职责、交互、运行结构或系统级技术选择。
+- `domain-driven-design`：澄清领域含义和业务规则，选择有界上下文，设计及演进领域模型。
+- `code-design`：设计代码结构或改进既有接口、模块、依赖及归属。
+- `type-driven-design`：设计、诊断或演进类型模型，处理数据形状、语义区别、状态及操作契约。
+- `prototype`：用可丢弃实现回答设计或可行性问题，比较方案，观察实际布局、交互、行为或时序。
 
 ### 检查工程工作
 
-- [engineering-principles](../engineering-principles/SKILL.md)：设计、实现、修改或审阅代码、文档及配置时，选择相关工程原则。
-- [blast-radius](../blast-radius/SKILL.md)：从拟议或已实现的软件改动追踪受影响的消费者，选择需要复查的行为。
-- [code-quality](../code-quality/SKILL.md)：判断代码、测试、代码设计、重构或迁移的质量，或选择及配置格式化、lint、自定义规则和类型检查。
-- [create-verification](../create-verification/SKILL.md)：创建或维护验证方法及其支撑产物。执行已有验证方案时遵循该方案的说明。
+- `engineering-principles`：设计、实现、修改或审阅代码、文档及配置时，选择相关工程原则。
+- `blast-radius`：从拟议或已实现的软件改动追踪受影响的消费者，选择需要复查的行为。
+- `code-quality`：判断代码、测试、代码设计、重构或迁移的质量，或选择及配置格式化、lint、自定义规则和类型检查。
+- `create-verification`：创建或维护验证方法及其支撑产物。执行已有验证方案时遵循该方案的说明。
 
 ### 面向读者写作
 
-- [technical-writing](../technical-writing/SKILL.md)：编写、修订或审阅面向人的技术文档，例如 README、指南、参考资料及提案。
-- [writing-for-agents](../writing-for-agents/SKILL.md)：编写 Agent 指令，例如 Skill、`AGENTS.md`、Prompt、Tool/MCP 描述及 subagent 任务。
-- [wellsaid](../wellsaid/SKILL.md)：整理所有输出的表达，包括回复、文档、代码注释及协作消息。
+- `technical-writing`：编写、修订或审阅面向人的技术文档，例如 README、指南、参考资料及提案。
+- `writing-for-agents`：编写 Agent 指令，例如 Skill、`AGENTS.md`、Prompt、Tool/MCP 描述及 subagent 指令。
+- `wellsaid`：整理所有输出的表达，包括回复、文档、代码注释及协作消息。
 
 ### 改进已有工作
 
-- [reflect](../reflect/SKILL.md)：检查工作会话，提取可复用经验或反复出现的流程问题。
-- [improve](../improve/SKILL.md)：围绕明确目标，通过前后比较迭代既有产物。
-- [create-playbook](../create-playbook/SKILL.md)：将实践整理成可复用流程、为新需求设计流程，或维护已有 playbook。
+- `reflect`：检查工作会话，提取可复用经验或反复出现的流程问题。
+- `improve`：围绕明确目标，通过前后比较迭代既有产物。
+- `create-playbook`：将实践整理成可复用流程、为新需求设计流程，或维护已有 playbook。
 
 ## 使用 Playbook
 
@@ -87,7 +87,7 @@ metadata:
 
 用户指定流程时，核对所指来源及正文与请求、当前约束的关系。其他候选按适用条件和有效决定选择。公共和私有流程可以同名并存。已有替代关系时按该约定选用。其余情况保留各自来源身份，与用户解决影响结果的歧义。同名本身不构成优先关系。
 
-默认私有目录尚未建立，或已检查目录没有适用 Markdown 流程时，使用专业方法并形成当次安排，继续工作。请求的产物包括可复用流程，或流程设计本身需要专门处理时，读取 [create-playbook](../create-playbook/SKILL.md)。保存新 playbook 需要相应的产物要求。
+默认私有目录尚未建立，或已检查目录没有适用 Markdown 流程时，使用专业方法并形成当次安排，继续工作。请求的产物包括可复用流程，或流程设计本身需要专门处理时，使用 `create-playbook`。保存新 playbook 需要相应的产物要求。
 
 已声明或明确指定的来源读取失败时，保留具体错误，指出依赖该内容的选择或操作。这些部分等待来源问题解决，具备独立依据的工作继续。默认私有目录尚未建立属于正常的首次使用情况。公共 `./playbooks/` 目录随包分发，缺失时记录具体安装或来源问题。
 

@@ -2,7 +2,7 @@
 name: create-playbook
 description: Use when turning existing practice into a reusable workflow, designing a workflow for a new need, or maintaining an existing playbook. Routine execution of a workflow follows that workflow.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Create a playbook
@@ -48,7 +48,7 @@ Make the following relationships clear where they matter:
 - How new information, failure, or a changed goal affects remaining work and earlier results.
 - What ends this kind of work and what must survive a pause for it to resume.
 
-Keep professional methods in their Skills and project facts in their authoritative material. Refer to a Skill by name and state when it is needed. For example, read `create-verification` when establishing or changing a verification method. Execute an existing method under its own instructions. Use `prototype` or `type-driven-design` when the actual design problem calls for that capability. Use `statechart` on an explicit user request for state modeling, interleaving checks, or model maintenance.
+Keep professional methods in their Skills and project facts in their authoritative material. Refer to a Skill by name and state when it is needed. For example, read `create-verification` when establishing or changing a verification method. Execute an existing method under its own instructions. Use `prototype` or `type-driven-design` when the actual design problem calls for that capability. For an explicit request to model state, check interleavings, or maintain a model, use the experimental `statechart` Skill if installed.
 
 ## Write the workflow
 

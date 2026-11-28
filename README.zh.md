@@ -14,7 +14,7 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 ## Skills
 
-英文 Skill 位于 `./skills/`，中文 Skill 位于 `./skills-zh/`。
+正式 Skill 推荐按需安装。英文版位于 `./skills/`，中文版位于 `./skills-zh/`。
 
 ### 通用
 
@@ -56,14 +56,16 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 ### 实验性 Skill
 
-- [feature-map](./skills-zh/feature-map/SKILL.md)：建立和维护项目功能地图，从用户用语查到功能入口及实现位置，供规划、实现和验证时定位现有行为。
-- [statechart](./skills-zh/statechart/SKILL.md)：建模状态行为，表达安全性和进展性质，绘制读者视角的状态图，将检查对应到实际实现。按问题选择轻量推演或完整的 TLA+/TLC 示例，由用户显式请求调用。
+仅在任务确实需要时安装实验性 Skill。英文版位于 `./experimental/skills/`，中文版位于 `./experimental/skills-zh/`。
+
+- [feature-map](./experimental/skills-zh/feature-map/SKILL.md)：建立和维护项目功能地图，从用户用语查到功能入口及实现位置，供规划、实现和验证时定位现有行为。
+- [statechart](./experimental/skills-zh/statechart/SKILL.md)：建模状态行为，表达安全性和进展性质，绘制读者视角的状态图，将检查对应到实际实现。按问题选择轻量推演或完整的 TLA+/TLC 示例，由用户显式请求调用。
 
 ## 使用
 
 Agent 需要选择专业 Skill 或 playbook、衔接活动或接续工作时，使用 [use-rstack](./skills-zh/use-rstack/SKILL.md)。活动已经明确时，直接读取相应的专业 Skill。
 
-使用 `use-rstack` 前，安装所选语言目录中的整套 Skill。保持各 Skill 目录同级，保留完整 `use-rstack` 包及其 `playbooks/` 子目录。入口链接其余全部 Skill，并说明各自的读取条件。
+`use-rstack` 可以单独安装。安装时保留其 `playbooks/` 子目录。入口按名称列出专业 Skill，并说明何时使用。
 
 ### Playbooks
 

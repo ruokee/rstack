@@ -14,7 +14,7 @@ Skill categories, invocation choices, and personal or project adaptation are dev
 
 ## Skills
 
-English Skills are in `./skills/`, and Chinese Skills are in `./skills-zh/`.
+Install recommended Skills as needed. English versions are in `./skills/`, and Chinese versions are in `./skills-zh/`.
 
 ### General
 
@@ -56,14 +56,16 @@ English Skills are in `./skills/`, and Chinese Skills are in `./skills-zh/`.
 
 ### Experimental skills
 
-- [feature-map](./skills/feature-map/SKILL.md): Build and maintain a project index from user-visible features to their entry points and implementation. Use the map to locate existing behavior during planning, implementation, and verification.
-- [statechart](./skills/statechart/SKILL.md): Model stateful behavior, express safety and progress properties, draw reader-facing statecharts, and connect checks to implementation. Use a lightweight walkthrough or the complete TLA+/TLC example according to the question. Invoked on an explicit user request.
+Install an experimental Skill only when a task calls for it. English versions are in `./experimental/skills/`, and Chinese versions are in `./experimental/skills-zh/`.
+
+- [feature-map](./experimental/skills/feature-map/SKILL.md): Build and maintain a project index from user-visible features to their entry points and implementation. Use the map to locate existing behavior during planning, implementation, and verification.
+- [statechart](./experimental/skills/statechart/SKILL.md): Model stateful behavior, express safety and progress properties, draw reader-facing statecharts, and connect checks to implementation. Use a lightweight walkthrough or the complete TLA+/TLC example according to the question. Invoked on an explicit user request.
 
 ## Usage
 
 Use [use-rstack](./skills/use-rstack/SKILL.md) when the Agent needs to choose a specialist Skill or a playbook, connect activities, or resume work. When the activity is already clear, read the relevant specialist Skill directly.
 
-To use `use-rstack`, install the complete Skill set from the chosen language directory. Keep the Skill directories as siblings and preserve the whole `use-rstack` package, including `playbooks/`. Its navigation links to every other Skill and explains when to read it.
+You can install `use-rstack` on its own. Keep its `playbooks/` subdirectory with it. Its navigation names specialist Skills and explains when to use them.
 
 ### Playbooks
 

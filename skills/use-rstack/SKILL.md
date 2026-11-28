@@ -2,14 +2,14 @@
 name: use-rstack
 description: Use when choosing a Skill or playbook, connecting activities, or resuming work across activities. Read the relevant specialist Skill directly when the activity is already clear.
 metadata:
-  version: "1.0.6"
+  version: "1.0.7"
 ---
 
 # Use rstack
 
 You are the Agent responsible for understanding the request, doing the work, responding to results, and delivering the requested outcome. Use this entry to choose methods. A specialist Skill provides methods for an activity. A playbook describes how activities relate, including dependencies, choices, feedback, and completion.
 
-This entry assumes the complete rstack Skill set for the chosen language is installed. Keep the Skill directories as siblings and preserve the whole `use-rstack` package, including its `playbooks/` public workflow directory. The relative links below work in both the source tree and that installed layout.
+Keep the whole `use-rstack` package, including its `playbooks/` public workflow directory.
 
 ## Recover the request
 
@@ -29,47 +29,47 @@ Check whether the existing method still fits the request and current conditions.
 
 Select activities for the current request and its real dependencies. A specific playbook supplies a complete reusable sequence.
 
+Look up the named Skill through the host's Skill mechanism. If it is unavailable, use another suitable method. If the task requires that Skill, tell the user which one to install.
+
 ### Investigate a question
 
-- [research](../research/SKILL.md): Gather, check, and synthesize sources systematically when the answer needs traceable evidence.
-- [feature-map](../feature-map/SKILL.md): Create or update a project map from user-visible behavior to implementation entry points.
-- [thinking-method](../thinking-method/SKILL.md): Work through how or why a mechanism works, an analogy, an open question, a model, first principles, hypotheses, or a reasoning difficulty.
-- [teach](../teach/SKILL.md): Help the user understand a concept, mechanism, or method, including confusion that remains after an explanation.
-- [diagnose](../diagnose/SKILL.md): Investigate the cause of a failure, regression, unexpected result, or conflicting observation.
-- [agent-doctor](../agent-doctor/SKILL.md): Review Agent assets or investigate their use, cost, or contribution to a session outcome when deciding what to maintain.
+- `research`: Gather, check, and synthesize sources systematically when the answer needs traceable evidence.
+- `thinking-method`: Work through how or why a mechanism works, an analogy, an open question, a model, first principles, hypotheses, or a reasoning difficulty.
+- `teach`: Help the user understand a concept, mechanism, or method, including confusion that remains after an explanation.
+- `diagnose`: Investigate the cause of a failure, regression, unexpected result, or conflicting observation.
+- `agent-doctor`: Review Agent assets or investigate their use, cost, or contribution to a session outcome when deciding what to maintain.
 
 ### Plan a task
 
-- [planning](../planning/SKILL.md): Form or revise a Spec that someone can implement and check.
-- [plan-task](../plan-task/SKILL.md): Create or revise a plan for one task, judge a work boundary, or identify units that can run in parallel.
+- `planning`: Form or revise a Spec that someone can implement and check.
+- `plan-task`: Create or revise a plan for one task, judge a work boundary, or identify units that can run in parallel.
 
 ### Resolve a design question
 
-- [system-architecture](../system-architecture/SKILL.md): Decide system boundaries, responsibilities, interactions, operating structure, or system-level technology choices.
-- [domain-driven-design](../domain-driven-design/SKILL.md): Clarify domain meanings and business rules, choose bounded contexts, or design and evolve domain models.
-- [code-design](../code-design/SKILL.md): Design code structure or improve existing interfaces, modules, dependencies, and ownership.
-- [type-driven-design](../type-driven-design/SKILL.md): Design, diagnose, or evolve type models for data shapes, semantic distinctions, states, and operation contracts.
-- [prototype](../prototype/SKILL.md): Answer a design or feasibility question with a disposable implementation that compares alternatives or exposes actual layout, interaction, behavior, or timing.
-- [statechart](../statechart/SKILL.md): Model stateful behavior, check state interleavings, or maintain a model on an explicit user request. Ordinary design or review can suggest this method when useful.
+- `system-architecture`: Decide system boundaries, responsibilities, interactions, operating structure, or system-level technology choices.
+- `domain-driven-design`: Clarify domain meanings and business rules, choose bounded contexts, or design and evolve domain models.
+- `code-design`: Design code structure or improve existing interfaces, modules, dependencies, and ownership.
+- `type-driven-design`: Design, diagnose, or evolve type models for data shapes, semantic distinctions, states, and operation contracts.
+- `prototype`: Answer a design or feasibility question with a disposable implementation that compares alternatives or exposes actual layout, interaction, behavior, or timing.
 
 ### Check engineering work
 
-- [engineering-principles](../engineering-principles/SKILL.md): Select relevant principles while designing, implementing, changing, or reviewing code, documentation, or configuration.
-- [blast-radius](../blast-radius/SKILL.md): Trace a proposed or implemented software change to affected consumers and choose behaviors to recheck.
-- [code-quality](../code-quality/SKILL.md): Judge code, tests, code designs, refactoring, or migrations, or select and configure formatting, lint, custom rules, and type checking.
-- [create-verification](../create-verification/SKILL.md): Create or maintain a verification method and its supporting artifacts. Execute an existing verification plan under that plan's instructions.
+- `engineering-principles`: Select relevant principles while designing, implementing, changing, or reviewing code, documentation, or configuration.
+- `blast-radius`: Trace a proposed or implemented software change to affected consumers and choose behaviors to recheck.
+- `code-quality`: Judge code, tests, code designs, refactoring, or migrations, or select and configure formatting, lint, custom rules, and type checking.
+- `create-verification`: Create or maintain a verification method and its supporting artifacts. Execute an existing verification plan under that plan's instructions.
 
 ### Write for the reader
 
-- [technical-writing](../technical-writing/SKILL.md): Write, revise, or review human-facing technical documents such as READMEs, guides, references, and proposals.
-- [writing-for-agents](../writing-for-agents/SKILL.md): Write Agent instructions such as Skills, `AGENTS.md`, prompts, tool/MCP descriptions, and subagent assignments.
-- [wellsaid](../wellsaid/SKILL.md): Clean up expression in all output, including replies, documents, code comments, and collaboration messages.
+- `technical-writing`: Write, revise, or review human-facing technical documents such as READMEs, guides, references, and proposals.
+- `writing-for-agents`: Write Agent instructions such as Skills, `AGENTS.md`, prompts, tool/MCP descriptions, and subagent assignments.
+- `wellsaid`: Clean up expression in all output, including replies, documents, code comments, and collaboration messages.
 
 ### Improve existing work
 
-- [reflect](../reflect/SKILL.md): Examine work sessions for reusable lessons or recurring workflow problems.
-- [improve](../improve/SKILL.md): Iterate on an existing artifact against a clear goal through before-and-after comparison.
-- [create-playbook](../create-playbook/SKILL.md): Turn practice into a reusable workflow, design one for a new need, or maintain an existing playbook.
+- `reflect`: Examine work sessions for reusable lessons or recurring workflow problems.
+- `improve`: Iterate on an existing artifact against a clear goal through before-and-after comparison.
+- `create-playbook`: Turn practice into a reusable workflow, design one for a new need, or maintain an existing playbook.
 
 ## Use a playbook
 
@@ -87,7 +87,7 @@ Keep the name, maintaining source, body path, and applicability distinct. Public
 
 If the user specified a workflow, check that specific source and body against the request and current constraints. For other candidates, choose by applicability and effective decisions. Public and private workflows may coexist under the same name. Use an established replacement relationship when one exists. Otherwise keep the source identities separate and resolve a material ambiguity with the user. Matching names alone establish no precedence.
 
-When a default private directory has not been created, or the checked directories contain no applicable Markdown workflow, continue with specialist methods and an arrangement for this request. Read [create-playbook](../create-playbook/SKILL.md) when the requested result includes a reusable workflow or when workflow design itself needs focused work. Saving a new playbook needs a corresponding output requirement.
+When a default private directory has not been created, or the checked directories contain no applicable Markdown workflow, continue with specialist methods and an arrangement for this request. Use `create-playbook` when the requested result includes a reusable workflow or when workflow design itself needs focused work. Saving a new playbook needs a corresponding output requirement.
 
 If a declared or explicitly supplied source fails to load, retain the concrete error and identify the choices or actions that depend on it. Pause those dependent parts until the source problem is resolved. Continue work that has sufficient independent grounds. An absent default private directory is an ordinary first-use condition. The public `./playbooks/` directory ships with this package; if it is missing, record the installation or source problem.
 
