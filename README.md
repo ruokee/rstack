@@ -61,6 +61,7 @@ Install an experimental Skill only when a task calls for it. English versions ar
 - [feature-map](./experimental/skills/feature-map/SKILL.md): Build and maintain a project index from user-visible features to their entry points and implementation. Use the map to locate existing behavior during planning, implementation, and verification.
 - [grilling](./experimental/skills/grilling/SKILL.md): Use it to turn a rough idea or an existing plan into a specification you can act on. It checks available evidence, asks focused questions in rounds, and records decisions and open questions.
 - [msgspec](./experimental/skills/msgspec/SKILL.md): Define structs and configure their fields and options. Validate data against types and constraints, convert inputs to a target type, and encode or decode data. Covers tagged unions and custom hooks.
+- [python-engineering](./experimental/skills/python-engineering/SKILL.md): Use it to review a Python project's dependency management, type checking, or testing practices. It also helps compare approaches when setting project conventions.
 - [statechart](./experimental/skills/statechart/SKILL.md): Model stateful behavior, express safety and progress properties, draw reader-facing statecharts, and connect checks to implementation. Use a lightweight walkthrough or the complete TLA+/TLC example according to the question. Invoked on an explicit user request.
 
 ## Usage
