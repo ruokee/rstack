@@ -59,6 +59,7 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 仅在任务确实需要时安装实验性 Skill。英文版位于 `./experimental/skills/`，中文版位于 `./experimental/skills-zh/`。
 
 - [feature-map](./experimental/skills-zh/feature-map/SKILL.md)：建立和维护项目功能地图，从用户用语查到功能入口及实现位置，供规划、实现和验证时定位现有行为。
+- [msgspec](./experimental/skills-zh/msgspec/SKILL.md)：定义结构体，配置字段和选项。按类型和约束验证数据，将输入转换为指定类型，并处理编码与解码。也介绍标签联合和自定义钩子的用法。
 - [statechart](./experimental/skills-zh/statechart/SKILL.md)：建模状态行为，表达安全性和进展性质，绘制读者视角的状态图，将检查对应到实际实现。按问题选择轻量推演或完整的 TLA+/TLC 示例，由用户显式请求调用。
 
 ## 使用
