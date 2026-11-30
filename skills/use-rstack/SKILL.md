@@ -2,7 +2,7 @@
 name: use-rstack
 description: Use when choosing a Skill or playbook, connecting activities, or resuming work across activities. Read the relevant specialist Skill directly when the activity is already clear.
 metadata:
-  version: "1.0.7"
+  version: "1.0.8"
 ---
 
 # Use rstack
@@ -41,7 +41,7 @@ Look up the named Skill through the host's Skill mechanism. If it is unavailable
 
 ### Plan a task
 
-- `planning`: Form or revise a Spec that someone can implement and check.
+- `write-spec`: Write or revise a task Spec for someone to implement and verify, using the decisions and materials from planning.
 - `plan-task`: Create or revise a plan for one task, judge a work boundary, or identify units that can run in parallel.
 
 ### Resolve a design question

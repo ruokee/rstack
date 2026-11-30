@@ -2,7 +2,7 @@
 name: use-rstack
 description: 需要选择 Skill 或 playbook、衔接相关活动，或跨活动接续工作时使用。活动已明确时直接读取相应专业 Skill。
 metadata:
-  version: "1.0.7"
+  version: "1.0.8"
 ---
 
 # 使用 rstack
@@ -41,7 +41,7 @@ metadata:
 
 ### 规划任务
 
-- `planning`：形成或修订一份可以据以实施和验收的 Spec。
+- `write-spec`：根据规划中形成的决定和材料，编写或修订供实施和验收使用的任务 Spec。
 - `plan-task`：为一次任务制定或修订计划，判断工作边界，或标出可并行的单元。
 
 ### 解决设计问题
