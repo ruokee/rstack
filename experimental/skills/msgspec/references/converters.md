@@ -4,7 +4,7 @@ This guide covers msgspec's converter system for handling custom types and type 
 
 ## Overview
 
-[msgspec Converters Documentation](https://jcristharif.com/msgspec/converters.html)
+[msgspec Converters Documentation](https://msgspec.dev/converters)
 
 **Note.** msgspec natively supports many standard library types, including datetime, date, UUID, Decimal, and Enum, without custom hooks. Converters are mainly for types msgspec does not natively support, such as `pathlib.Path`, third-party library types such as ORM models, and custom classes.
 
@@ -590,5 +590,5 @@ print(encoded.decode())
 
 ## Reference resources
 
-- [msgspec converter documentation](https://jcristharif.com/msgspec/converters.html)
+- [msgspec converter documentation](https://msgspec.dev/converters)
 - [supported-types.md](./supported-types.md): List of natively supported types

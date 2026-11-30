@@ -339,7 +339,7 @@ msgspec 支持类型联合，但有一些限制。这些限制是为了在解码
 - 联合类型最多只能包含一个未添加 `tag` 标记的 `Struct` 类型。包含多个 `Struct` 类型的联合只能通过标签联合来支持
 - 不支持包含自定义类型的联合，除了可选类型（例如 `Optional[CustomType]`）
 
-**扩展阅读。**[msgspec 联合类型和可选类型详解](https://jcristharif.com/msgspec/supported-types.html#union-optional)
+**扩展阅读。**[msgspec 联合类型和可选类型详解](https://msgspec.dev/supported-types#union-optional)
 
 ## 嵌套结构体
 
@@ -450,7 +450,7 @@ print(cfg)  # Config(host='localhost')（省略了默认值的 port 和 debug）
 
 ## 类型验证
 
-[msgspec 类型验证文档](https://jcristharif.com/msgspec/structs.html#type-validation)
+[msgspec 类型验证文档](https://msgspec.dev/structs#type-validation)
 
 与某些其他库不同，直接构造 `msgspec.Struct` 不会检查类型注解。msgspec 会在类型化解码或 `msgspec.convert` 过程中检查类型。
 

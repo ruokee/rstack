@@ -4,7 +4,7 @@
 
 ## 约束
 
-[msgspec Constraints Documentation](https://jcristharif.com/msgspec/constraints.html)
+[msgspec Constraints Documentation](https://msgspec.dev/constraints)
 
 msgspec 支持对字段值进行约束验证：
 
@@ -280,6 +280,6 @@ def test_invalid_user(payload):
 
 ## 参考资源
 
-- [msgspec 约束文档](https://jcristharif.com/msgspec/constraints.html)
-- [msgspec 验证错误处理](https://jcristharif.com/msgspec/api.html#msgspec.ValidationError)
-- [msgspec Structs 验证机制](https://jcristharif.com/msgspec/structs.html#type-validation)
+- [msgspec 约束文档](https://msgspec.dev/constraints)
+- [msgspec 验证错误处理](https://msgspec.dev/api#msgspec.ValidationError)
+- [msgspec Structs 验证机制](https://msgspec.dev/structs#type-validation)

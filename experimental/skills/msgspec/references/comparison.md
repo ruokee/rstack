@@ -18,11 +18,11 @@ msgspec can encode and decode dataclass instances, but `msgspec.Struct` offers m
 
 ## Performance comparisons
 
-Use the [official benchmarks](https://jcristharif.com/msgspec/benchmarks.html) as a reproducible starting point. Re-run a representative workload before making a project decision. Record at least the library versions, Python version, schema, payload size, protocol, validation target, and whether encoder or decoder instances are reused.
+Use the [official benchmarks](https://msgspec.dev/benchmarks) as a reproducible starting point. Re-run a representative workload before making a project decision. Record at least the library versions, Python version, schema, payload size, protocol, validation target, and whether encoder or decoder instances are reused.
 
 ## References
 
-- [msgspec benchmarks](https://jcristharif.com/msgspec/benchmarks.html)
-- [msgspec documentation](https://jcristharif.com/msgspec/)
+- [msgspec benchmarks](https://msgspec.dev/benchmarks)
+- [msgspec documentation](https://msgspec.dev/)
 - [Pydantic documentation](https://docs.pydantic.dev/)
 - [Python dataclasses documentation](https://docs.python.org/3/library/dataclasses.html)

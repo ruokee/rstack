@@ -4,7 +4,7 @@ This document provides detailed guidance on msgspec's serialization capabilities
 
 ## Overview
 
-[msgspec Serialization Documentation](https://jcristharif.com/msgspec/usage.html)
+[msgspec Serialization Documentation](https://msgspec.dev/usage)
 
 msgspec supports multiple serialization protocols:
 
@@ -268,7 +268,7 @@ msgspec.toml.encode(data)
 
 ## Reference resources
 
-- [msgspec Official Documentation](https://jcristharif.com/msgspec/)
-- [msgspec Usage Guide](https://jcristharif.com/msgspec/usage.html)
+- [msgspec Official Documentation](https://msgspec.dev/)
+- [msgspec Usage Guide](https://msgspec.dev/usage)
 - [Supported Types](./supported-types.md)
 - [Converters Guide](./converters.md)

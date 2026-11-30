@@ -4,7 +4,7 @@
 
 ## 概述
 
-[msgspec Converters Documentation](https://jcristharif.com/msgspec/converters.html)
+[msgspec Converters Documentation](https://msgspec.dev/converters)
 
 **重要说明。**msgspec 原生支持许多标准库类型（datetime, date, UUID, Decimal, Enum 等），这些类型无需自定义钩子。转换器主要用于处理 msgspec 不原生支持的类型，如 `pathlib.Path`、第三方库类型（ORM 模型）、自定义类等。
 
@@ -499,5 +499,5 @@ def dec_hook(type, obj):
 
 ## 参考资源
 
-- [msgspec 官方文档：Converters](https://jcristharif.com/msgspec/converters.html)
+- [msgspec 官方文档：Converters](https://msgspec.dev/converters)
 - [supported-types.md](./supported-types.md)：msgspec 原生支持的类型列表

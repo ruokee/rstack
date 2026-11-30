@@ -223,6 +223,6 @@ for data in (
 
 ## 参考资源
 
-- [msgspec 序列化文档](https://jcristharif.com/msgspec/usage.html)
-- [msgspec 编码器/解码器 API](https://jcristharif.com/msgspec/api.html)
-- [msgspec 性能测试](https://jcristharif.com/msgspec/benchmarks.html)
+- [msgspec 序列化文档](https://msgspec.dev/usage)
+- [msgspec 编码器/解码器 API](https://msgspec.dev/api)
+- [msgspec 性能测试](https://msgspec.dev/benchmarks)

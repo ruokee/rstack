@@ -4,7 +4,7 @@ This guide covers `msgspec.Struct`, a typed data structure designed for serializ
 
 ## Overview
 
-[msgspec Structs documentation](https://jcristharif.com/msgspec/structs.html)
+[msgspec Structs documentation](https://msgspec.dev/structs)
 
 `msgspec.Struct` defines fields through type annotations and supports JSON, MessagePack, YAML, and TOML through msgspec's protocol modules.
 
@@ -559,6 +559,6 @@ See [validation.md](./validation.md) for detailed constraint validation.
 
 ## Reference resources
 
-- [msgspec Struct documentation](https://jcristharif.com/msgspec/structs.html)
+- [msgspec Struct documentation](https://msgspec.dev/structs)
 - [best-practices.md](./best-practices.md): Best-practices guide
 - [validation.md](./validation.md): Validation and constraints guide

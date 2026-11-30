@@ -157,4 +157,4 @@ decoded = decoder.decode(encoded)
 
 ## Reference resources
 
-- [msgspec supported-types documentation](https://jcristharif.com/msgspec/supported-types.html)
+- [msgspec supported-types documentation](https://msgspec.dev/supported-types)

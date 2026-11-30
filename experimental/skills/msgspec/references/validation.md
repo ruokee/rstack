@@ -4,7 +4,7 @@ This guide covers msgspec's validation capabilities using `msgspec.Meta` for dec
 
 ## Overview
 
-[msgspec Validation Documentation](https://jcristharif.com/msgspec/usage.html#schema-validation)
+[msgspec Validation Documentation](https://msgspec.dev/usage#typed-decoding)
 
 msgspec provides automatic validation during deserialization using `msgspec.Meta()`:
 
@@ -538,6 +538,6 @@ def test_invalid_email():
 
 ## Reference resources
 
-- [msgspec validation documentation](https://jcristharif.com/msgspec/usage.html#schema-validation)
+- [msgspec validation documentation](https://msgspec.dev/usage#typed-decoding)
 - [best-practices.md](./best-practices.md): Best practices guide
 - [struct.md](./struct.md): Struct guide

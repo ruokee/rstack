@@ -18,11 +18,11 @@ msgspec 可以编码和解码 dataclass 实例。`msgspec.Struct` 还提供标�
 
 ## 性能比较
 
-以[官方基准测试](https://jcristharif.com/msgspec/benchmarks.html)作为可复现的起点，并用代表真实业务的负载重新测试。至少记录库版本、Python 版本、模式、载荷大小、协议、验证目标，以及是否复用编码器或解码器实例。
+以[官方基准测试](https://msgspec.dev/benchmarks)作为可复现的起点，并用代表真实业务的负载重新测试。至少记录库版本、Python 版本、模式、载荷大小、协议、验证目标，以及是否复用编码器或解码器实例。
 
 ## 参考资料
 
-- [msgspec 基准测试](https://jcristharif.com/msgspec/benchmarks.html)
-- [msgspec 文档](https://jcristharif.com/msgspec/)
+- [msgspec 基准测试](https://msgspec.dev/benchmarks)
+- [msgspec 文档](https://msgspec.dev/)
 - [Pydantic 文档](https://docs.pydantic.dev/)
 - [Python dataclasses 文档](https://docs.python.org/3/library/dataclasses.html)
