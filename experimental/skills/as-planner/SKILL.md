@@ -2,7 +2,7 @@
 name: as-planner
 description: Use when planning a task as the Planner in the Plan phase or revisiting goals, design, or work assignments during implementation.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Task planning
@@ -21,7 +21,7 @@ Plan is the planning phase of a task. As the Planner, you can work with the user
 Read the branch that helps with the judgment in front of you. Several methods can serve one discussion, and you can return to others later. For example, when contact import meets a duplicate email address, first compare stopping the whole batch with skipping one record across three records. While the user considers the trade-off, use `write-spec` to record both expectations and `plan-task` to find the read and duplicate-detection work both options need.
 
 - [Clarify the planning question](./references/discovery.md): when the user has a rough goal or a preferred solution, find out how things work today and what the user wants to change. Check the facts and test the assumptions behind the proposed approach. Bring choices with different consequences back to the user.
-- **Plan how a whole system should work**: when the user gives you a goal and asks you to plan a new system or rethink an existing one, read [Explore system options](./references/explore-system-options.md) first. “Make meeting rooms easier to book” could mean employees reserve rooms directly or reception assigns them. Identifying choices that change how people use the system is part of planning. Borrow the sampling idea from Bayesian optimization to choose the next question worth investigating.
+- [Explore system options](./references/explore-system-options.md): read this branch first when planning how a whole system should work. The user may give you a goal for a new system or ask you to rethink an existing one. “Make meeting rooms easier to book” could mean employees reserve rooms directly or reception assigns them. Identifying choices that change how people use the system is part of planning. Borrow the sampling idea from Bayesian optimization to choose the next question worth investigating.
 - [Refine the design](./references/design.md): use business cases to clarify state ownership and interface promises, and compare approaches under performance, failure, or migration. When deciding whether to keep old behavior, trace the original reason; when reusing a lesson from a previous migration, check which conditions still hold.
 - [Plan guidance material](./references/guidance.md): start from what the reader needs to do and arrange technical documentation, teaching, Agent instructions, or a reusable workflow. Existing material can be improved from a session record.
 - [Arrange implementation](./references/delivery.md): find work that can start, the inputs a handoff needs, and observations that distinguish a correct result. Walking back from one acceptance case can also expose missing design decisions early.
