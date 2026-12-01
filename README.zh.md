@@ -58,11 +58,16 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 仅在任务确实需要时安装实验性 Skill。英文版位于 `./experimental/skills/`，中文版位于 `./experimental/skills-zh/`。
 
+- [as-planner](./experimental/skills-zh/as-planner/SKILL.md)：规划任务，探索系统应当怎样运行，或在交给 Builder 前重新讨论设计取舍。
+- [as-builder](./experimental/skills-zh/as-builder/SKILL.md)：实施已定的交付目标，将冻结候选交给 Evaluator，并根据验收发现修复候选。
+- [as-evaluator](./experimental/skills-zh/as-evaluator/SKILL.md)：依据约定独立验收冻结候选，并复验同一交付目标的修复版。
 - [feature-map](./experimental/skills-zh/feature-map/SKILL.md)：建立和维护项目功能地图，从用户用语查到功能入口及实现位置，供规划、实现和验证时定位现有行为。
 - [grilling](./experimental/skills-zh/grilling/SKILL.md)：想把初步想法或已有方案整理成可执行的规格时，用它核对已有证据、分轮追问，并记录已定事项和待解问题。
 - [msgspec](./experimental/skills-zh/msgspec/SKILL.md)：定义结构体，配置字段和选项。按类型和约束验证数据，将输入转换为指定类型，并处理编码与解码。也介绍标签联合和自定义钩子的用法。
 - [python-engineering](./experimental/skills-zh/python-engineering/SKILL.md)：审查 Python 项目的依赖管理、类型检查或测试方案时使用。制定项目约定时，也可以用它比较不同方案。
 - [statechart](./experimental/skills-zh/statechart/SKILL.md)：建模状态行为，表达安全性和进展性质，绘制读者视角的状态图，将检查对应到实际实现。按问题选择轻量推演或完整的 TLA+/TLC 示例，由用户显式请求调用。
+
+这三个角色 Skill 用 `skill://名称/路径` 引用已安装的 Skill。使用其他寻址方式的宿主时，按名称找到 Skill，再打开其包内路径。
 
 ## 使用
 
