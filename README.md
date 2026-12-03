@@ -58,6 +58,7 @@ Install recommended Skills as needed. English versions are in `./skills/`, and C
 
 Install an experimental Skill only when a task calls for it. English versions are in `./experimental/skills/`, and Chinese versions are in `./experimental/skills-zh/`.
 
+- [agent-instructions](./experimental/skills/agent-instructions/SKILL.md): Write instructions an Agent can find and follow. Choose where a standing rule belongs, when to load a Skill, or how to hand work from one activity to the next in a Playbook.
 - [as-planner](./experimental/skills/as-planner/SKILL.md): Plan a task, explore how a system should work, or revisit a design decision before handing it to the Builder.
 - [as-builder](./experimental/skills/as-builder/SKILL.md): Implement an agreed delivery goal, hand a frozen candidate to the Evaluator, and repair it against acceptance findings.
 - [as-evaluator](./experimental/skills/as-evaluator/SKILL.md): Independently check a frozen candidate against the agreement, then recheck a repair for the same goal.

@@ -58,6 +58,7 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 仅在任务确实需要时安装实验性 Skill。英文版位于 `./experimental/skills/`，中文版位于 `./experimental/skills-zh/`。
 
+- [agent-instructions](./experimental/skills-zh/agent-instructions/SKILL.md)：编写 Agent 能找到并执行的指引。决定长期约定应放在哪里、何时加载 Skill，或怎样在 Playbook 里说明活动之间的交接条件。
 - [as-planner](./experimental/skills-zh/as-planner/SKILL.md)：规划任务，探索系统应当怎样运行，或在交给 Builder 前重新讨论设计取舍。
 - [as-builder](./experimental/skills-zh/as-builder/SKILL.md)：实施已定的交付目标，将冻结候选交给 Evaluator，并根据验收发现修复候选。
 - [as-evaluator](./experimental/skills-zh/as-evaluator/SKILL.md)：依据约定独立验收冻结候选，并复验同一交付目标的修复版。
