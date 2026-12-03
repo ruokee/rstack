@@ -2,7 +2,7 @@
 name: agent-instructions
 description: 创建、修改、裁剪与审计 Skill、AGENTS.md、Prompt、Playbook 等面向 Agent 的指引内容，或指导与纠正 Agent 行为时使用。
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 本文适用于由 Agent 阅读和遵循的指引（Agent Instructions），包括 Skill、`AGENTS.md`、Prompt、Playbook、Tool/MCP 描述、subagent 指令，以及通过引用加载的文档。写指引时，先明确用户希望 Agent 在什么情况下采取什么行动。本文词义遵循 [术语表](./glossary.md)。
@@ -145,8 +145,8 @@ Agent 会根据指针的措辞判断当前任务是否需要读取这份材料�
 
 ## 维护（Maintenance）
 
-- [审计（Audit）](./references/audit.md)：需要检查现有指引的内容或使用情况，判断哪些指引值得保留、合并、修订或移除时读取。
-- [诊断（Diagnosis）](./references/doctor.md)：需要追查 Agent 在一次具体任务中为什么偏离预期时读取。
+- [审计（Audit）](./references/audit.md)：需要检查现有指引是否准确、可用或重复，或要根据实际用量、上下文开销和交付效果决定指引的去留或改法时读取。
+- [诊断（Diagnosis）](./references/doctor.md)：需要解释 Agent 在一次任务中为什么偏离预期、追查多场任务反复返工的原因，或复核一份已有诊断时读取。
 
 ### 修剪（Pruning）
 

@@ -9,7 +9,8 @@
 - **Steering (指导)**: Using instructions to influence how an Agent decides or acts in a given situation. An instruction might bring an overlooked approach to mind or guide the Agent back toward its goal.
 - **Leading Word (引导词)**: A word or phrase that calls up a concept the model learned during pretraining so the Agent can use it to reason and act. For example, "vertical slice" guides the Agent to split work so that each piece delivers a complete user scenario on its own. Reusing the term wherever the concept applies brings the same reasoning to mind.
 - **Pruning (修剪)**: Removing redundant content from instructions while preserving their effect on the Agent's behavior.
-- **Audit (审计)**:
+- **Audit (审计)**: An examination of instructions, their usage, or their effects on tasks that helps the maintainer decide what to keep, merge, revise, or remove.
+- **Diagnosis (诊断)**: An investigation into why an Agent acted differently than expected, or a review of an existing explanation, based on task records.
 - **Bootstrap (自举)**: Starting with limited capabilities and using what each step makes possible to take the next, as when an existing compiler builds its own next version. In this Skill, it means applying the method a set of instructions teaches to the instructions themselves, or using it to review actual work produced by following them.
 - **Skill (技能)**: A package of instructions that an Agent reads on demand to learn how to handle a particular kind of task. Its entry point is `SKILL.md`, and it may also include reference material, scripts, or other resources.
 - **Custom Instructions (自定义指引)**: System prompts and user- or project-level `AGENTS.md` files. This also includes files such as `CLAUDE.md` and `REVIEW.md`.

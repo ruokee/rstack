@@ -2,7 +2,7 @@
 name: agent-instructions
 description: Use when creating, revising, pruning, or auditing instructions for an Agent, such as Skills, AGENTS.md files, Prompts, and Playbooks, or when guiding or correcting Agent behavior.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 Agent Instructions are written for an Agent to read and follow. They include Skills, `AGENTS.md` files, Prompts, Playbooks, Tool and MCP descriptions, subagent instructions, and documents loaded by reference. When writing instructions, first identify what the user wants the Agent to do and under what circumstances. See the [glossary](./glossary.md) for the terms used here.
@@ -145,8 +145,8 @@ If work stops early, report the reason for stopping separately from the progress
 
 ## Maintenance
 
-- [Audit](./references/audit.md): Read when reviewing existing instructions or their usage to decide which to keep, merge, revise, or remove.
-- [Diagnosis](./references/doctor.md): Read when investigating why an Agent acted differently than expected on a specific task.
+- [Audit](./references/audit.md): Read when checking existing instructions for accuracy, usability, or duplication, or when using evidence about usage, context cost, and task outcomes to decide what to keep or change.
+- [Diagnosis](./references/doctor.md): Read when explaining why an Agent acted differently than expected on one task, investigating recurring rework across tasks, or reviewing an existing diagnosis.
 
 ### Pruning
 
