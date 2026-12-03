@@ -2,7 +2,7 @@
 name: agent-instructions
 description: 创建、修改、裁剪与审计 Skill、AGENTS.md、Prompt、Playbook 等面向 Agent 的指引内容，或指导与纠正 Agent 行为时使用。
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 本文适用于由 Agent 阅读和遵循的指引（Agent Instructions），包括 Skill、`AGENTS.md`、Prompt、Playbook、Tool/MCP 描述、subagent 指令，以及通过引用加载的文档。写指引时，先明确用户希望 Agent 在什么情况下采取什么行动。本文词义遵循 [术语表](./glossary.md)。
@@ -13,9 +13,9 @@ metadata:
 
 - [自定义指引（Custom Instructions）](./references/custom-instructions.md)：编写或维护 `AGENTS.md`、系统提示词等自定义指引，或需要判断一条长期约定应放在哪里、何时加载时读取。
 - [技能（Skill）](./references/skill.md)：需要把一种方法做成技能、修改现有技能，或设计多项技能怎样配合时读取。
-- [提示词（Prompt）](./references/prompt.md)：需要给 Agent 写一条任务请求，或把同类请求整理成可复用的模板时读取。
+- [提示词（Prompt）](./references/prompt.md)：需要写一条任务请求、给进行中的任务写纠偏消息、把任务交给另一位 Agent，或把同类请求整理成模板时读取。
 - [行动指南（Playbook）](./references/playbook.md)：需要把已有做法整理成可复用的流程、为一类工作设计新流程，或根据使用反馈修订现有流程时读取。
-- [工具描述（Tool Description）](./references/tool.md)：需要编写或修改工具说明，让 Agent 知道何时调用该工具、该传哪些参数时读取。
+- [工具描述（Tool Description）](./references/tool.md)：需要编写或修订 Agent 看到的工具说明，写清何时选用、参数从哪里取、调用会产生什么效果、返回结果说明什么时读取。
 
 ### 触发（Trigger）
 

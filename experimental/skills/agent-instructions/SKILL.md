@@ -2,7 +2,7 @@
 name: agent-instructions
 description: Use when creating, revising, pruning, or auditing instructions for an Agent, such as Skills, AGENTS.md files, Prompts, and Playbooks, or when guiding or correcting Agent behavior.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 Agent Instructions are written for an Agent to read and follow. They include Skills, `AGENTS.md` files, Prompts, Playbooks, Tool and MCP descriptions, subagent instructions, and documents loaded by reference. When writing instructions, first identify what the user wants the Agent to do and under what circumstances. See the [glossary](./glossary.md) for the terms used here.
@@ -13,9 +13,9 @@ Agent Instructions are written for an Agent to read and follow. They include Ski
 
 - [Custom Instructions](./references/custom-instructions.md): Read when writing or maintaining `AGENTS.md`, system prompts, or other Custom Instructions, or when deciding where a standing convention belongs and when it should load.
 - [Skill](./references/skill.md): Read when turning a method into a Skill, revising an existing Skill, or designing how several Skills work together.
-- [Prompt](./references/prompt.md): Read when writing a task request for an Agent or turning similar requests into a reusable template.
+- [Prompt](./references/prompt.md): Read when drafting a task request, correcting work in progress, handing a task to another Agent, or turning similar requests into a reusable template.
 - [Playbook](./references/playbook.md): Read when turning an existing practice into a reusable workflow, designing a workflow for a new kind of work, or revising one based on feedback from use.
-- [Tool Description](./references/tool.md): Read when writing or revising a tool description so the Agent knows when to call the tool and which arguments to pass.
+- [Tool Description](./references/tool.md): Read when writing or revising what an Agent sees about a tool: when to select it, where its arguments come from, what a call does, and what the result tells the caller.
 
 ### Trigger
 
