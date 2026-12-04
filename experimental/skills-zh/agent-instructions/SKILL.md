@@ -2,7 +2,7 @@
 name: agent-instructions
 description: 创建、修改、裁剪与审计 Skill、AGENTS.md、Prompt、Playbook 等面向 Agent 的指引内容，或指导与纠正 Agent 行为时使用。
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 本文适用于由 Agent 阅读和遵循的指引（Agent Instructions），包括 Skill、`AGENTS.md`、Prompt、Playbook、Tool/MCP 描述、subagent 指令，以及通过引用加载的文档。写指引时，先明确用户希望 Agent 在什么情况下采取什么行动。本文词义遵循 [术语表](./glossary.md)。

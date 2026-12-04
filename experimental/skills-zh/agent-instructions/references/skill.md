@@ -21,6 +21,8 @@ metadata:
 
 根据谁来决定使用时机，选择技能的调用方式。希望 Agent 自主选择技能时，让 Harness 把它列在 Agent 能看到的清单里。希望由用户决定何时调用时，在 [Claude Code](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill)、OMP 等支持这一字段的 Harness 中，可以在 `SKILL.md` 开头的 YAML 元数据里设置 `disable-model-invocation: true`。[OpenAI Codex](https://learn.chatgpt.com/docs/build-skills#optional-metadata) 把调用策略放在技能目录下的 `agents/openai.yaml` 中，在 `policy` 下设置 `allow_implicit_invocation: false` 即可关闭隐式调用，用户仍可显式调用。两种调用方式下，`description` 都说明适用条件，供 Agent 匹配任务或用户选择技能。
 
+手动调用时，使用适合技能选择者的语言描述适用条件。调用命令和 `disable-model-invocation` 标志分别由对应的调用入口和元数据维护。不要在 `description` 中重复这两项内容。
+
 自动发现和按名称读取是两种不同的能力。一个技能可以从默认发现清单中隐藏，同时保留已知名称的读取入口。编写跨技能的指针时，要看目标 Harness 支持哪种入口。
 
 ## 编写正文

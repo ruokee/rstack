@@ -2,7 +2,7 @@
 name: agent-instructions
 description: Use when creating, revising, pruning, or auditing instructions for an Agent, such as Skills, AGENTS.md files, Prompts, and Playbooks, or when guiding or correcting Agent behavior.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 Agent Instructions are written for an Agent to read and follow. They include Skills, `AGENTS.md` files, Prompts, Playbooks, Tool and MCP descriptions, subagent instructions, and documents loaded by reference. When writing instructions, first identify what the user wants the Agent to do and under what circumstances. See the [glossary](./glossary.md) for the terms used here.

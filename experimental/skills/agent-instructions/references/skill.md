@@ -21,6 +21,8 @@ Write the `description` around the condition that distinguishes similar requests
 
 Choose the invocation mode according to who should decide when to use the Skill. For automatic selection, have the Harness list the Skill where the Agent can see it. To leave the decision to the user, set `disable-model-invocation: true` in the YAML frontmatter of `SKILL.md` in Harnesses that support it, such as [Claude Code](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill) and OMP. [OpenAI Codex](https://learn.chatgpt.com/docs/build-skills#optional-metadata) keeps its invocation policy in `agents/openai.yaml` inside the Skill directory. Set `allow_implicit_invocation: false` under `policy` to turn off implicit invocation while keeping explicit invocation available. In either mode, write `description` in terms of when to use the Skill so the Agent can match a task or the user can choose it.
 
+For manual invocation, write that condition in language suitable for the person choosing the Skill. Keep the invocation command and the `disable-model-invocation` flag in their respective interfaces. Do not repeat either one in `description`.
+
 Automatic discovery and reading a Skill by name are separate capabilities. A Harness can hide a Skill from the default discovery list and still allow it to be read by name. When writing a Pointer to another Skill, use an entry point the target Harness supports.
 
 ## Writing the Body
