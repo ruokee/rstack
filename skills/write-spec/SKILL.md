@@ -2,7 +2,7 @@
 name: write-spec
 description: Use when drafting or revising a task Spec, or when a discussion needs to be written up for someone else to implement and verify.
 metadata:
-  version: "1.0.5"
+  version: "1.0.6"
 ---
 
 # Write a task Spec
@@ -19,17 +19,21 @@ Start with the user's request. Establish what should change, what should stay th
 - Use [code-design](../code-design/SKILL.md) to work out interfaces and code structure, and [type-driven-design](../type-driven-design/SKILL.md) to distinguish the states and constraints a type represents.
 - When a choice depends on observing the alternatives in use, compare them with [prototype](../prototype/SKILL.md). To organize implementation units and their dependencies, read [plan-task](../plan-task/SKILL.md).
 
-Record each agreed decision and its conditions in the relevant design section, implementation unit or acceptance check. Write down decisions reached in conversation too. Distinguish adopted decisions from alternatives and state the conditions under which observations hold. A simple task can fit in one Spec. If a design or implementation plan already covers a decision in full, link to it from the relevant section.
+Record each agreed decision and its conditions in the relevant design section, implementation unit or acceptance check. Write down decisions reached in conversation too. Distinguish adopted decisions from alternatives and state the conditions under which observations hold. A simple task can fit in one Spec. Link to existing designs and plans where they help readers locate source material.
 
 ## Draft the Spec
 
 Before drafting, read this package's [Spec template](./spec_template.md). Follow its language instructions, section order, fields and omission rules. For a new Spec use the name the user specifies, then the project's naming convention, otherwise `spec.md`. Revise an existing Spec at its original path, preserving its filename and case.
 
-In the `Implementation Plan`, one named unit is enough for a single change. Give the Builder a starting point, name the result and its recipient, and cite the corresponding named user journey in `User Journeys` or a specific check in `Verification`. Keep unit IDs when revising the plan.
+Give each `Implementation Plan` unit one result that can be handed off. In the unit body, explain in plain language what the Builder starts from, what to do, what behavior to preserve, and what state to hand off and to whom. Use links to locate material. Name an interface, setting, version, or other identifier when it affects what the Builder does.
+
+A simple change can fit in one paragraph. Within the same unit, give each phase, independent action, or branch its own paragraph or list item. Put each prerequisite or gate next to the action it governs. Specify an order only where one action depends on another. Keep existing unit IDs when revising the plan.
 
 ## Check the handoff
 
-Compare the draft with the original materials for missing decisions, corrections or conditions. Then start from the Spec as a new reader: can the Builder find the agreed constraints for each unit, and can the Evaluator distinguish the intended result from a plausible mistake? For example, hiding archived notes from the default view and deleting them can look identical there. The archive must still open the original note if preservation was agreed.
+Compare the draft with the original materials for missing decisions, corrections or conditions. Read each implementation unit with links and the other sections covered. Check that the Builder can find the first action, the conditions on each action and the handoff state in the body. For multi-step work, check that each phase, independent action, or branch has its own paragraph or list item.
+
+Check that the Evaluator can distinguish the intended result from a plausible mistake. For example, hiding archived notes from the default view and deleting them can look identical there. The archive must still open the original note if preservation was agreed.
 
 Check the headings in the completed Spec. The title and body use the requested language. Every level 2 and level 3 heading uses English, including the names you supply after `UJ` and unit IDs such as `U01`.
 

@@ -44,7 +44,7 @@ Document and section titles follow the capitalization conventions in Section 3.4
 
 ## User Journeys
 
-<!-- Choose scenarios that illustrate the expected behavior. Name each journey after what the user wants to accomplish so it can be cited during implementation and verification. Omit this section if the task involves no user journey. -->
+<!-- Choose scenarios that illustrate the expected experience. Name each journey after what the user wants to accomplish. Omit this section if the task involves no user journey. -->
 
 ### UJ [Title 1]
 
@@ -86,11 +86,11 @@ Document and section titles follow the capitalization conventions in Section 3.4
 
 ## Implementation Plan
 
-<!-- List the tasks needed to deliver the feature. A simple change can be one task. For multiple tasks, identify dependencies and say which tasks can run in parallel. -->
+<!-- Give each unit one result that can be handed off. A simple change can use one unit. For multiple units, identify dependencies and which units can run in parallel. -->
 
 ### [Task ID] [Task Name]
 
-<!-- Name each task for the result it delivers. Keep existing task IDs; prefer U01, U02, and so on for new IDs. Use these IDs for later references. State where to start, what to do, who receives the result, and which user journey or check shows the task is complete. -->
+<!-- Name the unit for the result it delivers. Keep existing unit IDs; prefer U01, U02, and so on for new IDs. In plain language, state the starting situation, what to do, what behavior to preserve, and what state to hand off and to whom. Use links to locate material. Include identifiers when they affect what the Builder does. A simple change can fit in one paragraph. Within the same unit, give each phase, independent action, or branch its own paragraph or list item. Put prerequisites and gates next to the actions they govern. Specify an order only where actions depend on one another. -->
 
 ---
 
@@ -102,11 +102,11 @@ Document and section titles follow the capitalization conventions in Section 3.4
 
 <!-- List the applicable commands, test cases, and pass criteria. When the list is long, you can group checks by task or check type. For example, put **U01** above a list of that task's commands and expected results. For metrics such as coverage, use the thresholds set by the project or its requirements. Omit this section if no programmatic check applies. -->
 
-- [Task ID]: Run `[command]` for [test case]; expect [pass condition].
+- Run `[command]` for [test case]; expect [pass condition].
 
 ### Verify [Title 1]
 
-<!-- For each additional check the agent needs to perform, identify the task, starting conditions, actions, and expected results. If a user journey describes the same scenario, cite it directly. Omit this section if no additional check is needed. -->
+<!-- For each additional check, state the starting conditions, actions, and expected results. If a check clearly applies to one unit, you can name the unit here. If a user journey describes the same scenario, cite it directly. Omit this section if no additional check is needed. -->
 
 ### Verify [Title 2]
 
