@@ -2,7 +2,7 @@
 name: as-planner
 description: Use when planning a task as the Planner in the Plan phase or revisiting goals, design, or work assignments during implementation.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Task planning
@@ -23,7 +23,7 @@ Read the branch that helps with the judgment in front of you. Several methods ca
 - [Clarify the planning question](./references/discovery.md): when the user has a rough goal or a preferred solution, find out how things work today and what the user wants to change. Check the facts and test the assumptions behind the proposed approach. Bring choices with different consequences back to the user.
 - [Explore system options](./references/explore-system-options.md): read this branch first when planning how a whole system should work. The user may give you a goal for a new system or ask you to rethink an existing one. “Make meeting rooms easier to book” could mean employees reserve rooms directly or reception assigns them. Identifying choices that change how people use the system is part of planning. Borrow the sampling idea from Bayesian optimization to choose the next question worth investigating.
 - [Refine the design](./references/design.md): use business cases to clarify state ownership and interface promises, and compare approaches under performance, failure, or migration. When deciding whether to keep old behavior, trace the original reason; when reusing a lesson from a previous migration, check which conditions still hold.
-- [Plan guidance material](./references/guidance.md): start from what the reader needs to do and arrange technical documentation, teaching, Agent instructions, or a reusable workflow. Existing material can be improved from a session record.
+- [Plan guidance material](./references/guidance.md): choose the method for documentation, teaching, Agent guidance, or a reusable workflow. Use this branch to distinguish explaining a missed step, auditing guidance, delivering a revision, and improving work from session evidence.
 - [Arrange implementation](./references/delivery.md): find work that can start, the inputs a handoff needs, and observations that distinguish a correct result. Walking back from one acceptance case can also expose missing design decisions early.
 - [Adjust an existing plan](./references/revision.md): continue a discussion, respond to a user correction, or work out why a candidate differs from the agreement. Find the decisions affected and keep progress that still holds.
 

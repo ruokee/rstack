@@ -70,6 +70,8 @@ Install an experimental Skill only when a task calls for it. English versions ar
 
 The three role Skills use `skill://name/path` to refer to installed Skills. In a host without that URI scheme, look up the Skill by name and open the path inside its package.
 
+To use `as-planner` for drafting, diagnosing, or auditing Agent guidance, including reusable workflows, install `agent-instructions` in the same language and make both Skills readable by name.
+
 ## Usage
 
 Use [use-rstack](./skills/use-rstack/SKILL.md) when the Agent needs to choose a specialist Skill or a playbook, connect activities, or resume work. When the activity is already clear, read the relevant specialist Skill directly.

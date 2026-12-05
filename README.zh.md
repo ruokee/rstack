@@ -70,6 +70,8 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 这三个角色 Skill 用 `skill://名称/路径` 引用已安装的 Skill。使用其他寻址方式的宿主时，按名称找到 Skill，再打开其包内路径。
 
+使用 `as-planner` 起草、诊断或审计 Agent 指引（含可复用流程）时，安装同语言的 `agent-instructions`，让两项 Skill 均可按名读取。
+
 ## 使用
 
 Agent 需要选择专业 Skill 或 playbook、衔接活动或接续工作时，使用 [use-rstack](./skills-zh/use-rstack/SKILL.md)。活动已经明确时，直接读取相应的专业 Skill。
