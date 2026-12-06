@@ -2,12 +2,14 @@
 name: teach
 description: Use when the user wants to understand a concept, mechanism, or method, or remains confused by an explanation.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Teach
 
 Help the learner understand the current question. Choose the starting point, order, and depth from their goal and existing knowledge. Default to an explanation in the conversation.
+
+When the learner explicitly asks to start or continue guided, systematic study, read [Systematic study](./references/systematic-study.md) before teaching.
 
 ## Set the goal
 

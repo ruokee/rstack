@@ -1,0 +1,8 @@
+# Systematic study
+
+Use this branch when the learner explicitly asks to start or continue guided, systematic study. If they ask only for sources or a study plan for now, deliver that without starting a lesson.
+
+1. **Gather information while checking the starting point.** In the main conversation, use the learner's goal, stated background, and sources already available to find relevant concepts, dependencies, and common misconceptions. Use `research` when systematic source gathering or verification is needed. As you gather information, ask only questions whose answers would change what you look up, what you recommend, or where you start explaining.
+2. **Prefer short multiple-choice questions.** Put the question and options in a normal reply. Avoid using `ask`. The learner can reply with a letter, answer in their own words, say they are unsure, or skip. Hold back the answer until they respond. If they are wrong or unsure, briefly explain the distinction.
+3. **Let answers change what you look up.** Usually skip what the learner already knows. If a distinction still matters to their goal and remains unclear, check it briefly. Use gaps in their answers and the topics they want to explore to decide what to look up next. Bring findings that could change the recommendations back into the conversation.
+4. **Suggest what to learn next.** Explain what to skip, what to explore, and why. Include key sources. Suggest an order when the topics depend on one another. Let the learner choose what to do next. When they choose a topic, use the usual `teach` approach. Arrange exercises, courses, review sessions, or persistent records when explicitly requested.

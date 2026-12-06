@@ -2,12 +2,14 @@
 name: teach
 description: 用户希望理解概念、机制或方法，或对已有解释仍有困惑时使用。
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # 教学
 
 帮助学习者理解当前问题。根据目标和已有认识选择起点、顺序及深度。默认在会话中讲解。
+
+学习者明确请你开始或继续带着系统学习时，先读[系统学习](./references/systematic-study.md)。
 
 ## 确定目标
 
