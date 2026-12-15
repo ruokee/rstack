@@ -22,15 +22,16 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 - [research](./skills-zh/research/SKILL.md)：搜集和核对证据，围绕研究问题形成有出处的结论。追溯一手来源，区分事实、推断和待解分歧。需要保存成果时，将原始资料和待解问题一并整理，便于后续会话接续。
 - [teach](./skills-zh/teach/SKILL.md)：讲解概念、机制和方法。从学习者已有的认识出发，根据反馈调整讲法，按需安排练习。默认在会话中教学，持久学习材料按明确需要安排。
 - [diagnose](./skills-zh/diagnose/SKILL.md)：围绕具体问题及异常取得证据、比较解释、执行有区分力的检查。处理可重复、偶发、历史及流程问题，说明因果结论的证据强度，按授权衔接修复。软件问题按需读取专项方法。
-- [agent-doctor](./skills-zh/agent-doctor/SKILL.md)：检查 Agent 资产，追查反复返工或一次交接偏差，结合使用情况和上下文开销判断哪些内容值得保留、删减或修正。
 - [engineering-principles](./skills-zh/engineering-principles/SKILL.md)：为代码、文档及配置变更选择工程原则，按需读取目的、条件、取舍及例子。
 
 ### 工作流
 
 - [use-rstack](./skills-zh/use-rstack/SKILL.md)：为当前请求选择 Skill 或 playbook，沿用有效安排，衔接活动，保留完成及接续工作所需的证据。
-- [write-spec](./skills-zh/write-spec/SKILL.md)：编写或修订任务 Spec，供实施和验收时使用。
+- [as-planner](./skills-zh/as-planner/SKILL.md)：在 Plan 阶段澄清需求、设计方案、确定交付目标和安排分工。
+- [as-builder](./skills-zh/as-builder/SKILL.md)：在 Execute 阶段按约定完成改动，检查遗漏，修复缺陷。
+- [as-evaluator](./skills-zh/as-evaluator/SKILL.md)：在 Verify 阶段按约定独立验证候选，报告发现，复验修复版。
+- [write-spec](./skills-zh/write-spec/SKILL.md)：编写或修订任务 Spec，供实施和验证时使用。
 - [plan-task](./skills-zh/plan-task/SKILL.md)：为一次任务制定或修订计划，指出可开始的工作、交接所需的产物、可并行的单元及整体验收方式。
-- [create-playbook](./skills-zh/create-playbook/SKILL.md)：从实践、新需求或反馈形成可复用流程。确定维护归属，编写活动关系，将结果接入可发现的入口。
 - [improve](./skills-zh/improve/SKILL.md)：围绕约定目标，通过前后对照迭代改进已有成果。先确定基线、评价方法和必须保持的属性，再逐轮比较候选改动，作出保留、撤回或待定的判断。适用于代码、文档和 Agent 指引等对象。
 - [reflect](./skills-zh/reflect/SKILL.md)：复盘工作过程，提炼可复用的经验和具体改进建议。从判断、工具使用和发散思考三个视角检查记录，核对发现的证据、适用范围及已有规则。落实用户选定的改动。
 
@@ -51,42 +52,40 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 ### 写作
 
 - [wellsaid](./skills-zh/wellsaid/SKILL.md)：自然、直接地表达，适用于回复、文档、代码注释和协作消息。清理套话、冗余和防御性表述。保留事实、原意及作者的声音，让文字贴合读者和使用场景。
-- [technical-writing](./skills-zh/technical-writing/SKILL.md)：编写、修订或审阅面向人的技术文档，适用于 README、指南、参考资料及提案。围绕读者任务组织内容，核对技术事实及示例，保留适用条件和实现状态。
-- [writing-for-agents](./skills-zh/writing-for-agents/SKILL.md)：编写面向 Agent 的内容，适用于 Skill、`AGENTS.md`、Prompt、Tool/MCP 描述、subagent 指令等。组织执行步骤和参考资料，编写准确的技能触发条件，明确读取条件，定义可检查的完成标准。
+- [tech-writing](./skills-zh/tech-writing/SKILL.md)：编写和修订技术文档或错误消息。按读者的任务组织指南，在错误消息中解释问题和解决办法。
+- [agent-instructions](./skills-zh/agent-instructions/SKILL.md)：编写和审计 Agent 能找到并执行的指引。选择指引的存放位置，定义触发条件，设计 Playbook，诊断 Agent 遗漏步骤的原因。
 
 ### 实验性 Skill
 
 仅在任务确实需要时安装实验性 Skill。英文版位于 `./experimental/skills/`，中文版位于 `./experimental/skills-zh/`。
 
-- [agent-instructions](./experimental/skills-zh/agent-instructions/SKILL.md)：编写 Agent 能找到并执行的指引。决定长期约定应放在哪里、何时加载 Skill，或怎样在 Playbook 里说明活动之间的交接条件。
-- [as-planner](./experimental/skills-zh/as-planner/SKILL.md)：规划任务，探索系统应当怎样运行，或在交给 Builder 前重新讨论设计取舍。
-- [as-builder](./experimental/skills-zh/as-builder/SKILL.md)：实施已定的交付目标，将冻结候选交给 Evaluator，并根据验收发现修复候选。
-- [as-evaluator](./experimental/skills-zh/as-evaluator/SKILL.md)：依据约定独立验收冻结候选，并复验同一交付目标的修复版。
 - [feature-map](./experimental/skills-zh/feature-map/SKILL.md)：建立和维护项目功能地图，从用户用语查到功能入口及实现位置，供规划、实现和验证时定位现有行为。
 - [grilling](./experimental/skills-zh/grilling/SKILL.md)：想把初步想法或已有方案整理成可执行的规格时，用它核对已有证据、分轮追问，并记录已定事项和待解问题。
 - [msgspec](./experimental/skills-zh/msgspec/SKILL.md)：定义结构体，配置字段和选项。按类型和约束验证数据，将输入转换为指定类型，并处理编码与解码。也介绍标签联合和自定义钩子的用法。
 - [python-engineering](./experimental/skills-zh/python-engineering/SKILL.md)：审查 Python 项目的依赖管理、类型检查或测试方案时使用。制定项目约定时，也可以用它比较不同方案。
 - [statechart](./experimental/skills-zh/statechart/SKILL.md)：建模状态行为，表达安全性和进展性质，绘制读者视角的状态图，将检查对应到实际实现。按问题选择轻量推演或完整的 TLA+/TLC 示例，由用户显式请求调用。
 
-这三个角色 Skill 用 `skill://名称/路径` 引用已安装的 Skill。使用其他寻址方式的宿主时，按名称找到 Skill，再打开其包内路径。
+### 归档
 
-使用 `as-planner` 起草、诊断或审计 Agent 指引（含可复用流程）时，安装同语言的 `agent-instructions`，让两项 Skill 均可按名读取。
+[归档目录](./archive/skills-zh/)保留 `agent-doctor`、`create-playbook`、`writing-for-agents` 和 `technical-writing`，供查阅。
 
 ## 使用
 
-Agent 需要选择专业 Skill 或 playbook、衔接活动或接续工作时，使用 [use-rstack](./skills-zh/use-rstack/SKILL.md)。活动已经明确时，直接读取相应的专业 Skill。
+直接安装所需的 Skill 并保留自动触发时，Agent 可以根据各个 Skill 的描述自行选择。
 
-`use-rstack` 可以单独安装。安装时保留其 `playbooks/` 子目录。入口按名称列出专业 Skill，并说明何时使用。
+[use-rstack](./skills-zh/use-rstack/SKILL.md) 是可选的。如果把已安装的专业 Skill 全部设为手动触发，可以补装 `use-rstack` 并保留它的自动触发。它作为索引，帮助 Agent 按需选择和加载 Skill。这种用法要求宿主允许 Agent 按名称读取设为手动触发的 Skill。
+
+`use-rstack` 还可以帮助 Agent 选择 Playbook、衔接活动或接续工作。
+
+`skill://tech-writing/one/paragraphs.md` 这样的链接指向已安装的 `tech-writing` 包内的 `one/paragraphs.md`。宿主采用其他寻址方式时，按名称找到 Skill，再打开包内文件。
 
 ### Playbooks
 
-Playbook 是用 Markdown 保存的可复用工作流程，说明活动、依赖、选择、反馈及完成条件。Agent 通过 `use-rstack` 查找并采用适用的 playbook，通过 [create-playbook](./skills-zh/create-playbook/SKILL.md) 创建或维护 playbook。将保存的流程接入已有项目、工作区或个人导航，供后续查找。
+Playbook 是用 Markdown 保存的可复用工作流程，说明活动、依赖、选择、反馈及完成条件。`use-rstack` 查找和使用流程的方法见[使用 Playbook](./skills-zh/use-rstack/SKILL.md#使用-playbook)。
 
-公共 playbook 随 `use-rstack` 包分发，位于其 `playbooks/` 子目录。该目录初始包含 `.gitkeep`，具体流程随实际需要补充。
+项目或工作区的 Playbook 放在相应根目录下的 `.agents/playbooks/`，个人的 Playbook 放在 `~/.agents/playbooks/`。也可以在请求中直接指定 Playbook，或从已有指引链接到它。
 
-私有流程沿用已有明确位置。其余情况将个人流程保存在 `~/.agents/playbooks/`，项目或工作区流程保存在相应根目录的 `.agents/playbooks/`。首次保存时建立所需目录，并从已有导航直接链接 `<name>.md` 或 `<name>/playbook.md`。给出流程目录时，先读其中的 `playbook.md`。
-
-rstack 的发布维护公共包内容。用户、项目及工作区在这些独立位置维护私有流程，并决定私有版本如何吸收公共变化。项目命令、选择判据及导航内容从使用流程的环境取得。
+创建或维护 Playbook 时，阅读 `agent-instructions` 的 [Playbook 指南](./skills-zh/agent-instructions/references/playbook.md)。单文件流程链接到 `<name>.md`，目录型流程链接到 `<name>/playbook.md`。
 
 ## 开发
 

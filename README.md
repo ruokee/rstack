@@ -22,15 +22,16 @@ Install recommended Skills as needed. English versions are in `./skills/`, and C
 - [research](./skills/research/SKILL.md): Gather and assess evidence to answer research questions with traceable findings. Follow claims to primary sources and distinguish facts, inferences, and unresolved disagreements. For durable delivery, preserve source material and open questions so another session can continue the work.
 - [teach](./skills/teach/SKILL.md): Explain concepts, mechanisms, and methods. Build on what the learner already knows, adapt explanations to feedback, and offer practice when requested. Default to teaching in the conversation; prepare durable learning materials for an explicit need.
 - [diagnose](./skills/diagnose/SKILL.md): Investigate problems and anomalies through evidence, competing explanations, and discriminating checks. Handle repeatable, intermittent, historical, and workflow problems, state the strength of causal conclusions, and carry findings into an authorized repair. Read software-specific methods when the problem requires them.
-- [agent-doctor](./skills/agent-doctor/SKILL.md): Review Agent assets, investigate recurring rework or a failed handoff, and weigh usage and context cost when deciding what to keep, prune, or correct.
 - [engineering-principles](./skills/engineering-principles/SKILL.md): Select principles for code, documentation, and configuration changes. Consult references for their purpose, conditions, tradeoffs, and examples.
 
 ### Workflows
 
 - [use-rstack](./skills/use-rstack/SKILL.md): Choose a Skill or playbook for the request, apply existing arrangements, connect activities, and preserve the evidence needed for completion or resumption.
-- [write-spec](./skills/write-spec/SKILL.md): Write or revise a task Spec for implementation and acceptance.
+- [as-planner](./skills/as-planner/SKILL.md): In Plan, clarify requirements, design a solution, set delivery goals, and assign work.
+- [as-builder](./skills/as-builder/SKILL.md): In Execute, implement the agreed change, check for omissions, and repair defects.
+- [as-evaluator](./skills/as-evaluator/SKILL.md): In Verify, independently check the candidate against the agreed criteria, report findings, and recheck repairs.
+- [write-spec](./skills/write-spec/SKILL.md): Write or revise a task Spec for implementation and verification.
 - [plan-task](./skills/plan-task/SKILL.md): Create or revise a plan for one task. Identify what can start, what each handoff supplies, which units can run in parallel, and how to check the final result.
-- [create-playbook](./skills/create-playbook/SKILL.md): Turn practice, new needs, or feedback into reusable workflows. Establish their maintenance ownership, write the activity relationships, and connect the result to a discoverable entry.
 - [improve](./skills/improve/SKILL.md): Improve existing work through evidence-based iterations against an agreed goal. Establish a baseline, comparison method, and properties to preserve, then compare candidates and decide whether to keep, revert, or leave each result inconclusive. Apply the process to code, documents, or agent-facing guidance.
 - [reflect](./skills/reflect/SKILL.md): Review work sessions for reusable lessons and concrete improvements. Examine the record through judgment, tooling, and divergent lenses, then check findings against the evidence, their scope, and existing guidance. Apply the changes the user selects.
 
@@ -51,42 +52,40 @@ Install recommended Skills as needed. English versions are in `./skills/`, and C
 ### Writing
 
 - [wellsaid](./skills/wellsaid/SKILL.md): Write clear, natural text for replies, documents, code comments, and collaboration messages. Remove stock phrasing, filler, and defensive language. Preserve facts, meaning, and the author's voice while adapting the text to its readers and purpose.
-- [technical-writing](./skills/technical-writing/SKILL.md): Write, revise, or review technical documents for human readers, including READMEs, guides, references, and proposals. Organize content around readers' tasks, check technical facts and examples, and preserve conditions and implementation status.
-- [writing-for-agents](./skills/writing-for-agents/SKILL.md): Write content for agents, including Skills, `AGENTS.md`, prompts, tool/MCP descriptions, and subagent instructions. Organize steps and reference material, write precise skill triggers, make reading conditions explicit, and define checkable completion criteria.
+- [tech-writing](./skills/tech-writing/SKILL.md): Write and revise technical documentation and error messages. Organize a guide around the reader's task or explain what went wrong and how to fix it.
+- [agent-instructions](./skills/agent-instructions/SKILL.md): Write and audit instructions an Agent can find and follow. Choose where guidance belongs, define triggers, design playbooks, and diagnose why an Agent missed a step.
 
 ### Experimental skills
 
 Install an experimental Skill only when a task calls for it. English versions are in `./experimental/skills/`, and Chinese versions are in `./experimental/skills-zh/`.
 
-- [agent-instructions](./experimental/skills/agent-instructions/SKILL.md): Write instructions an Agent can find and follow. Choose where a standing rule belongs, when to load a Skill, or how to hand work from one activity to the next in a Playbook.
-- [as-planner](./experimental/skills/as-planner/SKILL.md): Plan a task, explore how a system should work, or revisit a design decision before handing it to the Builder.
-- [as-builder](./experimental/skills/as-builder/SKILL.md): Implement an agreed delivery goal, hand a frozen candidate to the Evaluator, and repair it against acceptance findings.
-- [as-evaluator](./experimental/skills/as-evaluator/SKILL.md): Independently check a frozen candidate against the agreement, then recheck a repair for the same goal.
 - [feature-map](./experimental/skills/feature-map/SKILL.md): Build and maintain a project index from user-visible features to their entry points and implementation. Use the map to locate existing behavior during planning, implementation, and verification.
 - [grilling](./experimental/skills/grilling/SKILL.md): Use it to turn a rough idea or an existing plan into a specification you can act on. It checks available evidence, asks focused questions in rounds, and records decisions and open questions.
 - [msgspec](./experimental/skills/msgspec/SKILL.md): Define structs and configure their fields and options. Validate data against types and constraints, convert inputs to a target type, and encode or decode data. Covers tagged unions and custom hooks.
 - [python-engineering](./experimental/skills/python-engineering/SKILL.md): Use it to review a Python project's dependency management, type checking, or testing practices. It also helps compare approaches when setting project conventions.
 - [statechart](./experimental/skills/statechart/SKILL.md): Model stateful behavior, express safety and progress properties, draw reader-facing statecharts, and connect checks to implementation. Use a lightweight walkthrough or the complete TLA+/TLC example according to the question. Invoked on an explicit user request.
 
-The three role Skills use `skill://name/path` to refer to installed Skills. In a host without that URI scheme, look up the Skill by name and open the path inside its package.
+### Archive
 
-To use `as-planner` for drafting, diagnosing, or auditing Agent guidance, including reusable workflows, install `agent-instructions` in the same language and make both Skills readable by name.
+[Archived Skills](./archive/skills/) are kept for reference: `agent-doctor`, `create-playbook`, `writing-for-agents`, and `technical-writing`.
 
 ## Usage
 
-Use [use-rstack](./skills/use-rstack/SKILL.md) when the Agent needs to choose a specialist Skill or a playbook, connect activities, or resume work. When the activity is already clear, read the relevant specialist Skill directly.
+If you install the Skills you need and leave automatic invocation enabled, the Agent can choose them directly from their descriptions.
 
-You can install `use-rstack` on its own. Keep its `playbooks/` subdirectory with it. Its navigation names specialist Skills and explains when to use them.
+[use-rstack](./skills/use-rstack/SKILL.md) is optional. If you set all your specialist Skills to manual invocation, you can install `use-rstack` separately and leave automatic invocation enabled for it. It acts as an index that helps the Agent choose and load Skills on demand. This setup requires a host that lets the Agent read manual Skills by name.
+
+You can also use `use-rstack` to choose a playbook, connect activities, or resume work.
+
+A link such as `skill://tech-writing/one/paragraphs.md` points to `one/paragraphs.md` in the installed `tech-writing` package. If your host uses a different addressing scheme, look up the Skill by name and open the file within it.
 
 ### Playbooks
 
-A playbook is a reusable Markdown workflow that describes activities, dependencies, choices, feedback, and completion conditions. The Agent uses `use-rstack` to find and apply a suitable playbook, and [create-playbook](./skills/create-playbook/SKILL.md) to create or maintain one. Link saved playbooks from existing project, workspace, or user guidance so they can be found later.
+A playbook is a reusable Markdown workflow that describes activities, dependencies, choices, feedback, and completion conditions. [Use a playbook](./skills/use-rstack/SKILL.md#use-a-playbook) explains how `use-rstack` finds and applies one.
 
-Public playbooks ship with `use-rstack` in its `playbooks/` subdirectory. This directory initially contains `.gitkeep`; concrete playbooks will be added as needs arise.
+Store project or workspace playbooks in `.agents/playbooks/` under the corresponding root and personal playbooks in `~/.agents/playbooks/`. You can also specify a playbook directly or link to it from existing guidance.
 
-Reuse an established explicit private location. Otherwise store personal workflows in `~/.agents/playbooks/` and project or workspace workflows in `.agents/playbooks/` at the corresponding root. Create the directory when first saving a workflow. Link directly to `<name>.md` or `<name>/playbook.md` from existing navigation. When given a workflow directory, start with its `playbook.md`.
-
-rstack releases maintain the public package content. Users, projects, and workspaces maintain their private workflows in these independent locations and decide how private versions incorporate public changes. Project commands, selection criteria, and navigation content come from the environment where the workflow is used.
+To create or maintain a playbook, read the [playbook guide](./skills/agent-instructions/references/playbook.md) in `agent-instructions`. Link to `<name>.md` for a single file or `<name>/playbook.md` for a directory.
 
 ## Development
 

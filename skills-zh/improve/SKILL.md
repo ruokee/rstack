@@ -2,7 +2,7 @@
 name: improve
 description: 需要围绕明确目标，通过前后比较迭代改进已有成果时使用。
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Improve
@@ -50,7 +50,7 @@ metadata:
 
 ### 4 比较候选
 
-在授权范围内完成改动，采用适合对象的专业方法。编写 Agent 指引时读取 `writing-for-agents`。
+在授权范围内完成改动，采用适合对象的专业方法。编写 Agent 指引时读取 `agent-instructions`。
 
 使用相同方法及相关条件，比较候选和当前已接受版本。同时检查必须保持的属性及预期改善。直接检查实际成果和结果，委派的工作也按此处理。
 

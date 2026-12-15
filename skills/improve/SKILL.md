@@ -2,7 +2,7 @@
 name: improve
 description: Use when iteratively improving an existing artifact against a clear goal through before-and-after comparison.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Improve
@@ -50,7 +50,7 @@ Proceed when the candidate is concrete enough to implement and evaluate under th
 
 ### 4. Compare the candidate
 
-Make the change within the authorized scope, using the appropriate domain methods. Load `writing-for-agents` when editing agent-facing guidance.
+Make the change within the authorized scope, using the appropriate domain methods. Load `agent-instructions` when editing agent-facing guidance.
 
 Compare the candidate with the current accepted version using the same method and relevant conditions. Check the required properties as well as the intended improvement. Inspect the actual artifact and results, including delegated work.
 

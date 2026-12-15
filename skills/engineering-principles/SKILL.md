@@ -2,7 +2,7 @@
 name: engineering-principles
 description: Use when designing, implementing, changing, or reviewing engineering artifacts such as code, documentation, and configuration.
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # Engineering principles
@@ -28,7 +28,7 @@ Select and read relevant principles, then apply them within the task's constrain
 - [Change locality](./references/change-locality.md): Bound a rename, contain the next extension, or remove repeated edits across code and docs.
 - [Subtract before add](./references/subtract-before-add.md): First consider whether deletion or simplification solves the problem.
 - [Minimize reader load](./references/minimize-reader-load.md): Reduce the layers and state a reader must track.
-- [Reveal details progressively](../writing-for-agents/SKILL.md#information-hierarchy): Show essential information first, and reveal details as needed.
+- [Reveal details progressively](../agent-instructions/SKILL.md#pointer): Show essential information first, and reveal details as needed.
 - [Make foundational decisions first](./references/foundational-decisions.md): Establish data structures, dependency order, and shared state first.
 - [Redesign from first principles](./references/redesign-from-first-principles.md): Reconsider the structure against the full requirements.
 - [Model the domain](../domain-driven-design/modeling/implementation.md): Represent concepts and rules in the structure.

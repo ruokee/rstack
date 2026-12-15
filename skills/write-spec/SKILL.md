@@ -2,7 +2,7 @@
 name: write-spec
 description: Use when drafting or revising a task Spec, or when a discussion needs to be written up for someone else to implement and verify.
 metadata:
-  version: "1.0.6"
+  version: "1.0.7"
 ---
 
 # Write a task Spec
@@ -43,7 +43,7 @@ Give the user the saved path and status. For a ready handoff, identify the unit 
 
 ## Revise the agreement
 
-Keep the settled Spec fixed during Execute and Verify. If an implementation differs from it, the Evaluator records the discrepancy and verdict in the verification record; the Builder repairs the implementation and records progress and fixes in the execution record.
+Keep the settled Spec fixed during Execute and Verify. If the implementation differs from it, the Evaluator records the discrepancy and verification result. The Builder repairs the implementation and records progress and fixes in the execution record. Return to Plan when the agreement itself needs to change.
 
 When updating the same Spec, compare each new decision with what was previously agreed on that point. Resolving an open question updates the body and its acceptance criteria only, even when the document becomes `Ready`. A proposal in an earlier draft counts as a previous agreement only if it was adopted.
 

@@ -2,14 +2,12 @@
 name: use-rstack
 description: Use when choosing a Skill or playbook, connecting activities, or resuming work across activities. Read the relevant specialist Skill directly when the activity is already clear.
 metadata:
-  version: "1.0.8"
+  version: "1.0.9"
 ---
 
 # Use rstack
 
-You are the Agent responsible for understanding the request, doing the work, responding to results, and delivering the requested outcome. Use this entry to choose methods. A specialist Skill provides methods for an activity. A playbook describes how activities relate, including dependencies, choices, feedback, and completion.
-
-Keep the whole `use-rstack` package, including its `playbooks/` public workflow directory.
+Use this entry to choose methods. A specialist Skill provides methods for an activity. A playbook describes how activities relate, including dependencies, choices, feedback, and completion.
 
 ## Recover the request
 
@@ -37,7 +35,6 @@ Look up the named Skill through the host's Skill mechanism. If it is unavailable
 - `thinking-method`: Work through how or why a mechanism works, an analogy, an open question, a model, first principles, hypotheses, or a reasoning difficulty.
 - `teach`: Help the user understand a concept, mechanism, or method, including confusion that remains after an explanation.
 - `diagnose`: Investigate the cause of a failure, regression, unexpected result, or conflicting observation.
-- `agent-doctor`: Review Agent assets or investigate their use, cost, or contribution to a session outcome when deciding what to maintain.
 
 ### Plan a task
 
@@ -61,35 +58,39 @@ Look up the named Skill through the host's Skill mechanism. If it is unavailable
 
 ### Write for the reader
 
-- `technical-writing`: Write, revise, or review human-facing technical documents such as READMEs, guides, references, and proposals.
-- `writing-for-agents`: Write Agent instructions such as Skills, `AGENTS.md`, prompts, tool/MCP descriptions, and subagent assignments.
+- `tech-writing`: Write or revise human-facing technical documentation or error messages.
+- `agent-instructions`: Create, maintain, prune, or audit instructions for Agents, including Skills, `AGENTS.md`, prompts, playbooks, tool descriptions, and subagent assignments. Guide an Agent's behavior, diagnose deviations from expectations, or correct them.
 - `wellsaid`: Clean up expression in all output, including replies, documents, code comments, and collaboration messages.
 
 ### Improve existing work
 
 - `reflect`: Examine work sessions for reusable lessons or recurring workflow problems.
 - `improve`: Iterate on an existing artifact against a clear goal through before-and-after comparison.
-- `create-playbook`: Turn practice into a reusable workflow, design one for a new need, or maintain an existing playbook.
+
+### Project roles
+
+When a project assigns delivery roles, select by the decision at hand:
+
+- `as-planner` (Plan): Clarify requirements, design the solution, set goals, and assign work. Return to Plan when those decisions need to change.
+- `as-builder` (Execute): Implement a settled goal, self-check the change, and repair defects reported during verification.
+- `as-evaluator` (Verify): Independently verify the candidate, report evidence to the Builder, and recheck repairs.
+
+The user or a session explicitly authorized by the user decides acceptance.
 
 ## Use a playbook
 
-Start with paths explicitly supplied in the request. Then follow pointers in loaded context and established project, workspace, or user guidance. Also check these locations, using an established explicit alternative where one exists:
+Give priority to the playbook the user specifies. Follow pointers to playbooks in existing guidance.
 
-- Project or workspace workflows in `.agents/playbooks/` at the corresponding root.
-- Personal workflows in `~/.agents/playbooks/`.
-- Public rstack workflows in `./playbooks/`, relative to this entry in either the source or installed package.
+By default, look for playbooks in these locations:
 
-Bound the search to known sources and the current need. Private locations are maintained independently of the installed public package.
+- Project or workspace: `.agents/playbooks/` under the corresponding root.
+- Personal: `~/.agents/playbooks/`.
 
-Read the entry file linked by the index: `<name>.md` for a single-file workflow or `<name>/playbook.md` for a directory workflow. When given a workflow directory, open its `playbook.md` first. Follow the entry's relative links when their stated conditions apply. Existing navigation may describe several candidates and their applicability. Judge the content against the current request.
+If the directory has an index such as `AGENTS.md`, consult it first. Choose a playbook whose conditions fit the current task. A single-file playbook uses `<name>.md` as its entry point. A directory-based playbook uses `<name>/playbook.md`.
 
-Keep the name, maintaining source, body path, and applicability distinct. Public content is maintained by rstack; private content is maintained by its user, project, or workspace. A personal workflow may apply across projects. A workspace workflow may apply to just one project.
+Read the selected playbook and follow its pointers to the materials the task requires.
 
-If the user specified a workflow, check that specific source and body against the request and current constraints. For other candidates, choose by applicability and effective decisions. Public and private workflows may coexist under the same name. Use an established replacement relationship when one exists. Otherwise keep the source identities separate and resolve a material ambiguity with the user. Matching names alone establish no precedence.
-
-When a default private directory has not been created, or the checked directories contain no applicable Markdown workflow, continue with specialist methods and an arrangement for this request. Use `create-playbook` when the requested result includes a reusable workflow or when workflow design itself needs focused work. Saving a new playbook needs a corresponding output requirement.
-
-If a declared or explicitly supplied source fails to load, retain the concrete error and identify the choices or actions that depend on it. Pause those dependent parts until the source problem is resolved. Continue work that has sufficient independent grounds. An absent default private directory is an ordinary first-use condition. The public `./playbooks/` directory ships with this package; if it is missing, record the installation or source problem.
+If no playbook applies, choose the relevant specialist Skills and organize the work for this task directly.
 
 ## Apply the method
 

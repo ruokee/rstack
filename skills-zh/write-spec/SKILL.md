@@ -1,13 +1,13 @@
 ---
 name: write-spec
-description: 起草或修订任务 Spec，或需要把讨论结果写下来交给他人实施和验收时使用。
+description: 起草或修订任务 Spec，或需要把讨论结果写下来交给他人实施和验证时使用。
 metadata:
-  version: "1.0.6"
+  version: "1.0.7"
 ---
 
 # 编写任务 Spec
 
-写明 Builder 据以实施、Evaluator 据以验收的任务约定。Spec 是他们查阅本任务全部 Plan 材料的统一入口。只要求比较方案时，继续讨论。要求按定稿实施时，直接进入 Execute。
+写明 Builder 据以实施、Evaluator 据以验证的任务约定。Spec 是他们查阅本任务全部 Plan 材料的统一入口。只要求比较方案时，继续讨论。要求按定稿实施时，直接进入 Execute。
 
 ## 达成共识
 
@@ -43,7 +43,7 @@ metadata:
 
 ## 修订约定
 
-Execute 和 Verify 期间保持 Spec 定稿。实现偏离约定时，Evaluator 将差异和判定写入验证记录，Builder 修复实现，将进度及修复写入执行记录。
+Execute 和 Verify 期间保持 Spec 定稿。实现偏离约定时，Evaluator 记录差异和验证结论。Builder 修复实现，将进度及修复写入执行记录。约定本身需要改变时，回到 Plan。
 
 修订同一份 Spec 时，逐项核对作出新决定之前该事项是否已有定论。首次解决待决问题，只更新正文和对应的验收项，即使文档因此转为 `Ready` 也一样。早期草稿中的提议只有在当时已被采纳时才算原约定。
 

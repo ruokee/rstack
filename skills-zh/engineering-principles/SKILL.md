@@ -2,7 +2,7 @@
 name: engineering-principles
 description: 设计、实现、修改或审查代码、文档及配置等工程产物时使用。
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # 工程原则
@@ -28,7 +28,7 @@ metadata:
 - [变更局部性](./references/change-locality.md)：确定改名范围，限制新增能力的影响，或消除代码和文档中的重复编辑。
 - [先减后加](./references/subtract-before-add.md)：先检查删除或简化能否解决问题。
 - [降低理解负担](./references/minimize-reader-load.md)：减少阅读时要追踪的层次和状态。
-- [渐进式披露](../writing-for-agents/SKILL.md#信息层级)：先呈现必要信息，细节按需展开。
+- [渐进式披露](../agent-instructions/SKILL.md#指针pointer)：先呈现必要信息，细节按需展开。
 - [先做基础决策](./references/foundational-decisions.md)：先明确数据结构、依赖顺序及共享状态。
 - [从第一性原理重新设计](./references/redesign-from-first-principles.md)：从完整需求重新判断结构。
 - [领域建模](../domain-driven-design/modeling/implementation.md)：用结构承载概念和规则。
