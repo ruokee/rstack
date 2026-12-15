@@ -2,7 +2,7 @@
 name: as-planner
 description: 在 Plan 阶段以 Planner 角色澄清需求、设计方案、确定交付目标或安排分工时使用。
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # 任务规划
@@ -29,7 +29,9 @@ Planner 负责需求分析、方案设计、确定交付目标和安排分工。
 - [安排实施](./references/delivery.md)：找出可开工的部分、交接需要的输入和能区分正确结果的观察。沿一项验收用例往回走，也能及早发现设计里缺的决定。
 - [调整既有规划](./references/revision.md)：接续讨论，回应用户更正，或弄清候选为何与约定不符。找出受影响的决定，保留仍然有效的进展。
 
-商定要写进方案的约束时，读[留出呼吸空间](skill://engineering-principles/references/leave-breathe.md)：今天谁依赖这个结果？换一种做法，谁要跟着改？把使用者依赖的保证写清楚。每次任务各有取舍的地方留给操作者，可互换的实现交给 Builder。选择跨活动的方法或工作区已有的 playbook 时，可读 [use-rstack](skill://use-rstack)。
+商定要写进方案的约束时，读[留出呼吸空间](skill://engineering-principles/references/leave-breathe.md)：今天谁依赖这个结果？换一种做法，谁要跟着改？把使用者依赖的保证写清楚。每次任务各有取舍的地方留给操作者，可互换的实现交给 Builder。
+
+任务涉及多项活动时，按项目指引查找适用的 Playbook。已安装 [use-rstack](skill://use-rstack) 时，可以用它选择方法、衔接活动或接续工作。
 
 ## 交接规划结果
 

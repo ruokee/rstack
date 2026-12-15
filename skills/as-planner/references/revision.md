@@ -4,7 +4,9 @@ Continue from the current Task, a user correction, a valid Spec, or phase materi
 
 ## Continue from a pause
 
-If the pause happened during a comparison, find the fact or user choice it was waiting for; if a unit was delivered, find that candidate, its frozen version, and its verification or acceptance record. Across activities or sessions, read [use-rstack](skill://use-rstack) to recover existing decisions, reusable evidence, remaining work, and valid authorization. For example, an old session stopped while waiting for the target entry point to be published, and the address is available today: the check is whether that entry point refers to the agreed component. If it passes, continue from the switch condition. When old evidence belongs to another version, keep the version range of its conclusion; find out the difference before deciding which item to redo.
+When resuming work across activities or sessions, recover the decisions, reusable evidence, remaining work, and current authorization from the task record. If a comparison paused, identify the fact or user decision it depended on. If a unit was delivered, locate its frozen candidate and verification or acceptance record.
+
+Check which conditions have changed before repeating work. Keep earlier evidence tied to the version it covers. For example, if a new entry point is now available, check that it points to the agreed component and resume at the switching decision.
 
 ## The user corrects or changes the agreement
 

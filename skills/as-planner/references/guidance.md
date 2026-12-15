@@ -2,7 +2,7 @@
 
 A release guide may have two kinds of readers: the on-call colleague needs to know when the switch can happen, and the maintainer needs to know what material the next release requires. Discussing this guide can mean refining its structure, or checking whether the process itself is missing a handoff.
 
-Start from the reader's next action: when they open the material, what do they have, what must they do after reading, and how do they know they did it right? Existing documentation, implementation, and session records can fill in facts. Where preference is involved, use [discuss](skill://thinking-method/references/discuss.md) to compare the consequences of different choices. To connect several activities, use [use-rstack](skill://use-rstack) to find an existing workflow; organize the words for the reader with [wellsaid](skill://wellsaid).
+Start from the reader's next action: when they open the material, what do they have, what must they do after reading, and how do they know they did it right? Existing documentation, implementation, and session records can fill in facts. Where preference is involved, use [discuss](skill://thinking-method/references/discuss.md) to compare the consequences of different choices. Use [wellsaid](skill://wellsaid) to organize the text around the reader's task.
 
 ## Start from usage
 

@@ -2,7 +2,7 @@
 
 一份发布指南可能有两类读者：值班同事要知道何时能切换，维护者要查下一次发布需要准备哪些材料。讨论这份指南时，既可以推敲文档结构，也可以检查流程本身是否少了一次交接。
 
-从读者眼前的动作开始：打开材料时，他手里有什么，读完要做什么，怎样知道做对了？已有文档、实现和会话记录可以补上事实。涉及偏好时，用 [discuss](skill://thinking-method/references/discuss.md) 比较不同选择的后果。衔接多项活动时可借助 [use-rstack](skill://use-rstack) 找已有流程，写给读者的文字用 [wellsaid](skill://wellsaid) 整理。
+从读者眼前的动作开始：打开材料时，他手里有什么，读完要做什么，怎样知道做对了？已有文档、实现和会话记录可以补上事实。涉及偏好时，用 [discuss](skill://thinking-method/references/discuss.md) 比较不同选择的后果。用 [wellsaid](skill://wellsaid) 围绕读者的任务组织文字。
 
 ## 先看使用情形
 

@@ -2,7 +2,7 @@
 name: as-planner
 description: Use as Planner in Plan to clarify requirements, design a solution, set delivery goals, or assign work.
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # Task planning
@@ -29,7 +29,9 @@ Read the branch that helps with the judgment in front of you. Several methods ca
 - [Arrange implementation](./references/delivery.md): find work that can start, the inputs a handoff needs, and observations that distinguish a correct result. Walking back from one acceptance case can also expose missing design decisions early.
 - [Adjust an existing plan](./references/revision.md): continue a discussion, respond to a user correction, or work out why a candidate differs from the agreement. Find the decisions affected and keep progress that still holds.
 
-When agreeing on constraints to write into the plan, read [leave breathe](skill://engineering-principles/references/leave-breathe.md): who depends on this result today? If the approach changes, who has to follow? State the guarantees users depend on. Leave task-specific trade-offs to the operator and interchangeable implementation choices to the Builder. When choosing a method across activities or a playbook the workspace already has, read [use-rstack](skill://use-rstack).
+When agreeing on constraints to write into the plan, read [leave breathe](skill://engineering-principles/references/leave-breathe.md): who depends on this result today? If the approach changes, who has to follow? State the guarantees users depend on. Leave task-specific trade-offs to the operator and interchangeable implementation choices to the Builder.
+
+When a task spans several activities, follow the project's guidance to find an applicable playbook. If [use-rstack](skill://use-rstack) is installed, you can use it to choose methods, connect activities, or resume work.
 
 ## Hand off the plan
 
