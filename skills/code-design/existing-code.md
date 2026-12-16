@@ -32,7 +32,9 @@ Preserve distinct lifetimes and consistency boundaries when moving code. Copying
 
 ## Complete the migration
 
-Enumerate affected producers, consumers, constructors, persistence formats, and documentation. Choose a switch order that keeps valid intermediate states. A coordinated replacement can be simpler when all consumers move together. Independently released consumers may require a deliberate compatibility period.
+Enumerate affected producers, consumers, constructors, persistence formats, and documentation. If the switch order depends on finding who still uses the old path, use [blast-radius](skill://blast-radius) to trace those consumers and the behavior they rely on.
+
+Choose a switch order that keeps valid intermediate states. A coordinated replacement can be simpler when all consumers move together. Independently released consumers may require a deliberate compatibility period.
 
 Migrate all consumers within the chosen cutover and remove obsolete paths. Give any compatibility path an actual obligation and a removal condition. Preserve unique behavior coverage when updating checks. Assertions tied solely to a discarded internal shape should leave with that shape.
 

@@ -1,8 +1,8 @@
 ---
 name: type-driven-design
-description: Use when designing type models or diagnosing and evolving existing models, including data shapes, semantic distinctions, states, and operation contracts.
+description: Use when designing, diagnosing, or evolving a logical type model, including value meanings, valid data shapes, states, and operation contracts. Skip for physical layout alone.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Type-driven design
@@ -94,4 +94,4 @@ Use these references when the question needs their detail. The type choices rema
 - Consumers, stored data, deployment, or recovery impact: `blast-radius`.
 - Transition history, concurrency, or temporal properties: `statechart`, an experimental Skill to install when needed.
 - Quality judgment or checker settings: `code-quality`. Creating or maintaining a verification method: `create-verification`.
-- Language or library details: `python-engineering`, `msgspec`, or the corresponding language's guidance.
+- Language features or library options: check the documentation for the version the project uses.

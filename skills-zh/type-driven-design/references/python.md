@@ -148,4 +148,4 @@ except msgspec.ValidationError as exc:
 
 预期逐行输出 `-1`、`0`、`4` 和 `ValidationError`。直接构造绕过 `Meta` 校验。如果每次普通构造都必须建立非负约束，在 `__post_init__` 中添加实际检查，或限制受支持的构造 API。`frozen=True` 控制后续赋值。可变 Struct 的字段赋值同样绕过注解及 `Meta` 校验。
 
-用 `__post_init__` 建立实际的自定义不变量。带类型解码和转换时，msgspec 将该钩子中的 `ValueError` 和 `TypeError` 包装为 `ValidationError`。普通构造抛出原异常。按所声称的保证检查解码、转换、直接构造、恢复和更新路径。库专属选项使用 `msgspec` 指导。预期行为来自模型合同。
+用 `__post_init__` 建立实际的自定义不变量。带类型解码和转换时，msgspec 将该钩子中的 `ValueError` 和 `TypeError` 包装为 `ValidationError`。普通构造抛出原异常。按所声称的保证检查解码、转换、直接构造、恢复和更新路径。预期行为来自模型合同。

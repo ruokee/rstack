@@ -1,8 +1,8 @@
 ---
 name: type-driven-design
-description: 用于设计类型模型，或诊断和演进已有模型，涉及数据形状、语义区分、状态及操作合同。
+description: 设计、诊断或演进逻辑类型模型时使用，涉及值的含义、合法数据形状、状态及操作合同。只比较物理布局时跳过。
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # 类型设计
@@ -94,4 +94,4 @@ metadata:
 - 消费者、存量数据、部署或恢复影响：`blast-radius`。
 - 转移历史、并发或时序性质：`statechart`，有相关需求时单独安装此实验性 Skill。
 - 质量判断或检查器设置：`code-quality`。创建或维护验证方法：`create-verification`。
-- 语言或库机制：`python-engineering`、`msgspec` 或相应语言指导。
+- 语言特性或库选项：查阅项目所用版本的文档。

@@ -1,8 +1,8 @@
 ---
 name: code-design
-description: Use when designing new code or improving existing code structure.
+description: Use when designing new code or improving existing code structure, including choosing a physical data layout or designing a cutover within an agreed migration scope.
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # Code design
@@ -13,11 +13,15 @@ Design the smallest structure that makes the required behavior clear and keeps i
 
 Read the requirements, relevant callers, implementation, and existing decisions. State the operation being supported, the reason for changing its structure, and the behavior that must survive. Separate confirmed constraints from assumptions about future use.
 
-Trace one representative operation from input to result. Locate decisions, state changes, external effects, and resource acquisition. For new code, include its integration points. For an existing change hotspot or caller migration, read [Existing code](./existing-code.md).
+Trace one representative operation from input to result. Locate decisions, state changes, external effects, and resource acquisition. For new code, include its integration points.
+
+For an existing change hotspot or caller migration, read [Existing code](./existing-code.md). For a migration, start with the agreed consumers and rollout constraints. Trace additional dependencies only when a gap or conflict could change the cutover.
 
 The question should name a concrete difficulty, such as several callers interpreting one rule, an unclear resource owner, or a state representation that admits invalid combinations. A small change with an adequate existing structure needs only the local design decision.
 
 ## Describe the use
+
+When callers disagree about a business term, use [Ubiquitous language](skill://domain-driven-design/discovery/language.md) in `domain-driven-design`. Find a case where the interpretations lead to different outcomes. Use the meaning in each context to name the operations.
 
 Write how a caller completes the operation, including relevant failure and boundary cases. Derive signatures from that use. Read [Interfaces](./interfaces.md) when inputs, errors, ordering, ownership, or required caller knowledge need definition.
 
@@ -28,6 +32,11 @@ Proceed when the caller can tell what success means, what remains after failure,
 ## Choose a representation
 
 Choose data shapes and operations before arranging files. Use the target language's direct mechanisms: records for independent values, variants for alternatives, functions for transformations, and objects or modules for state with controlled operations. Add indirection when it contains an actual decision, conversion, lifecycle, or variation.
+
+When a representation blurs a distinction callers need or permits invalid combinations, identify the valid combinations and the operations each allows:
+
+- For a new model, use [type-driven-design](skill://type-driven-design) to derive the distinctions from the operation.
+- For an existing model, start with [Existing models](skill://type-driven-design/references/existing-models.md) in `type-driven-design` to locate the cause before deciding whether to replace the model.
 
 Explain how each guarantee is enforced. Types can constrain shape and permitted operations. Construction and mutation paths establish value invariants. Shared storage or synchronization must resolve competing writers. Naming and documentation establish conventions that callers must follow.
 
@@ -52,6 +61,10 @@ Walk the important scenarios through the proposed types and operations. Check th
 - Observable checks for the behavior and costs being promised.
 
 An unresolved decision belongs beside the operation it blocks, with the information needed to resolve it. Design detail should match the change's risk and scope.
+
+When reviewing a candidate for a contract violation or added maintenance work, use the [Evidence](skill://code-quality/SKILL.md#evidence) criteria in `code-quality`. Base any redesign on a counterexample or a demonstrated cost.
+
+When reviewing a move or migration, use [Change safety](skill://code-quality/code/change-safety.md) in `code-quality`. Trace a call or startup sequence that would expose a change in behavior.
 
 ## Revisit a broken assumption
 
