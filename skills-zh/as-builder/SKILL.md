@@ -2,7 +2,7 @@
 name: as-builder
 description: 在 Execute 阶段以 Builder 角色实施已定交付目标，或修复同一目标的候选时使用。
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # 实施交付目标
@@ -17,18 +17,23 @@ Execute 是任务的实施阶段，Builder 负责按约定完成改动、进行�
 
 查得到的事实就地核实。多种实现都能兑现同一承诺时，由 Builder 选择。若两条已确认的要求会让同一使用者得到不同结果，把能区分两者的输入、各自的后果和受影响的工作交回 Planner。其余约定清楚的部分可以继续。
 
+接到改进或优化任务时，考虑用 [improve](skill://improve)。需要迭代比较时，在首次改动前确定基线、比较方法和必须保持的行为。用保留的版本作为下一轮比较的基线。交付时仍要经过独立验证和验收。
+
 ## 实施当前单元
 
-- **实现已定行为。** 从一个实际调用入口走到结果，把受影响的调用方、配置和使用说明随改动一起更新。用 [engineering-principles](skill://engineering-principles) 判断哪些选择应留在实现内部。例如，调用方依赖列表按时间排序，沿用能保证该顺序的项目做法即可。
-- **迁移既有用法。** 找一份迁移前就存在的输入，从旧调用方走一遍；新版本也从这个入口读取。若不同版本的手册对同一字段有不同解释，用 [research](skill://research) 核对项目锁定的版本。若兼容性取决于事件顺序，用 [thinking-method](skill://thinking-method) 的[建模方法](skill://thinking-method/references/modeling.md)区分写入结果、发出通知和客户端读取，按约定的先后关系改动。
-- **交付指导材料。** 写操作指南时，用 [tech-writing](skill://tech-writing) 从读者手里的输入写到他要看到的结果。例如，回滚指南应让值班人员找到触发条件，照步骤恢复到约定版本。
-- **修订 Agent 指引。** 修复 Agent 误选方法的问题时，用 [agent-instructions](skill://agent-instructions) 的[诊断方法](skill://agent-instructions/references/doctor.md)查清偏差发生在入口发现、正文读取还是随后执行，再修改对应的指引。
+编写文档、随代码更新使用说明或写交接记录时，用 [wellsaid](skill://wellsaid)。上下文中已有完整指引时直接沿用。
+
+- **实现已定行为。** 从一个实际调用入口走到结果，把受影响的调用方、配置和使用说明随改动一起更新。用 `engineering-principles` 的[留出选择空间](skill://engineering-principles/references/leave-breathe.md)区分对调用方的承诺和实现内部的选择。
+- **选择实现方式。** 要确定调用方需要提供什么、做什么，读 `code-design` 的[接口设计](skill://code-design/interfaces.md)。要确定谁负责释放资源，读[资源生命周期](skill://code-design/approaches/resource-lifecycle.md)。在哪里把内部连接归还连接池，由 Builder 决定。若要改变返回流的关闭责任，先交回 Planner 讨论。
+- **迁移既有用法。** 找一份迁移前就存在的输入，从旧调用方走一遍，检查新版本在这个入口能否兑现约定。若新发现的客户端会改变兼容承诺，把具体输入和影响交回 Planner。若不同版本的手册说法不一，用 [research](skill://research) 核对项目锁定的版本。若兼容性取决于事件顺序，用 [thinking-method](skill://thinking-method) 的[建模方法](skill://thinking-method/references/modeling.md)区分写入结果、发出通知和客户端读取，按约定的先后关系改动。
+- **围绕读者的任务写作。** 编写技术文档和错误消息时，用 [tech-writing](skill://tech-writing)。迁移指南要让读者知道自己的版本适用哪些步骤、应当看到什么结果。参数越界时，指出参数名、允许范围和修正方法。
+- **调查 Agent 的偏差。** 用 `agent-instructions` 的[诊断方法](skill://agent-instructions/references/doctor.md)区分指引误导、工具错误、执行偏差和交付物错误。只要求解释时，交付原因和依据。只有证据指向指引且委托包含修订时，才改对应段落。
 
 ## 自检后交接
 
 自检时确认改动完整，修正明显错误。例如迁移配置读取器时，检查解析器和调用方是否混淆了“字段缺失”和“显式传空”。
 
-冻结自检过的候选，在任务的执行记录里留下接手者可直接使用的信息：Task 和交付目标、Spec 入口、候选位置和身份、实际使用入口。Git 仓库中的改动提供完整 commit hash 和实际工作目录。文档也可以用固定快照定位。
+冻结候选。在任务的执行记录中，分开写明自检时观察到的结果和待 Evaluator 独立验证的行为。附上 Task 和交付目标、Spec 入口、候选位置和身份、实际使用入口。Git 仓库中的改动提供完整 commit hash 和实际工作目录。文档也可以用固定快照定位。
 
 把候选和记录交给独立的 [Evaluator](skill://as-evaluator)，验证期间保持候选稳定。在配置迁移的例子中，由 Evaluator 用两份旧配置分别运行读取器，按各自的约定核对结果。
 

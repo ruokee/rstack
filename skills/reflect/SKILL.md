@@ -2,7 +2,7 @@
 name: reflect
 description: Use when reviewing work sessions to identify reusable lessons or recurring workflow problems.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Reflect
@@ -91,7 +91,7 @@ Present grouped lists, with evidence and reasons beside each disposition:
 
 The retrospective is complete when each candidate has a traceable basis and a disposition. Wait for the user's selection before applying recommendations or filing external work.
 
-Apply selected changes within their authorization. Before writing agent-facing guidance, load `agent-instructions`. Use the destination's existing workflow and checks. Exercise the changed behavior; changes that need repeated trials belong in follow-on improvement work.
+Apply selected changes within their authorization. If a selected change needs repeated trials, use [improve](skill://improve) for the follow-on work. Before writing agent-facing guidance, load `agent-instructions`. Use the destination's existing workflow and checks. Exercise the changed behavior.
 
 ### 6. Summarize
 

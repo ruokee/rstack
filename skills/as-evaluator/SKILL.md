@@ -2,7 +2,7 @@
 name: as-evaluator
 description: Use as the Evaluator in Verify to independently verify a frozen delivery candidate or recheck a repair for the same goal.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Verify a delivery candidate
@@ -53,7 +53,9 @@ Start from the material and permissions the recipient has, and observe whether t
 
 For an interface, exercise the controls the user relies on. If keyboard users should be able to resume an operation after closing a narrow-screen toolbar, open and close it with the keyboard, then operate the original button. When you need to compare focus order to find the key sequence that distinguishes the two outcomes, you can use [prototype](skill://prototype) for a one-off comparison, then take evidence on the real interface with that key sequence.
 
-For a how-to guide, use [tech-writing](skill://tech-writing) to check whether each step's output supplies what the next step requires. If the goal is to teach a newcomer to judge when to roll back, use [teach](skill://teach) to choose an incident record that does not appear in the teaching material, and ask the reader to judge independently and explain the reason. Reciting the example and transferring to a new situation are different results.
+For technical documentation and error messages, use [tech-writing](skill://tech-writing) to check whether readers can complete their task. Follow a guide from the reader's starting point and check whether each step supplies what the next requires. For an input error, trigger the message and use it to correct the input and retry.
+
+If the goal is to teach a newcomer to judge when to roll back, use [teach](skill://teach) to choose an incident record that does not appear in the teaching material, and ask the reader to judge independently and explain the reason. Reciting the example and transferring to a new situation are different results.
 
 For a Skill, use [agent-instructions](skill://agent-instructions/references/skill.md) to compare a request that should trigger it with a similar request that belongs elsewhere. Omit the Skill name when testing automatic selection. A named invocation checks the route directly. If the result differs from the expectation, use the [diagnosis guide](skill://agent-instructions/references/doctor.md) to distinguish entry visibility, selection, reading, and execution.
 

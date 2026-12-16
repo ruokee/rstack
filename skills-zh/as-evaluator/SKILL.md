@@ -2,7 +2,7 @@
 name: as-evaluator
 description: 在 Verify 阶段以 Evaluator 角色独立验证冻结的交付候选，或复验同一目标的修复版时使用。
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # 独立验证交付候选
@@ -53,7 +53,9 @@ Evaluator 必须独立于候选的实施者。若参与过该候选的实施，�
 
 验证界面时，使用约定的操作方式。例如，若键盘用户关闭窄屏工具栏后应能继续原操作，就用键盘打开、关闭工具栏，再操作原按钮。需要比较焦点顺序来确定能区分两者的按键序列时，可用 [prototype](skill://prototype) 做一次性对照，再用这串按键在正式界面上取证。
 
-验证操作指南时，用 [tech-writing](skill://tech-writing) 检查每一步的输出能否供下一步使用。若目标是让新人学会判断何时回滚，用 [teach](skill://teach) 选一条教材里没出现过的故障记录，请读者独立作判断并解释理由。复述示例和迁移到新情形是两种不同的结果。
+验证技术文档和错误消息时，用 [tech-writing](skill://tech-writing) 检查读者能否完成任务。验证操作指南时，从读者手里的输入开始，检查每一步的输出能否供下一步使用。验证输入错误提示时，实际触发报错，按提示修正输入并重试。
+
+若目标是让新人学会判断何时回滚，用 [teach](skill://teach) 选一条教材里没出现过的故障记录，请读者独立作判断并解释理由。复述示例和迁移到新情形是两种不同的结果。
 
 验证 Skill 时，用 [agent-instructions](skill://agent-instructions/references/skill.md) 挑一项应当触发的委托，以及一项措辞相近、职责不同的委托。检查自动选用时，省去请求里的 Skill 名称。按名调用可以直接检查读取路径。若结果偏离预期，用[诊断方法](skill://agent-instructions/references/doctor.md)区分入口可见、选用、读取和执行。
 

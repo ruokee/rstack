@@ -2,7 +2,7 @@
 name: as-builder
 description: Use as the Builder in Execute to implement an agreed delivery goal or repair a candidate for the same goal.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Deliver the change
@@ -17,18 +17,23 @@ Find the delivery goal you own, the user decisions that apply, and the acceptanc
 
 Verify discoverable facts where they live. When several implementations can keep the same promise, Builder chooses. If two confirmed requirements would give the same user different results, return the inputs that distinguish them, their respective consequences, and the affected work to the Planner. Continue with the parts whose agreement is clear.
 
+For an improvement or optimization, consider [improve](skill://improve). If you need to compare iterations, establish the baseline, the comparison method, and what must stay intact before the first change. Use the version you keep as the next baseline. The deliverable still goes through independent verification and acceptance.
+
 ## Implement the current unit
 
-- **Implement the settled behavior.** Walk from a real call entry point to the result, and update affected callers, configuration, and usage instructions with the change. Use [engineering-principles](skill://engineering-principles) to decide which choices stay inside the implementation. For example, if callers rely on a list ordered by time, keep the project practice that guarantees that order.
-- **Migrate existing usage.** Find an input that existed before the migration and walk it through the old caller; the new version should read through that same entry too. If manuals from different versions explain the same field differently, use [research](skill://research) to check the version the project pins. If compatibility depends on event order, use the [modeling method](skill://thinking-method/references/modeling.md) in [thinking-method](skill://thinking-method) to separate writing the result, sending the notification, and the client reading it, then change them in the agreed order.
-- **Deliver guidance material.** When writing a how-to guide, use [tech-writing](skill://tech-writing) to work from the input the reader has to the result they should see. For example, a rollback guide should let the on-call engineer find the trigger condition and follow the steps back to the agreed version.
-- **Correct Agent instructions.** When an Agent chooses the wrong method, use [diagnosis](skill://agent-instructions/references/doctor.md) in [agent-instructions](skill://agent-instructions) to find whether the deviation happened at entry discovery, body reading, or later execution. Change the instruction at that point.
+Use [wellsaid](skill://wellsaid) when writing documents, updating usage instructions alongside code, or writing the handoff. Reuse the full guidance if it is already in context.
+
+- **Implement the settled behavior.** Walk from a real call entry point to the result, and update affected callers, configuration, and usage instructions with the change. Use [leave breathe](skill://engineering-principles/references/leave-breathe.md) in `engineering-principles` to distinguish caller guarantees from implementation choices.
+- **Choose an implementation.** In `code-design`, read [Interfaces](skill://code-design/interfaces.md) to decide what a caller must supply or do, or [Resource lifecycle](skill://code-design/approaches/resource-lifecycle.md) to decide who releases a resource. You can choose where to return an internal connection to its pool. Take any proposed change to who must close a returned stream back to the Planner.
+- **Migrate existing usage.** Run a pre-migration input through the old caller and check that the new version honors the agreed behavior at that entry. If a newly discovered client would change the compatibility promise, take its input and the consequences to the Planner. If manuals disagree, use [research](skill://research) to check the version the project pins. If compatibility depends on event order, use the [modeling method](skill://thinking-method/references/modeling.md) in [thinking-method](skill://thinking-method) to separate writing the result, sending the notification, and the client reading it, then change them in the agreed order.
+- **Write for the reader's task.** For technical documentation and error messages, use [tech-writing](skill://tech-writing). In a migration guide, show readers which steps apply to their version and what result to expect. For an out-of-range value, identify the parameter, its allowed range, and how to correct the input.
+- **Investigate an Agent's mistake.** Use [diagnosis](skill://agent-instructions/references/doctor.md) in `agent-instructions` to distinguish a misleading instruction from a tool, execution, or deliverable error. If asked for an explanation, report the cause and evidence. Revise the relevant passage only when the evidence points to it and the assignment includes that revision.
 
 ## Hand over after self-check
 
 Review the change for completeness and correct obvious mistakes. For example, when migrating a configuration reader, inspect the parser and its callers for places that treat a missing field as an explicitly empty one.
 
-Freeze the self-checked candidate and leave information in the task's execution record that the next person can use directly: the Task and delivery goal, the Spec entry, the candidate location and identity, and the entry point to exercise. For a Git change, provide the full commit hash and actual working directory. Documents can also use a fixed snapshot.
+Freeze the candidate. In the task's execution record, separate what you observed during self-check from the behavior the Evaluator should exercise. Include the Task, delivery goal, Spec entry, candidate location and identity, and the entry point to use. For a Git change, provide the full commit hash and actual working directory. Documents can also use a fixed snapshot.
 
 Hand the candidate and record to an independent [Evaluator](skill://as-evaluator). Keep that candidate stable during verification. In the configuration example, the Evaluator runs both inputs through the reader and compares the results with the agreed behavior.
 
