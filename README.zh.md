@@ -30,8 +30,6 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 - [as-planner](./skills-zh/as-planner/SKILL.md)：澄清需求、比较方案、推敲设计、确定交付目标和分工。也可以单独委托制定或修订任务计划、判断拆分和依赖，或起草和修订 Spec。
 - [as-builder](./skills-zh/as-builder/SKILL.md)：在 Execute 阶段按约定完成改动，检查遗漏，修复缺陷。
 - [as-evaluator](./skills-zh/as-evaluator/SKILL.md)：在 Verify 阶段按约定独立验证候选，报告发现，复验修复版。
-- [write-spec](./skills-zh/write-spec/SKILL.md)：`as-planner` 中 Spec 写作方法的独立版。
-- [plan-task](./skills-zh/plan-task/SKILL.md)：`as-planner` 中任务计划、拆分和依赖判断方法的独立版。
 - [improve](./skills-zh/improve/SKILL.md)：围绕约定目标，通过前后对照迭代改进已有成果。先确定基线、评价方法和必须保持的属性，再逐轮比较候选改动，作出保留、撤回或待定的判断。适用于代码、文档和 Agent 指引等对象。
 - [reflect](./skills-zh/reflect/SKILL.md)：复盘工作过程，提炼可复用的经验和具体改进建议。从判断、工具使用和发散思考三个视角检查记录，核对发现的证据、适用范围及已有规则。落实用户选定的改动。
 
@@ -67,7 +65,9 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 ### 归档
 
-[归档目录](./archive/skills-zh/)保留 `agent-doctor`、`create-playbook`、`writing-for-agents` 和 `technical-writing`，供查阅。
+[as-planner](./skills-zh/as-planner/SKILL.md) 包含任务计划和 Spec 写作方法。最后独立版为 [plan-task 1.0.2](./archive/skills-zh/plan-task/) 和 [write-spec 1.0.10](./archive/skills-zh/write-spec/)。使用独立版时，安装对应的完整目录。需要用独立版 `write-spec` 制定或修订实施计划时，同时安装 `plan-task`。
+
+[归档目录](./archive/skills-zh/)还保留 `agent-doctor`、`create-playbook`、`writing-for-agents` 和 `technical-writing`，供查阅。
 
 ## 使用
 
