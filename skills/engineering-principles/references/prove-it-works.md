@@ -2,7 +2,9 @@
 
 The evidence needed for completion follows the claim being made. Identify the artifact and the behavior promised, then seek an observation that could expose a plausible failure of that promise.
 
-For a file-transfer feature, a local success message establishes that the sender reported success. Inspecting the destination file under the exercised conditions can establish receipt and content. For an editable guide, a successful formatting check establishes formatting under its configuration. A reader finding and carrying out the instruction supplies evidence about usability. Choose the observation at the boundary the claim concerns.
+Test behavior where the consumer can observe the promised result. A different implementation that keeps the same promise should still pass the test.
+
+For a file transfer, a local success message tells you what the sender reported. To check that the recipient got the complete file, open it at the destination and compare its contents with the original. For a guide, a formatting check tells you whether the document follows the configured style. To check usability, observe a reader finding and carrying out the instruction.
 
 Keep the candidate, input, relevant conditions, observed result, and interpretation connected. Formatting, compilation, exercised behavior, and external effects establish different properties. State the conclusion at the scope the observation supports.
 
