@@ -27,11 +27,11 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 ### 工作流
 
 - [use-rstack](./skills-zh/use-rstack/SKILL.md)：为当前请求选择 Skill 或 playbook，沿用有效安排，衔接活动，保留完成及接续工作所需的证据。
-- [as-planner](./skills-zh/as-planner/SKILL.md)：在 Plan 阶段澄清需求、设计方案、确定交付目标和安排分工。
+- [as-planner](./skills-zh/as-planner/SKILL.md)：澄清需求、比较方案、推敲设计、确定交付目标和分工。也可以单独委托制定或修订任务计划、判断拆分和依赖，或起草和修订 Spec。
 - [as-builder](./skills-zh/as-builder/SKILL.md)：在 Execute 阶段按约定完成改动，检查遗漏，修复缺陷。
 - [as-evaluator](./skills-zh/as-evaluator/SKILL.md)：在 Verify 阶段按约定独立验证候选，报告发现，复验修复版。
-- [write-spec](./skills-zh/write-spec/SKILL.md)：编写或修订任务 Spec，供实施和验证时使用。
-- [plan-task](./skills-zh/plan-task/SKILL.md)：制定或修订任务计划、判断拆分、识别可独立开展的工作。计划可以单独交付，也可以写进 Spec。
+- [write-spec](./skills-zh/write-spec/SKILL.md)：`as-planner` 中 Spec 写作方法的独立版。
+- [plan-task](./skills-zh/plan-task/SKILL.md)：`as-planner` 中任务计划、拆分和依赖判断方法的独立版。
 - [improve](./skills-zh/improve/SKILL.md)：围绕约定目标，通过前后对照迭代改进已有成果。先确定基线、评价方法和必须保持的属性，再逐轮比较候选改动，作出保留、撤回或待定的判断。适用于代码、文档和 Agent 指引等对象。
 - [reflect](./skills-zh/reflect/SKILL.md)：复盘工作过程，提炼可复用的经验和具体改进建议。从判断、工具使用和发散思考三个视角检查记录，核对发现的证据、适用范围及已有规则。落实用户选定的改动。
 

@@ -10,7 +10,7 @@
 
 ## 需要用户取舍
 
-同一批联系人有三条记录，其中一条邮箱重复。跳过冲突会新增两条，整批停止会新增零条。用 [thinking-method 的讨论分支](skill://thinking-method/references/discuss.md) 把这项差异摆在业务决策者面前，说明你推荐哪种做法、为什么。现有实现可以核对今天的规则。讨论得到的选择会影响预览、写入和验收条件，可以随时用 [write-spec](skill://write-spec) 整理进 `Draft`。待决项旁写清它会改变哪种结果。
+导入三条联系人，其中一条邮箱重复，预览时应该显示什么，确认后应该存下哪几条？用 [thinking-method 的讨论方法](skill://thinking-method/references/discuss.md) 和业务决策者对照结果，解释自己的建议。需要书面交接时，[起草 Spec](../write-spec/spec.md)，写清这项取舍对预览、写入和验收条件的影响。
 
 参与者想弄清取舍的含义时，用 [teach](skill://teach)。例如，这三条记录从预览到确认发生了哪些变化？
 

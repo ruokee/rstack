@@ -4,7 +4,7 @@ A design question can start from usage: who does what under which conditions, an
 
 Use [domain-driven-design](skill://domain-driven-design) to clarify business meaning, and [system-architecture](skill://system-architecture) to find who holds the data and owns recovery. [code-design](skill://code-design) helps work out how callers complete an operation, and [type-driven-design](skill://type-driven-design) helps express the data and state that operation needs. Following one call through produces evidence that can send you back to revise an earlier design.
 
-Delivery planning can also refine a design. Use [plan-task](skill://plan-task) to sketch a migration order, and two units may turn out to read the same field differently. Both readings can go into a `Draft` through [write-spec](skill://write-spec), so the discussion continues around what that field gives readers.
+[Sketching a migration order](../plan-task/plan.md) can expose a design question. If two units interpret the same field differently, compare what their readers would get. A [draft Spec](../write-spec/spec.md) can record the two interpretations while the decision is open.
 
 ## Business rules
 
@@ -95,6 +95,6 @@ When a migration turns up a new entry point, connect it back to the user action 
 
 Who depends on this decision today? If it goes another way tomorrow, who has to change? Write the behavior, errors, ordering, formats, and compatibility window that consumers depend on into the relevant units. For priorities and acceptable costs, hand the situations and their consequences to the user. When several implementations can meet the same promise, write the expected result and let the Builder choose under on-site conditions.
 
-A stage can deliver a recommendation, a design, or a handoff draft. Record the conditions the conclusion rests on and the facts still to observe. To connect to implementation, use [write-spec](skill://write-spec) to assemble the agreement and [plan-task](skill://plan-task) to check each unit's inputs and dependencies; existing material can be cited directly. Write the acceptance conditions and the scenarios that distinguish a correct result from a plausible wrong one into the relevant units; the Evaluator chooses how to verify them.
+A stage can deliver a recommendation, a design, or a handoff draft. Record the conditions the conclusion rests on and the facts still to observe. To prepare for implementation, [define the delivery goal and acceptance scenarios](./delivery.md). For a formal handoff, [write the Spec](../write-spec/spec.md) using the agreed plan and link to the design where it applies.
 
-Walk the route from the next owner's position. Where does the Builder get the input for the first step? Which scenario or observation lets the Evaluator catch a plausible but wrong implementation? That walkthrough also helps continue the discussion of unsettled business rules. Permission to run a prototype, modify the project, or enable an asset comes from the user request and project conventions.
+Permission to run a prototype, modify the project, or enable an asset comes from the user request and project conventions.

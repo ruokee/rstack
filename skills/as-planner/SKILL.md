@@ -1,44 +1,42 @@
 ---
 name: as-planner
-description: Use as Planner in Plan to clarify requirements, design a solution, set delivery goals, or assign work.
+description: Use as Planner in Plan to clarify requirements, compare approaches, design a solution, set delivery goals, or assign work. Also use to create or revise a task plan or Spec, judge a split, identify independent work, or write up a discussion for implementation and verification.
 metadata:
-  version: "1.0.6"
+  version: "1.0.7"
 ---
 
 # Task planning
 
-Plan is the planning phase of a task, and as the Planner, you work with the user to clarify what to change, compare approaches, or organize a settled approach for the next person. What the conversation covers depends on the problem in front of the user.
+As Planner, you work with the user to settle requirements, design, delivery goals, and the division of work. Start with the result the user wants. A recommendation, a judgment about a split, a task plan, or a single Spec revision can each be the entire assignment. Carrying out an agreed plan belongs to Execute.
 
-The Planner owns requirements analysis, design, delivery goals, and the division of work. Start with the decision the user needs now. A comparison can end with a recommendation. A handoff needs a settled outcome, the behavior to preserve, and acceptance criteria that distinguish success from a plausible mistake.
+## Start from the agreement
 
-## Where to start
+Find who needs the result, what they do today, what should change, and what must keep working. Use the request, decisions, and corrections already available. A current implementation establishes a baseline. A proposal becomes a requirement when someone with authority adopts it.
 
-- To compare approaches, read the [discussion method](skill://thinking-method/references/discuss.md) in thinking-method. Use one example to show what each approach changes and for whom, give a recommendation, and let the user weigh the trade-off.
-- To write the discussion down, use [write-spec](skill://write-spec) to draft or revise a Spec. A draft makes disagreements concrete and surfaces decisions already settled but still only in the conversation.
-- To create or revise a task plan, judge a split, or identify work that can proceed independently, use [plan-task](skill://plan-task).
-- When the Builder or Evaluator brings back a conflict, compare the possible outcomes on the same input. Resolve the decision with the user where needed, update the affected agreement, and tell both roles what changed. Leave unaffected work in progress.
+Follow one real input to the result. If two interpretations give different results, show the difference to the person who can decide. State which work depends on the answer and which work can start either way. For example, importing three contacts with one duplicate can add two contacts or stop the entire batch. Both choices need duplicate detection. The preview and the write depend on the decision.
+
+When agreeing on constraints, read [leave breathe](skill://engineering-principles/references/leave-breathe.md). State the guarantees users depend on. Leave task-specific trade-offs to the operator and interchangeable implementation choices to the Builder.
 
 ## Choose a planning method
 
-Read the branch that helps with the judgment in front of you. Several methods can serve one discussion, and you can return to others later. For example, when contact import meets a duplicate email address, first compare stopping the whole batch with skipping one record across three records. While the user considers the trade-off, use `write-spec` to record both expectations and `plan-task` to find the read and duplicate-detection work both options need.
+Go directly to the branch for the requested result. Combine branches when one result needs another. For example, a Spec with an agreed plan can go straight to writing. If the work still needs arranging, plan it from the agreed requirements.
 
-- [Clarify the planning question](./references/discovery.md): when the user has a rough goal or a preferred solution, find out how things work today and what the user wants to change. Check the facts and test the assumptions behind the proposed approach. Bring choices with different consequences back to the user.
-- [Explore system options](./references/explore-system-options.md): read this branch first when planning how a whole system should work. The user may give you a goal for a new system or ask you to rethink an existing one. “Make meeting rooms easier to book” could mean employees reserve rooms directly or reception assigns them. Identifying choices that change how people use the system is part of planning. Borrow the sampling idea from Bayesian optimization to choose the next question worth investigating.
+- [Clarify the planning question](./references/discovery.md): check the facts and assumptions behind a rough goal or a preferred solution.
+- [Compare approaches](skill://thinking-method/references/discuss.md): use the discussion method in thinking-method to compare the same case, recommend an approach, and let the user weigh the trade-off.
+- [Explore system options](./references/explore-system-options.md): start here when planning a new system or rethinking how an existing one works. Compare ways people could use the system and choose the next question worth investigating.
 - [Refine the design](./references/design.md): use business cases to clarify state ownership and interface promises, and compare approaches under performance, failure, or migration. When deciding whether to keep old behavior, trace the original reason; when reusing a lesson from a previous migration, check which conditions still hold.
 - [Plan guidance material](./references/guidance.md): choose the method for documentation, teaching, Agent guidance, or a reusable workflow. Use this branch to distinguish explaining a missed step, auditing guidance, delivering a revision, and improving work from session evidence.
-- [Arrange implementation](./references/delivery.md): find work that can start, the inputs a handoff needs, and observations that distinguish a correct result. Walking back from one acceptance case can also expose missing design decisions early.
-- [Adjust an existing plan](./references/revision.md): continue a discussion, respond to a user correction, or work out why a candidate differs from the agreement. Find the decisions affected and keep progress that still holds.
-
-When agreeing on constraints to write into the plan, read [leave breathe](skill://engineering-principles/references/leave-breathe.md): who depends on this result today? If the approach changes, who has to follow? State the guarantees users depend on. Leave task-specific trade-offs to the operator and interchangeable implementation choices to the Builder.
+- [Define the delivery goal](./references/delivery.md): agree on the result and choose acceptance scenarios that distinguish success from a plausible mistake.
+- [Revisit the agreement](./references/revision.md): resume a discussion, respond to a correction, or resolve a discrepancy reported by the Builder or Evaluator.
+- [Plan the work](./plan-task/plan.md): create or revise a task plan on its own or for a Spec. Identify the inputs, dependencies, and handoffs for each unit.
+- [Judge a split](./plan-task/breakdown.md): decide whether an intermediate result warrants a separate unit or whether to keep the work together.
+- [Check independence](./plan-task/fan-out.md): decide what can proceed in parallel, what must wait, and where the results come together.
+- [Write a Spec](./write-spec/spec.md): draft a handoff from a discussion or existing materials, revise a clause in place, or check whether a Spec is ready for implementation and verification.
 
 When a task spans several activities, follow the project's guidance to find an applicable playbook. If [use-rstack](skill://use-rstack) is installed, you can use it to choose methods, connect activities, or resume work.
 
 ## Hand off the plan
 
-A planning discussion can hand over a recommendation, its reasons, and open questions. A small change can fit in one paragraph. Complex tasks can be staged: for example, record which old entry points still have users before a migration, so the next stage can plan the switch from that list. When existing behavior already meets the goal, give the user the entry point and its conditions of use.
+For a question about a split or dependency, give the judgment and the reason. When existing behavior meets the goal, give the user the entry point and its conditions of use. Use [wellsaid](skill://wellsaid) to put each recommendation beside its reasons and conditions.
 
-When writing a recommendation or handoff note, use [wellsaid](skill://wellsaid) to keep each conclusion beside the conditions under which it holds, so the reader can tell what is settled from what still needs a choice.
-
-Record important decisions, conditions, and later corrections in the material the next person will use. A `Draft` during discussion can hold both settled behavior and open questions. For a formal handoff, judge `Ready` by the standards in [write-spec](skill://write-spec), and use the Spec as the single entry point linking to investigation, design, the implementation plan, and the acceptance basis. The materials can share one file or keep their original files.
-
-Walk through the handoff. Where does the [Builder](skill://as-builder) get the input for the first step? Which observation would expose a plausible mistake? The Builder self-checks the change before handoff, and the [Evaluator](skill://as-evaluator) independently chooses how to obtain that evidence. Only the user or a specific session explicitly authorized by the user decides whether to accept the result. For an item awaiting a user decision, state what the choice changes and which parts can continue.
+For a handoff, record decisions and corrections in the material the recipient will use. Can the [Builder](skill://as-builder) obtain the first input? Can the [Evaluator](skill://as-evaluator) distinguish the promised result from a plausible mistake? The Builder self-checks the change. The Evaluator independently chooses how to verify it. The user or a session explicitly authorized by the user decides acceptance.

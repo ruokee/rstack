@@ -10,7 +10,9 @@ Choose by the result the user wants. For human readers, see [technical documenta
 
 ## Write technical documentation
 
-Use [tech-writing](skill://tech-writing) to choose the form from the reader's task, revise the prose, or write user-facing error messages. A tutorial takes someone through practice to gain a skill; a how-to guide helps someone with relevant background finish a task; reference lets someone look up exact details such as a default, parameter, or error meaning; explanation helps someone understand a mechanism or decision. A proposal's readers need to compare constraints, options, evidence, and recommendations. A README, design document, or report can serve several tasks at once, so keep each section to one purpose. Put prerequisites and conditions before the actions they govern, keep failure branches beside the action they affect, and use one term per concept. When decisions in the document go to an implementer, use [write-spec](skill://write-spec) to state behavior and acceptance conditions, then link back from the Spec to the full design rationale.
+Use [tech-writing](skill://tech-writing) to choose the form from the reader's task, revise the prose, or write user-facing error messages. A tutorial takes someone through practice to gain a skill; a how-to guide helps someone with relevant background finish a task; reference lets someone look up exact details such as a default, parameter, or error meaning; explanation helps someone understand a mechanism or decision. A proposal's readers need to compare constraints, options, evidence, and recommendations. A README, design document, or report can serve several tasks at once, so keep each section to one purpose. Put prerequisites and conditions before the actions they govern, keep failure branches beside the action they affect, and use one term per concept.
+
+When the document's decisions go to an implementer, [write a Spec](../write-spec/spec.md) that states the agreed behavior and acceptance criteria and links to the full design rationale.
 
 Walk the path a reader will take through the existing documentation. For example, the person approving a migration opens the exit plan and first needs to see which readers the switch affects and which old entry points stay. The maintainer who later performs the same migration is the one who needs the concrete steps. Choose the material to work on from this request: writing, local editing, translation, or review.
 
@@ -36,7 +38,7 @@ Identify what the Agent should do and under what conditions. Use [agent-instruct
 - **Draft or revision.** Deliver text the Agent can follow. Preserve the conditions that still apply when revising existing guidance.
 - **Implementation handoff.** Name the next owner and provide the intended behavior, applicable conditions, acceptance criteria, and an example that distinguishes the expected result from a plausible mistake.
 
-When planning a workflow, separate reusable rules from decisions for one task. A playbook or its agreed design should identify the maintainer, the steps that require human approval, and the conditions for stopping. Use [plan-task](skill://plan-task) for the individual task. For example, keep this release's version and schedule in its own plan.
+When planning a workflow, separate reusable rules from decisions for one task. A playbook or its agreed design should identify the maintainer, the steps that require human approval, and the conditions for stopping. Keep details such as this release's version and schedule in the [task plan](../plan-task/plan.md).
 
 ## Improvement loop
 

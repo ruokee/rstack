@@ -10,7 +10,7 @@ To work out how the queue behaves now, use [how](skill://thinking-method/referen
 
 ## Ask the user to choose
 
-The same contact batch has three records, one with a duplicate email address. Skipping the conflict adds two records; stopping the whole batch adds none. Use the [discuss branch](skill://thinking-method/references/discuss.md) of thinking-method to put that difference in front of the business decision-maker, and say which option you recommend and why. The current implementation can confirm today's rule. The choice from the discussion affects the preview, the write, and the acceptance conditions, and can be organized into a `Draft` with [write-spec](skill://write-spec) at any point. Next to each open item, state which result it changes.
+For the three contacts with one duplicate email, ask what the preview should show and which records should be saved on confirmation. Use the [discussion method](skill://thinking-method/references/discuss.md) in thinking-method to compare the outcomes with the business decision-maker and explain your recommendation. When a written handoff is needed, [draft a Spec](../write-spec/spec.md) showing how the open choice affects the preview, the write, and the acceptance criteria.
 
 If a participant needs help understanding the trade-off, use [teach](skill://teach). For the three records, the question might be what changes between preview and confirmation.
 

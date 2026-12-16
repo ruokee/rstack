@@ -27,11 +27,11 @@ Install recommended Skills as needed. English versions are in `./skills/`, and C
 ### Workflows
 
 - [use-rstack](./skills/use-rstack/SKILL.md): Choose a Skill or playbook for the request, apply existing arrangements, connect activities, and preserve the evidence needed for completion or resumption.
-- [as-planner](./skills/as-planner/SKILL.md): In Plan, clarify requirements, design a solution, set delivery goals, and assign work.
+- [as-planner](./skills/as-planner/SKILL.md): Clarify requirements, compare approaches, design a solution, set delivery goals, and assign work. You can also ask just for a task plan, a split or dependency judgment, or a new or revised Spec.
 - [as-builder](./skills/as-builder/SKILL.md): In Execute, implement the agreed change, check for omissions, and repair defects.
 - [as-evaluator](./skills/as-evaluator/SKILL.md): In Verify, independently check the candidate against the agreed criteria, report findings, and recheck repairs.
-- [write-spec](./skills/write-spec/SKILL.md): Write or revise a task Spec for implementation and verification.
-- [plan-task](./skills/plan-task/SKILL.md): Create or revise a task plan, judge how to split work, or identify work that can proceed independently. Use the plan on its own or as part of a Spec.
+- [write-spec](./skills/write-spec/SKILL.md): Standalone edition of the Spec writing method included in `as-planner`.
+- [plan-task](./skills/plan-task/SKILL.md): Standalone edition of the task planning, breakdown, and dependency methods included in `as-planner`.
 - [improve](./skills/improve/SKILL.md): Improve existing work through evidence-based iterations against an agreed goal. Establish a baseline, comparison method, and properties to preserve, then compare candidates and decide whether to keep, revert, or leave each result inconclusive. Apply the process to code, documents, or agent-facing guidance.
 - [reflect](./skills/reflect/SKILL.md): Review work sessions for reusable lessons and concrete improvements. Examine the record through judgment, tooling, and divergent lenses, then check findings against the evidence, their scope, and existing guidance. Apply the changes the user selects.
 
