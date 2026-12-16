@@ -2,7 +2,7 @@
 name: as-planner
 description: 在 Plan 阶段以 Planner 角色澄清需求、设计方案、确定交付目标或安排分工时使用。
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # 任务规划

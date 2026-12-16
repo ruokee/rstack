@@ -12,13 +12,17 @@ To work out how the queue behaves now, use [how](skill://thinking-method/referen
 
 The same contact batch has three records, one with a duplicate email address. Skipping the conflict adds two records; stopping the whole batch adds none. Use the [discuss branch](skill://thinking-method/references/discuss.md) of thinking-method to put that difference in front of the business decision-maker, and say which option you recommend and why. The current implementation can confirm today's rule. The choice from the discussion affects the preview, the write, and the acceptance conditions, and can be organized into a `Draft` with [write-spec](skill://write-spec) at any point. Next to each open item, state which result it changes.
 
-[teach](skill://teach) can help participants understand a trade-off. For example, have the user walk through a preview and confirmation over the three records, then discuss what should be kept.
+If a participant needs help understanding the trade-off, use [teach](skill://teach). For the three records, the question might be what changes between preview and confirmation.
 
-If [grilling](skill://grilling) is installed, use it when several rounds of [discuss](skill://thinking-method/references/discuss.md) still have not reached agreement, or use it directly to sort out interdependent choices in a complex task. Bring the existing agreement and the examples still in dispute. In each round, discuss first the questions that affect later judgments, and write the rules the user settles back into the draft.
+Continue the discussion for complex or interdependent choices. Use the optional [grilling](skill://grilling) Skill only when you and the user have agreed to a sustained interview and what to record. You can agree to keep the record in the conversation. Bring the decisions already made and the examples still in dispute.
 
 ## Look up verifiable facts
 
-"Which entry point still uses the old format?" Follow the project's existing feature index or public operation to the actual read and write locations, and check the version in effect. If [feature-map](skill://feature-map) is installed, organize the mapping you found into a feature map so later readers can reach the implementation entry from the same user action. Use [blast-radius](skill://blast-radius) to trace which callers a change would reach, and bring the still-reachable old paths and their evidence back to [Refine the design](./design.md) to discuss the compatibility scope.
+"Which entry point still uses the old format?" Follow the project's existing feature index or public operation to the actual read and write locations, and check the version in effect. For a one-off lookup, return the locations and stop.
+
+When the request includes creating or updating the map, use [feature-map](skill://feature-map) if available. Follow the updated entry from the user action to the implementation to check that readers can find it.
+
+When a change requires tracing affected callers, use [blast-radius](skill://blast-radius). Bring the still-reachable old paths and their evidence back to [Refine the design](./design.md) to discuss the compatibility scope.
 
 "From which version does the vendor support this format?" When the answer depends on versions or conditions from an external source, or on conflicts between sources, read [research](skill://research). Check the primary source and the version the project actually uses, and state the scope within which the fact holds. Connect the conclusion directly to the choice, for example "the current version can read it directly, while offline readers from before the upgrade still need compatibility." When a key fact is missing, say where to get it and which choice will change with the answer. Work that both cases need can proceed first.
 

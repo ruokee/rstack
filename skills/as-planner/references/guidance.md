@@ -22,11 +22,9 @@ Hand the Builder the task readers must finish, the document form to use, the sou
 
 ## Plan teaching
 
-Start from the learner's question with [teach](skill://teach). To explain a mechanism, use [how](skill://thinking-method/references/how.md) from [thinking-method](skill://thinking-method) to follow the actual operation. To explain why a design was chosen at the time, use [why](skill://thinking-method/references/why.md) to reconstruct the constraints and tradeoffs of that time. Read [research](skill://research) when sources need checking. Organize the explanation with [wellsaid](skill://wellsaid), and keep an example next to the conditions where it applies.
+When the goal is learning, identify what the learner already knows and what they should understand or be able to do afterwards. Use [teach](skill://teach) to plan the explanation and respond to the learner. For example, a newcomer may know the rollback command and need to learn when to use it.
 
-Use the learner's current question to set the depth. If they read "can preview" as "already written", walk one record through preview and after confirmation. They can explain the difference in their own words, or perform the operation themselves. Let their feedback decide whether to change the example, add background, or set an exercise.
-
-A single answer can stay in the session. If the material is meant for later readers, turn the example into a handout or tutorial within the authorization already given, and note the reader's starting point and the operation they must be able to complete afterwards. To continue teaching across sessions, leave the points already understood and the questions still open.
+A single answer can stay in the conversation. If the request includes a handout, tutorial, or record for a later session, specify its audience, learning goal, and authorized location.
 
 ## Plan Agent guidance
 

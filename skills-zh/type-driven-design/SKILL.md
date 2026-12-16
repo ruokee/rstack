@@ -2,7 +2,7 @@
 name: type-driven-design
 description: 设计、诊断或演进逻辑类型模型时使用，涉及值的含义、合法数据形状、状态及操作合同。只比较物理布局时跳过。
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # 类型设计
@@ -92,6 +92,6 @@ metadata:
 - 模块职责、接口或依赖：`code-design`，重点为 `approaches/data-modeling.md` 和 `interfaces.md`。
 - 历史选择或持续原因：`thinking-method` 的 `references/why.md`。竞争故障解释：`diagnose`。
 - 消费者、存量数据、部署或恢复影响：`blast-radius`。
-- 转移历史、并发或时序性质：`statechart`，有相关需求时单独安装此实验性 Skill。
+- 普通时序问题按发生顺序推演相关事件。用户明确要求状态建模、检查事件交错或维护状态模型时，才使用实验性 Skill `statechart`。
 - 质量判断或检查器设置：`code-quality`。创建或维护验证方法：`create-verification`。
 - 语言特性或库选项：查阅项目所用版本的文档。

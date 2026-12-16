@@ -2,7 +2,7 @@
 name: as-planner
 description: Use as Planner in Plan to clarify requirements, design a solution, set delivery goals, or assign work.
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # Task planning

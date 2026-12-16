@@ -2,7 +2,7 @@
 name: type-driven-design
 description: Use when designing, diagnosing, or evolving a logical type model, including value meanings, valid data shapes, states, and operation contracts. Skip for physical layout alone.
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # Type-driven design
@@ -92,6 +92,6 @@ Use these references when the question needs their detail. The type choices rema
 - Module responsibilities, interfaces, or dependencies: `code-design`, especially `approaches/data-modeling.md` and `interfaces.md`.
 - Historical choices or continuing causes: `thinking-method` at `references/why.md`. Competing failure explanations: `diagnose`.
 - Consumers, stored data, deployment, or recovery impact: `blast-radius`.
-- Transition history, concurrency, or temporal properties: `statechart`, an experimental Skill to install when needed.
+- For an ordinary timing question, trace the relevant events in order. Use the experimental `statechart` Skill only when the user explicitly asks to model states, check event interleavings, or maintain a state model.
 - Quality judgment or checker settings: `code-quality`. Creating or maintaining a verification method: `create-verification`.
 - Language features or library options: check the documentation for the version the project uses.
