@@ -2,7 +2,7 @@
 name: domain-driven-design
 description: Use when clarifying domain concepts or business rules, defining bounded contexts, designing or assessing domain models, or evolving models as domain understanding changes.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Domain-driven design
@@ -18,6 +18,8 @@ Trace a concrete case through intent, prior facts, permitted actions, decisions,
 Express the concepts, relationships, identity, quantities, time, states, and rules that change the decision. Establish where each meaning applies and who maintains each fact. Preserve different participants' scenarios, responsibilities, and evidence when they disagree.
 
 ## Shape the model
+
+When the model's purpose, scope, or level of detail is unclear, use [Modeling](skill://thinking-method/references/modeling.md) in `thinking-method`. State the question the model must answer and check which omissions would change the answer.
 
 Choose boundaries by purpose, meaning, rules, and actual collaboration. Explain subdomains, bounded contexts, teams, modules, repositories, and deployment separately. Compare candidates where their consequences differ. Allocate modeling effort to the knowledge that matters for the current goal.
 

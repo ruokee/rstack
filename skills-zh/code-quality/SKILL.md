@@ -2,7 +2,7 @@
 name: code-quality
 description: 检查代码、测试、代码设计、重构候选或迁移候选的质量，或选择、配置格式化、lint、自定义规则、类型检查等质量设置时使用。
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # 代码质量

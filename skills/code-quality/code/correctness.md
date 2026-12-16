@@ -2,6 +2,8 @@
 
 Correctness means satisfying the confirmed contract under legal inputs and execution conditions. A finding connects a specific implementation or design decision to a reproducible value, state transition, failure, or permitted interleaving.
 
+When a judgment depends on an unclear business rule, use [Domain knowledge](skill://domain-driven-design/discovery/knowledge.md) in `domain-driven-design` to find the applicable agreement or the person authorized to decide. Keep that judgment open until the rule is confirmed.
+
 ## Values
 
 Check units, precision, ranges, empty values, identity, ordering, and representation conversions. Establish which party owns each precondition. A caller that already establishes a required invariant can be relevant counterevidence. Runtime validation follows the project's actual input contract.
@@ -18,7 +20,7 @@ If a payment contract distinguishes business refusal from transport unavailabili
 
 Trace the relevant creation, mutation, and observation paths. Check stale snapshots, shared mutable aliases, competing writers, and invalid transitions. A check followed later by a write can allow another actor to invalidate the checked condition.
 
-For a multi-effect operation, identify what has completed at each failure point and what the caller learns. A database transaction covers its actual transactional resources. Remote calls and messages need their own confirmed completion semantics. Business rules come from the project; missing rules leave specific judgments open.
+For a multi-effect operation, identify what has completed at each failure point and what the caller learns. A database transaction covers its actual transactional resources. Remote calls and messages need their own confirmed completion semantics.
 
 When an interleaving invalidates a checked condition, keep the check and update within the same supported atomic operation, lock, or transaction. Choose the mechanism that covers the actual writers and resources. A wider lock or transaction can increase contention. For partial completion, preserve the confirmed reporting and recovery contract and account for the actual effects.
 

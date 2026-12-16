@@ -18,6 +18,8 @@ Choose cases that discriminate between interpretations: normal work, refusal, ex
 
 A calculation can exercise a local transition. A claim about database concurrency needs evidence from the relevant mechanism and execution conditions. A model run shows how the guidance was used under its supplied case and environment. Match each conclusion to that observation.
 
+When a test serves as evidence for a business rule, use [Behavioral tests](skill://code-quality/testing/behavior.md) in `code-quality`. Check that the expected result follows from the rule independently of the implementation and that the assertion would catch a violation.
+
 ## Exercise decisive cases
 
 For partial cancellation, distinguish request acceptance, fulfillment confirmation, and refund completion. With five ordered and two shipped, the initial unshipped quantity is three. Competing shipment and cancellation decisions must preserve `shipped + confirmedCancelled <= ordered` at the required commitment point.

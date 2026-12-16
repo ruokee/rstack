@@ -2,7 +2,7 @@
 name: system-architecture
 description: Use when analyzing, designing, evaluating, or evolving a system's boundaries, responsibilities, interactions, or operating structure, including system-level technology choices.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # System architecture

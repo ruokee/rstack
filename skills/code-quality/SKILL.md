@@ -2,7 +2,7 @@
 name: code-quality
 description: Use when checking the quality of code, tests, code designs, refactoring candidates, or migration candidates, or selecting or configuring quality settings such as formatting, lint, custom rules, and type checking.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Code quality

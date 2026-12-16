@@ -2,7 +2,7 @@
 name: system-architecture
 description: 分析、设计、评估或演进系统的边界、职责、协作及运行结构，或作系统级选型时使用。
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # 系统架构

@@ -19,6 +19,8 @@ Constructed repair example: intake owns the customer promise and the case record
 
 These can align or differ. A software module can own a domain rule within one process. Several services can still require coordinated releases. Name the independence needed: authority, release, scaling, failure isolation, or replacement.
 
+When participants need to translate states, identities, or units between their models, use [Context mapping](skill://domain-driven-design/strategic/context-mapping.md) in `domain-driven-design`. Identify who maintains the mapping and which facts justify each translation. Then specify what the recipient can accept and who resolves missing or conflicting information.
+
 ## Choose coordination
 
 Central coordination can make priorities, shared-resource allocation, and recovery visible. It also creates a decision bottleneck and a dependency on the coordinator. Distributed decisions reduce central waiting when participants have sufficient local information and authority. They add negotiation, conflict resolution, and risk of inconsistent commitments.
