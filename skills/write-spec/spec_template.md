@@ -1,4 +1,8 @@
-<!-- Keep level 2 and level 3 headings in English. Write the level 1 heading and body in the language the user requests. If they do not specify one, use the language they are using. -->
+<!--
+Write the level 1 heading and body in the language the user requests. If they do not specify one, use the language they are using.
+Keep UJ and unit IDs such as U01. The names that follow them may be in the user's language or in English.
+Use English for all other level 2 and level 3 headings.
+-->
 
 # [Spec Name]
 
@@ -86,11 +90,14 @@ Document and section titles follow the capitalization conventions in Section 3.4
 
 ## Implementation Plan
 
-<!-- Give each unit one result that can be handed off. A simple change can use one unit. For multiple units, identify dependencies and which units can run in parallel. -->
+<!--
+Give each unit one result that can be handed off. A simple change can use one unit. For multiple units, identify dependencies and which units can run in parallel.
+Name the unit for its result. Keep existing unit IDs when revising. Prefer U01, U02, and so on for new units.
+In the unit body, explain in plain language what the Builder starts from, what to do, what behavior to preserve, and what state to hand off and to whom. Name interfaces, settings, versions, or other identifiers that affect the work. Use links to locate material.
+A simple change can fit in one paragraph. Within a unit, give each phase, independent action, or branch its own paragraph or list item. Put prerequisites and gates next to the actions they govern. Specify an order only where one action depends on another.
+-->
 
 ### [Task ID] [Task Name]
-
-<!-- Name the unit for the result it delivers. Keep existing unit IDs; prefer U01, U02, and so on for new IDs. In plain language, state the starting situation, what to do, what behavior to preserve, and what state to hand off and to whom. Use links to locate material. Include identifiers when they affect what the Builder does. A simple change can fit in one paragraph. Within the same unit, give each phase, independent action, or branch its own paragraph or list item. Put prerequisites and gates next to the actions they govern. Specify an order only where actions depend on one another. -->
 
 ---
 

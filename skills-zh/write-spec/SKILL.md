@@ -2,7 +2,7 @@
 name: write-spec
 description: 起草或修订任务 Spec，或需要把讨论结果写下来交给他人实施和验证时使用。
 metadata:
-  version: "1.0.7"
+  version: "1.0.8"
 ---
 
 # 编写任务 Spec
@@ -11,31 +11,31 @@ metadata:
 
 ## 达成共识
 
-从用户的请求出发，明确要改变什么、哪些行为应当保留，以及怎样验收。已有 Spec、讨论记录或其他规划材料时，沿用已确认的决定和更正。根据写这份 Spec 时遇到的问题选用方法：
+从用户的请求出发，明确要改变什么、哪些行为应当保留，以及怎样验收。沿用已有 Spec、讨论记录和规划材料中已确认的决定与更正。遇到影响交付的缺口时，按问题选用方法：
 
-- 用户需要先理解某个概念时，用 [teach](../teach/SKILL.md) 解释。几种选择会产生不同结果时，用 [thinking-method](../thinking-method/SKILL.md) 的 [discuss 分支](../thinking-method/references/discuss.md) 和用户讨论具体差异。
-- 决定依赖外部事实时，用 [research](../research/SKILL.md) 核实依据；故障原因会影响方案时，用 [diagnose](../diagnose/SKILL.md) 查明原因。
-- 用 [domain-driven-design](../domain-driven-design/SKILL.md) 澄清领域术语和业务规则，用 [system-architecture](../system-architecture/SKILL.md) 确定系统边界和职责。
-- 用 [code-design](../code-design/SKILL.md) 推敲接口和代码结构，用 [type-driven-design](../type-driven-design/SKILL.md) 区分类型表达的状态和约束。
-- 需要观察实际效果才能选择方案时，用 [prototype](../prototype/SKILL.md) 比较。编排实施单元及其依赖时，读取 [plan-task](../plan-task/SKILL.md)。
+- 几种选择会产生不同结果时，用 [thinking-method 的讨论分支](skill://thinking-method/references/discuss.md)和用户对照同一输入下的差异。
+- 决定依赖外部事实时，用 [research](skill://research) 核实依据。
+- 故障原因会影响修复方案时，用 [diagnose](skill://diagnose) 查明原因。
+- 需要澄清领域术语或业务规则时，用 [domain-driven-design](skill://domain-driven-design)。
+- 需要确定系统边界和职责时，用 [system-architecture](skill://system-architecture)。
+- 需要推敲接口和代码结构时，用 [code-design](skill://code-design)。
+- 需要区分类型表达的状态和约束时，用 [type-driven-design](skill://type-driven-design)。
+- 需要观察实际效果才能选择方案时，用 [prototype](skill://prototype) 比较。
+- 需要拆分实施单元、判断依赖，或寻找能区分预期行为和常见错误的验收场景时，用 [plan-task](skill://plan-task)。
 
 把谈妥的决定和适用条件写在对应的设计、实施单元或验收项里。只在会话中谈过的决定也要写下来。区分已采纳的决定和备选方案，写清观察结果成立的条件。简单任务可以用一份 Spec 写全。已有设计稿或实施方案时，按需链接到原文，便于接手者找到材料。
 
 ## 起草 Spec
 
-起草前先读取本包的 [Spec 模板](./spec_template.md)，按模板的语言、章节顺序、字段和省略规则填写。新建时优先使用用户指定的文件名，其次采用项目约定；两者都未指定时，使用 `spec.md`。修订已有 Spec 时，沿用原路径、文件名及大小写。
+起草前先读本包的 [Spec 模板](./spec_template.md)。修订涉及改写实施单元、新增章节或调整格式时也要读。按模板的语言、章节顺序、字段和省略规则填写。
 
-`Implementation Plan` 中每个单元负责一个可交接的结果。用自然语言在单元正文写清 Builder 从什么现状出发、要做哪些事、须保留哪些行为、做到什么状态交给谁。用链接定位材料。接口、配置项、版本或其他标识会影响实施判断时，在正文写明。
-
-简单改动可以写成一段。同一单元内的多个阶段、独立动作或分支按内容分段或列项。把每个前置条件或放行条件放在相应动作旁。只有动作确有依赖时才规定先后顺序。修订计划时沿用已有单元标识。
+新建时优先使用用户指定的文件名，其次采用项目约定；两者都未指定时，使用 `spec.md`。修订已有 Spec 时，沿用原路径、文件名及大小写。
 
 ## 交接前自检
 
-先用原材料核对草稿是否遗漏决定、更正或适用条件。遮住链接和其他章节，逐一读实施单元正文，确认 Builder 能找到第一步、各动作的条件和交接状态。多步工作还要检查每个动作是否容易找到。
+先用原材料核对草稿是否遗漏决定、更正或适用条件。遮住链接和其他章节，逐一读实施单元正文。Builder 能否看出从哪里开始、各项动作何时可以进行、最后把什么交给谁？
 
 检查 Evaluator 能否区分预期结果和一种看似合理的错误结果。例如，从默认视图隐藏归档笔记和删除笔记，在该视图里看起来相同。若约定保留笔记，归档中应仍能打开原记录。
-
-检查成稿中的标题。一级标题和正文使用用户要求的语言。每个二级、三级标题都用英文，包括 `UJ` 和 `U01` 等单元标识后面填写的名称。
 
 仍有影响交付的取舍时，把已定部分保存为 `Draft`，写明待决事项及其影响的行为或验收项，交回规划者或用户决定。约定明确且通过交接自检时，保存为 `Ready`。修订后仍满足这些条件的 Spec 保持 `Ready`。
 
