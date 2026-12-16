@@ -2,7 +2,7 @@
 name: thinking-method
 description: Use when answering how or why questions about mechanisms or reasons, drawing analogies, discussing open questions, modeling concepts, reasoning from first principles, forming hypotheses, or using metacognition.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Thinking method
@@ -26,7 +26,7 @@ Select by the user's intent and the actual difficulty. A quoted term alone is no
 
 Use available context and relevant evidence before asking for information. Separate observations, assumptions, and inferences. Keep user-confirmed goals and constraints fixed while examining approaches. Reopen them only when the user does. Preserve the user's preferences and authorized scope.
 
-Local investigation and ordinary explanation belong in this work. For systematic source collection and synthesis, use an available research skill. For a learning activity organized around the learner's understanding, use an available teaching skill. Resolve their actual names and invocation rules from the host.
+A focused investigation can end with an explanation of how something works or why it happened. The broader task determines whether to gather and synthesize sources systematically or organize learning activities around what the learner already understands.
 
 ## Finish
 

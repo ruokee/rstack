@@ -2,7 +2,7 @@
 name: tech-writing
 description: Use when writing or revising technical documentation or error messages.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Technical writing
@@ -21,7 +21,7 @@ Choose the reference that addresses the reader's task. For a guide, start with w
 
 - [Self-editing](./two/editing.md): Read when planning how to revise your own draft, check it against a style guide, or get a useful peer edit.
 - [Paragraphs](./one/paragraphs.md): Read when a paragraph buries its main point, mixes topics, or leaves readers wondering what something is, why it matters, or how it works.
-- [Lists and tables](./one/lists-and-tables.md): Read when deciding whether to present material as prose, a list, or a table, or when editing list items and table introductions.
+- [Lists and tables](./one/lists-and-tables.md): Read when choosing between prose, lists, and tables, editing list items, introducing a list or table, or checking table readability.
 - [Words](./one/words.md): Read when defining unfamiliar terms, introducing acronyms, standardizing names in a document, or clarifying what a pronoun refers to.
 - [Active voice](./one/active-voice.md): Read when checking for passive voice, rewriting a sentence to name who acts, or deciding whether passive voice suits a research report.
 - [Clear sentences](./one/clear-sentences.md): Read when vague verbs, openings like “there is,” or unnecessary modifiers obscure what a sentence means.

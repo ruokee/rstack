@@ -2,7 +2,7 @@
 name: wellsaid
 description: Use for all output, including replies, documents, code comments, and agent messages.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # wellsaid
@@ -57,7 +57,7 @@ Detect the following patterns and fix them.
 17. **Title case headings.** Use sentence case.
 18. **Decorative emojis.** Remove from headings and bullets.
 19. **Curly quotes.** Replace with straight quotes. Do not add them while editing.
-20. **Descriptions in tables.** Putting descriptions in table cells makes it hard to see each cell's content and boundaries when reading Markdown directly. Uneven text lengths also make the rendered table hard to read. Use tables only for numbers, category labels, and enumerated values. Descriptions and explanations must use lists, nested as needed. Never put them in table cells, even if they are very short.
+20. **Descriptions in Markdown tables.** Reserve Markdown tables for numbers, category labels, and enumerated values. Put descriptions and explanations in lists outside the table, even when they are short. Nest list items as needed. This keeps cell boundaries clear in the source and rows easy to scan after rendering.
 21. **Punctuated headings.** Using colons, parentheses, or similar marks to add explanations makes headings fragmented and hard to read. Headings must not contain any punctuation. Only `-`, `.`, and `、` are exempt, in any position. Express relationships in words. For example, rewrite "Installation: notes" as "Installation notes".
 22. **Joined subjects.** A heading that lists several subjects leaves readers unsure of the main point. You must name one subject that covers them, or split the section. Do not join subjects with conjunctions such as "and", "or", or "as well as", or with the enumeration comma `、`. Choices are no exception. For example, rewrite "Build or buy" as "Choose a sourcing method". Letters within a word and prepositions expressing a single relationship do not join subjects, as in "command" and "Relationship to other documents". This rule also applies to file names and task names.
 23. **Complex headings.** Details, filler, and obscure words make headings hard to understand quickly. You must use plain words in a short imperative sentence, phrase, or noun, and leave details in the body. If one word names the subject clearly, use it without extra qualifiers or modifiers, as in "Goal", "Results", "Scope", or "Examples". Rewrite "Detailed instructions on how to set the log path" as "Set the log path". This rule also applies to file names and task names. Articles with their own conventions may use other heading forms, such as a short question for a popular science article. The punctuation and subject rules still apply.

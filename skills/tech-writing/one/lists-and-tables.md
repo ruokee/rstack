@@ -180,15 +180,12 @@ If a list item is a sentence, use appropriate sentence-ending punctuation. For e
 
 ## Create useful tables
 
-Analytic minds tend to love tables. Given a page containing multiple paragraphs and a single table, engineers' eyes zoom towards the table.
+First apply the document's format rules to decide what belongs in a table. Then check the table for readability:
 
-Consider the following guidelines when creating tables:
-
-- Label each column with a meaningful header. Don't make readers guess what each column holds.
-- Avoid putting too much text into a table cell. If a table cell holds more than two sentences, ask yourself whether that information belongs in some other format.
-- Although different columns can hold different types of data, strive for parallelism _within_ individual columns. For instance, the cells within a particular table column should not be a mixture of numerical data and famous circus performers.
-
-> **Note:** Some tables don't render well across all form factors. For example, a table that looks great on your laptop may look awful on your phone.
+- Give each column a meaningful header. Include the unit for measured values.
+- Keep values within each column parallel. For example, express all durations in the same unit.
+- Where the format allows prose in cells, reconsider any cell longer than two sentences. Would the explanation be easier to read outside the table?
+- At the narrowest supported width, check that readers can match each value to its row and column headers. Shorten labels or split a wide table if readers lose track of the comparison.
 
 ## Introduce each list and table
 
