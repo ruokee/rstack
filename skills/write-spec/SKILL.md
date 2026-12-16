@@ -2,7 +2,7 @@
 name: write-spec
 description: Use when drafting or revising a task Spec, or when a discussion needs to be written up for someone else to implement and verify.
 metadata:
-  version: "1.0.8"
+  version: "1.0.9"
 ---
 
 # Write a task Spec
@@ -21,7 +21,7 @@ Start with the user's request. Establish what should change, what should stay th
 - To work out interfaces and code structure, use [code-design](skill://code-design).
 - To distinguish the states and constraints a type must express, use [type-driven-design](skill://type-driven-design).
 - When a choice depends on observing the alternatives in use, compare them with [prototype](skill://prototype).
-- To split work into units, check dependencies, or find an acceptance case that distinguishes the intended behavior from a plausible mistake, use [plan-task](skill://plan-task).
+- When the Spec needs a new or revised implementation plan, use [plan-task](skill://plan-task) to arrange the work and its dependencies.
 
 Record each agreed decision and its conditions in the relevant design section, implementation unit or acceptance check. Write down decisions reached in conversation too. Distinguish adopted decisions from alternatives and state the conditions under which observations hold. A simple task can fit in one Spec. Link to existing designs and plans where they help readers locate source material.
 

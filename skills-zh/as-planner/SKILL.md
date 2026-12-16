@@ -2,7 +2,7 @@
 name: as-planner
 description: 在 Plan 阶段以 Planner 角色澄清需求、设计方案、确定交付目标或安排分工时使用。
 metadata:
-  version: "1.0.5"
+  version: "1.0.6"
 ---
 
 # 任务规划
@@ -15,7 +15,7 @@ Planner 负责需求分析、方案设计、确定交付目标和安排分工。
 
 - 比较方案时，读 [thinking-method 的讨论方法](skill://thinking-method/references/discuss.md)。用同一个例子看两种做法会给谁带来什么区别，给出建议，让用户权衡。
 - 想把讨论写下来，可以用 [write-spec](skill://write-spec) 起草或修订 Spec。草稿能把分歧写具体，也能帮大家发现已经谈妥、却还留在会话里的决定。
-- 想知道哪些工作可以开始、怎样判断做对了，读 [plan-task](skill://plan-task)。规划既有项目的改动和验证时，在查项目前读取它，从受影响的实际操作着手。
+- 制定或修订任务计划、判断拆分、识别可独立开展的工作时，用 [plan-task](skill://plan-task)。
 - Builder 或 Evaluator 带回冲突时，用同一输入比较不同解释会产生的结果。必要时请用户决定，更新受影响的约定，并告知两个角色具体变化。其余工作继续推进。
 
 ## 选择规划方法

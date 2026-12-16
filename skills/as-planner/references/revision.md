@@ -14,7 +14,9 @@ Distinguish three kinds of change first. If the original words already required 
 
 ## Prerequisite input changes
 
-The plan assumed the old version produced month-nested paths, but the actual output has only leaf directories. First check the fixed version the plan targets and the actual entry point, and find the first action that reads the wrong path. When the cause is unclear, read [diagnose](skill://diagnose). Confirm the path convention from the implementation or existing output and correct the fact directly. If the migration result the user originally requested is still reachable, use [plan-task](skill://plan-task) to revise the affected units' inputs, waits, acceptance conditions, and scenarios. Keep the full result originally promised. If two confirmed requirements can no longer both hold under the new baseline, list the specific conflict and ask the decision-maker for the trade-off. Independent units keep their original arrangement.
+The plan assumed the old version produced month-nested paths, but the actual output has only leaf directories. First check the fixed version the plan targets and the actual entry point, and find the first action that reads the wrong path. When the cause is unclear, read [diagnose](skill://diagnose). Confirm the path convention from the implementation or existing output and correct the fact directly.
+
+If the original migration goal is still reachable, update the affected acceptance scenarios and use [plan-task](skill://plan-task) to revise the units' inputs and dependencies. Keep the full result originally promised. If two confirmed requirements can no longer both hold under the new baseline, list the specific conflict and ask the decision-maker for the trade-off. Independent units keep their original arrangement.
 
 ## The candidate misses expectations
 

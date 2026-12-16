@@ -2,7 +2,7 @@
 name: write-spec
 description: 起草或修订任务 Spec，或需要把讨论结果写下来交给他人实施和验证时使用。
 metadata:
-  version: "1.0.8"
+  version: "1.0.9"
 ---
 
 # 编写任务 Spec
@@ -21,7 +21,7 @@ metadata:
 - 需要推敲接口和代码结构时，用 [code-design](skill://code-design)。
 - 需要区分类型表达的状态和约束时，用 [type-driven-design](skill://type-driven-design)。
 - 需要观察实际效果才能选择方案时，用 [prototype](skill://prototype) 比较。
-- 需要拆分实施单元、判断依赖，或寻找能区分预期行为和常见错误的验收场景时，用 [plan-task](skill://plan-task)。
+- 需要制定或修订 Spec 中的实施计划时，用 [plan-task](skill://plan-task) 安排工作单元及其依赖。
 
 把谈妥的决定和适用条件写在对应的设计、实施单元或验收项里。只在会话中谈过的决定也要写下来。区分已采纳的决定和备选方案，写清观察结果成立的条件。简单任务可以用一份 Spec 写全。已有设计稿或实施方案时，按需链接到原文，便于接手者找到材料。
 

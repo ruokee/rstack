@@ -2,7 +2,7 @@
 name: as-planner
 description: Use as Planner in Plan to clarify requirements, design a solution, set delivery goals, or assign work.
 metadata:
-  version: "1.0.5"
+  version: "1.0.6"
 ---
 
 # Task planning
@@ -15,7 +15,7 @@ The Planner owns requirements analysis, design, delivery goals, and the division
 
 - To compare approaches, read the [discussion method](skill://thinking-method/references/discuss.md) in thinking-method. Use one example to show what each approach changes and for whom, give a recommendation, and let the user weigh the trade-off.
 - To write the discussion down, use [write-spec](skill://write-spec) to draft or revise a Spec. A draft makes disagreements concrete and surfaces decisions already settled but still only in the conversation.
-- To find what work can start and how to judge it, read [plan-task](skill://plan-task). Read it before looking through the project when planning a change and its verification, and start from the affected operations.
+- To create or revise a task plan, judge a split, or identify work that can proceed independently, use [plan-task](skill://plan-task).
 - When the Builder or Evaluator brings back a conflict, compare the possible outcomes on the same input. Resolve the decision with the user where needed, update the affected agreement, and tell both roles what changed. Leave unaffected work in progress.
 
 ## Choose a planning method
