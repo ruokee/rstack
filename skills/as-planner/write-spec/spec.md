@@ -28,7 +28,9 @@ Check the draft against the sources in both directions. Does it include every re
 
 Cover the links and other sections and read each implementation unit on its own. Can the Builder tell where to start, when each action can proceed, and what to hand over to whom?
 
-Check that the Evaluator can distinguish the intended result from a plausible mistake. For example, hiding archived notes from the default view and deleting them can look identical there. The archive must still open the original note if preservation was agreed.
+Imagine a candidate that breaks a specific promise. Could it pass every acceptance scenario in the draft? Check which input, observation point, or expected result would expose the mistake. For example, hiding an archived note and deleting it look identical in the default view. If the agreement calls for keeping the note, check whether the original opens from the archive.
+
+If a gap remains and the assignment includes planning, [choose a scenario that exposes the mistake](../references/delivery.md#choose-acceptance-observations). If the assignment is only to write up existing decisions, preserve the agreement and point out the gap and its consequences. The Evaluator chooses how to gather evidence.
 
 Save the agreed parts as `Draft` while a decision affecting delivery remains open. Mark the Spec `Ready` when the agreement is clear and the handoff passes these checks. Apply the same standard after a revision.
 

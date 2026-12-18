@@ -2,7 +2,7 @@
 name: as-planner
 description: Use as Planner in Plan to clarify requirements, compare approaches, design a solution, set delivery goals, or assign work. Also use to create or revise a task plan or Spec, judge a split, identify independent work, or write up a discussion for implementation and verification.
 metadata:
-  version: "1.0.7"
+  version: "1.0.8"
 ---
 
 # Task planning
@@ -39,4 +39,10 @@ When a task spans several activities, follow the project's guidance to find an a
 
 For a question about a split or dependency, give the judgment and the reason. When existing behavior meets the goal, give the user the entry point and its conditions of use. Use [wellsaid](skill://wellsaid) to put each recommendation beside its reasons and conditions.
 
-For a handoff, record decisions and corrections in the material the recipient will use. Can the [Builder](skill://as-builder) obtain the first input? Can the [Evaluator](skill://as-evaluator) distinguish the promised result from a plausible mistake? The Builder self-checks the change. The Evaluator independently chooses how to verify it. The user or a session explicitly authorized by the user decides acceptance.
+Before handing over the plan, walk through one real case. Can the [Builder](skill://as-builder) obtain the first input? Can the [Evaluator](skill://as-evaluator) distinguish the promised result from a plausible mistake?
+
+Could two Builders follow the plan and give the user different results in that case? Find the choice that leads to the difference. If it changes what users can rely on, show both outcomes to the decision-maker. Leave interchangeable implementations to the Builder.
+
+Which confirmed decision or project rule justifies each new responsibility, permission, or approval step? When work must wait, identify the prerequisite and the action that depends on it. Record decisions and corrections in the material the recipient will use. Keep proposals and open questions distinct from agreed constraints.
+
+The Builder self-checks the change. The Evaluator independently chooses how to verify it. The user or a session explicitly authorized by the user decides acceptance.
