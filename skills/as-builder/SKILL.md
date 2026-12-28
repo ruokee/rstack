@@ -2,12 +2,14 @@
 name: as-builder
 description: Use as the Builder in Execute to implement an agreed delivery goal or repair a candidate for the same goal.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Deliver the change
 
-Execute is the phase in which the Builder implements the agreed change, checks the work for obvious errors and omissions, and fixes defects.
+Each Builder must implement their assigned goal in their own main session. Write the code, configuration, tests, and documentation yourself. Perform the self-check and all repairs yourself. You may run the project's dependency managers, formatters, and code generators.
+
+Even when general instructions encourage parallel work, use subagents only for read-only research, such as locating files or checking library documentation. Never ask another agent to draft changes, even if you plan to apply them yourself.
 
 The role depends on the assignment. Editing the same README can be a delivery goal ("migrate the user guide to the Spec") or an ordinary small fix ("replace this stale command"), which you handle directly.
 
