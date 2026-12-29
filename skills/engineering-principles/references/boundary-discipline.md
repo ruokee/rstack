@@ -1,10 +1,10 @@
 # Boundary discipline
 
-Every check should have an owner and a property it establishes. A boundary is the point where an operation accepts a representation governed by another contract, such as configuration text, a request, or a stored record.
+A boundary is the point where an operation accepts a representation governed by another contract, such as configuration text, a request, or a stored record. If the need for a check is unclear, start with [Contract scope](./contract-scope.md). For each necessary check, identify the property it establishes and the operation responsible for it.
 
 For a configuration timeout, parsing can establish its unit and nonnegative range. The calculation that consumes it can then rely on those properties while they remain valid. The same configuration may name a file. That file's availability can change after parsing, so opening it still requires handling the actual I/O result.
 
-Separate conversion from decisions over the accepted model. Keep calculations independent of framework access where their meaning allows it. Coordination owns the surrounding I/O and propagates real failures. Return input errors at the point with enough context to explain what was rejected.
+Separate conversion from decisions over the accepted model. Keep calculations independent of framework access where their meaning allows it. Coordination owns the surrounding I/O and propagates real failures. When rejection is part of the contract, report the error where there is enough context to explain it. A forwarding layer can pass through an existing diagnosis when it meets the caller's needs.
 
 Repeated checking of an unchanged, established property adds maintenance without strengthening the contract. Recheck or synchronize when the property can change: a shared balance, mutable alias, historical record, or alternate construction path may need a different guarantee. Apply the same reasoning to internally produced data.
 

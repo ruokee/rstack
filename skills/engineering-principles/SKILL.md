@@ -2,7 +2,7 @@
 name: engineering-principles
 description: Use when designing, implementing, changing, or reviewing engineering artifacts such as code, documentation, and configuration.
 metadata:
-  version: "1.0.6"
+  version: "1.0.7"
 ---
 
 # Engineering principles
@@ -32,8 +32,9 @@ Select and read relevant principles, then apply them within the task's constrain
 - [Make foundational decisions first](./references/foundational-decisions.md): Establish data structures, dependency order, and shared state first.
 - [Redesign from first principles](./references/redesign-from-first-principles.md): Reconsider the structure against the full requirements.
 - [Model the domain](skill://domain-driven-design/modeling/implementation.md): Represent concepts and rules in the structure.
+- [Contract scope](./references/contract-scope.md): Before adding or removing validation, rejection or fallback behavior, distinguish the preconditions callers must satisfy from the postconditions the implementation must guarantee.
 - [Type-system discipline](./references/type-system-discipline.md): Express constraints through types and construction.
-- [Boundary discipline](./references/boundary-discipline.md): Establish input contracts at system boundaries.
+- [Boundary discipline](./references/boundary-discipline.md): Place necessary checks where the responsible operation can establish the guarantee.
 - [Explicit ownership](skill://code-design/approaches/resource-lifecycle.md): Make ownership of state and resources clear.
 - [Isolate before sharing](./references/isolate-before-sharing.md): Eliminate sharing first, then handle necessary serialization.
 - [Idempotency](./references/idempotency.md): Make repeated execution and recovery converge on the intended result.

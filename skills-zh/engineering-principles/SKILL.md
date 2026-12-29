@@ -2,7 +2,7 @@
 name: engineering-principles
 description: 设计、实现、修改或审查代码、文档及配置等工程产物时使用。
 metadata:
-  version: "1.0.6"
+  version: "1.0.7"
 ---
 
 # 工程原则
@@ -32,8 +32,9 @@ metadata:
 - [先做基础决策](./references/foundational-decisions.md)：先明确数据结构、依赖顺序及共享状态。
 - [从第一性原理重新设计](./references/redesign-from-first-principles.md)：从完整需求重新判断结构。
 - [领域建模](skill://domain-driven-design/modeling/implementation.md)：用结构承载概念和规则。
+- [契约范围](./references/contract-scope.md)：增删校验、拒绝或兜底分支前，区分调用方应满足的前置条件和实现应保证的后置条件。
 - [类型系统纪律](./references/type-system-discipline.md)：用类型和构造过程表达约束。
-- [边界纪律](./references/boundary-discipline.md)：在系统边界建立输入契约。
+- [边界纪律](./references/boundary-discipline.md)：把必要的检查放在有责任且有能力建立保证的位置。
 - [明确所有权](skill://code-design/approaches/resource-lifecycle.md)：明确状态和资源由谁管理。
 - [共享前先隔离](./references/isolate-before-sharing.md)：先消除共享，再处理必要的串行。
 - [幂等性](./references/idempotency.md)：让重复执行及恢复收敛到预期结果。
