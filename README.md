@@ -45,7 +45,7 @@ Install recommended Skills as needed. English versions are in `./skills/`, and C
 
 - [blast-radius](./skills/blast-radius/SKILL.md): Trace proposed or implemented software changes to affected consumers, historical data, and runtime behavior. Identify decisive premises, gather proportionate evidence, preserve excluded paths, and choose concrete checks and rollback conditions.
 - [code-quality](./skills/code-quality/SKILL.md): Analyze code, tests, and code designs, and select or configure formatting, lint, custom rules, and type checking. Independently judge correctness, structure, tests, and change safety against contracts and counterevidence. Report locations, effects, and repair directions.
-- [create-verification](./skills/create-verification/SKILL.md): Create and maintain verification methods for specific objects. Agree on criteria and scope, select the necessary artifacts, build and exercise the method, and provide an entry point for later use.
+- [verification-engineering](./skills/verification-engineering/SKILL.md): Decide what evidence is enough. Design scenarios that expose likely mistakes, build verification maps for real user actions, calibrate methods, and prune redundant checks.
 
 ### Writing
 
@@ -64,6 +64,8 @@ Install an experimental Skill only when a task calls for it. English versions ar
 - [statechart](./experimental/skills/statechart/SKILL.md): Model stateful behavior, express safety and progress properties, draw reader-facing statecharts, and connect checks to implementation. Use a lightweight walkthrough or the complete TLA+/TLC example according to the question. Invoked on an explicit user request.
 
 ### Archive
+
+Use [verification-engineering](./skills/verification-engineering/SKILL.md) to design and maintain verification methods. The archive preserves [create-verification 1.0.0](./archive/skills/create-verification/).
 
 [as-planner](./skills/as-planner/SKILL.md) includes task planning and Spec writing. The last standalone editions are [plan-task 1.0.2](./archive/skills/plan-task/) and [write-spec 1.0.10](./archive/skills/write-spec/). To use an archived edition, install its entire directory. For standalone `write-spec` to create or revise an implementation plan, install `plan-task` alongside it.
 

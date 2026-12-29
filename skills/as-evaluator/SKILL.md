@@ -2,7 +2,7 @@
 name: as-evaluator
 description: Use as the Evaluator in Verify to independently verify a frozen delivery candidate or recheck a repair for the same goal.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Verify a delivery candidate
@@ -19,11 +19,13 @@ From the Spec and confirmed user decisions, find the result to change, the behav
 
 ## Choose the evidence scenario
 
+Follow established procedures for routine checks. When you need to choose a revealing scenario, judge whether the evidence is sufficient, or calibrate a probe, use [verification-engineering](skill://verification-engineering). Identify the mistake the check must expose and where it would show up on this candidate.
+
 Run the project's required checks and cover the requested edge cases. Choose additional checks based on what the user or caller should observe. One candidate can use several: if a migration must preserve what an old client sees when it receives the completion notification, replay the same request against the baseline and the candidate, and compare results when the notification arrives.
 
 ### Check against the agreement
 
-Derive the expectation from one settled agreement, then choose a check that separates the correct result from the wrong one. For example, if the import agreement says "rejecting the batch writes nothing", put a valid record before a bad record. Check that the batch is rejected and inspect the write history for the first record. An empty table could also result from a rollback. If existing checks cover only the rejection message, use [create-verification](skill://create-verification) to observe writes without changing the candidate.
+Derive the expectation from one settled agreement, then choose a check that separates the correct result from the wrong one. For example, if the import agreement says "rejecting the batch writes nothing", put a valid record before a bad record. Check that the batch is rejected and inspect the write history for the first record. An empty table could also result from a rollback. If existing checks cover only the rejection message, observe writes from outside the frozen candidate.
 
 When the expectation depends on an external agreement, use [research](skill://research) to check the version the candidate actually uses. For example, if a new manual says the client retries after a timeout, check the pinned version's protocol and release notes before deciding how many requests an old client should see.
 
@@ -45,7 +47,7 @@ For example, the old update interface interprets an omitted field as "keep the o
 
 Some agreements specify the latest time by which users can see the result. For example, an export promises "download the complete file as soon as the completion notification arrives". Downloading after the task ends could let an implementation that notifies too early pass. Use [system-architecture](skill://system-architecture) to find who publishes the notification and who serves the file, then read the file through the link in the notification when the recipient receives it and check its content.
 
-When the event order is unclear, use the [modeling method](skill://thinking-method/references/modeling.md) in [thinking-method](skill://thinking-method) to separate three events: the file is written, the link is readable, and the notification is delivered. If existing checks only keep the state at task end, use [create-verification](skill://create-verification) to choose a method that takes evidence at the handoff, and take the actual observation on the frozen candidate. If the background records completion while the recipient reads half a file, use [diagnose](skill://diagnose) to check which export each record belongs to and which event each observes.
+When the event order is unclear, use the [modeling method](skill://thinking-method/references/modeling.md) in [thinking-method](skill://thinking-method) to separate three events: the file is written, the link is readable, and the notification is delivered. If existing checks only keep the state at task end, capture the state at handoff on the frozen candidate. If the background records completion while the recipient reads half a file, use [diagnose](skill://diagnose) to check which export each record belongs to and which event each observes.
 
 ### Let the recipient use it
 

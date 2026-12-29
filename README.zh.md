@@ -45,7 +45,7 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 - [blast-radius](./skills-zh/blast-radius/SKILL.md)：从拟议或已实现的软件改动追踪受影响的消费者、历史数据及运行行为。识别决定结论的前提，取得相称证据，保留已排除路径，确定具体检查及回退条件。
 - [code-quality](./skills-zh/code-quality/SKILL.md)：分析代码、测试及代码设计的质量，选择或配置格式化、lint、自定义规则及类型检查。按契约及反证独立判断正确性、结构、测试和变更安全性，说明问题位置、影响及修复方向。
-- [create-verification](./skills-zh/create-verification/SKILL.md)：为具体对象创建和维护验证方法。明确判据及范围，选择必要产物，建设并实际使用方法，提供后续使用入口。
+- [verification-engineering](./skills-zh/verification-engineering/SKILL.md)：判断证据是否充分。设计能暴露常见错误的场景，按真实用户操作建立验证地图，校准验证方法，裁剪冗余检查。
 
 ### 写作
 
@@ -64,6 +64,8 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 - [statechart](./experimental/skills-zh/statechart/SKILL.md)：建模状态行为，表达安全性和进展性质，绘制读者视角的状态图，将检查对应到实际实现。按问题选择轻量推演或完整的 TLA+/TLC 示例，由用户显式请求调用。
 
 ### 归档
+
+设计和维护验证方法时使用 [verification-engineering](./skills-zh/verification-engineering/SKILL.md)。归档保留 [create-verification 1.0.0](./archive/skills-zh/create-verification/)。
 
 [as-planner](./skills-zh/as-planner/SKILL.md) 包含任务计划和 Spec 写作方法。最后独立版为 [plan-task 1.0.2](./archive/skills-zh/plan-task/) 和 [write-spec 1.0.10](./archive/skills-zh/write-spec/)。使用独立版时，安装对应的完整目录。需要用独立版 `write-spec` 制定或修订实施计划时，同时安装 `plan-task`。
 

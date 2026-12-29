@@ -2,7 +2,7 @@
 name: improve
 description: Use when iteratively improving an existing artifact against a clear goal through before-and-after comparison.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Improve
@@ -36,7 +36,9 @@ Identify the initial baseline and the current accepted version. Keep enough info
 
 Observe the baseline under the agreed method, including the properties that must remain intact. Record its version, inputs, evaluation method, and relevant conditions. Reuse existing results when those conditions match.
 
-Check that the evaluation can distinguish the outcomes that matter. Prefer existing checks and tools; add only the measurement capability the comparison needs. Preserve the original version when it already meets the goal.
+Check that the evaluation can distinguish the outcomes that matter. Prefer existing checks and tools. Changing only the sample size uses the same method. Keep the original version when it already meets the goal.
+
+If the comparison needs a different observation point, detection rule, or criterion, use [verification-engineering](skill://verification-engineering) to add and calibrate only the missing capability. For example, measuring time to first byte requires observing arrival, even if total duration is already recorded. Apply the same method to the baseline and candidate.
 
 Proceed when the starting point is identifiable, recoverable, and supported by comparable observations.
 

@@ -2,7 +2,7 @@
 name: use-rstack
 description: Use when choosing a Skill or playbook, connecting activities, or resuming work across activities. Read the relevant specialist Skill directly when the activity is already clear.
 metadata:
-  version: "1.0.12"
+  version: "1.0.13"
 ---
 
 # Use rstack
@@ -53,7 +53,7 @@ Look up the named Skill through the host's Skill mechanism. If it is unavailable
 - `engineering-principles`: Select relevant principles while designing, implementing, changing, or reviewing code, documentation, or configuration.
 - `blast-radius`: Trace a proposed or implemented software change to affected consumers and choose behaviors to recheck.
 - `code-quality`: Judge code, tests, code designs, refactoring, or migrations, or select and configure formatting, lint, custom rules, and type checking.
-- `create-verification`: Create or maintain a verification method and its supporting artifacts. Execute an existing verification plan under that plan's instructions.
+- `verification-engineering`: Choose verification scenarios, judge coverage and evidence, build or audit methods and verification maps, or prune checks. Run an established procedure directly.
 
 ### Write for the reader
 

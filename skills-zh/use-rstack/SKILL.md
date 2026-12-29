@@ -2,7 +2,7 @@
 name: use-rstack
 description: 需要选择 Skill 或 playbook、衔接相关活动，或跨活动接续工作时使用。活动已明确时直接读取相应专业 Skill。
 metadata:
-  version: "1.0.12"
+  version: "1.0.13"
 ---
 
 # 使用 rstack
@@ -53,7 +53,7 @@ metadata:
 - `engineering-principles`：设计、实现、修改或审阅代码、文档及配置时，选择相关工程原则。
 - `blast-radius`：从拟议或已实现的软件改动追踪受影响的消费者，选择需要复查的行为。
 - `code-quality`：判断代码、测试、代码设计、重构或迁移的质量，或选择及配置格式化、lint、自定义规则和类型检查。
-- `create-verification`：创建或维护验证方法及其支撑产物。执行已有验证方案时遵循该方案的说明。
+- `verification-engineering`：选择验证场景，判断覆盖范围和证据是否充分，建设或审计验证方法及验证地图，裁剪检查。日常运行直接遵循已有步骤。
 
 ### 面向读者写作
 
