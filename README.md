@@ -55,6 +55,7 @@ For the recommended setup, install all Skills from one directory: `./skills/` fo
 
 Install an experimental Skill only when a task calls for it. English versions are in `./experimental/skills/`, and Chinese versions are in `./experimental/skills-zh/`.
 
+- [clean-comments](./experimental/skills/clean-comments/SKILL.md): On explicit request, remove redundant or obsolete comments from selected code. Keep useful explanations and bring uncertain constraints to the user for a decision.
 - [feature-map](./experimental/skills/feature-map/SKILL.md): Build and maintain a project index from user-visible features to their entry points and implementation. Use the map to locate existing behavior during planning, implementation, and verification.
 - [grilling](./experimental/skills/grilling/SKILL.md): Use it to turn a rough idea or an existing plan into a specification you can act on. It checks available evidence, asks focused questions in rounds, and records decisions and open questions.
 - [msgspec](./experimental/skills/msgspec/SKILL.md): Define structs and configure their fields and options. Validate data against types and constraints, convert inputs to a target type, and encode or decode data. Covers tagged unions and custom hooks.

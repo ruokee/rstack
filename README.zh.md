@@ -55,6 +55,7 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 仅在任务确实需要时安装实验性 Skill。英文版位于 `./experimental/skills/`，中文版位于 `./experimental/skills-zh/`。
 
+- [clean-comments](./experimental/skills-zh/clean-comments/SKILL.md)：按用户明确请求清理指定代码中多余、过时的注释。保留有用的说明，存疑的约束交给用户判断。
 - [feature-map](./experimental/skills-zh/feature-map/SKILL.md)：建立和维护项目功能地图，从用户用语查到功能入口及实现位置，供规划、实现和验证时定位现有行为。
 - [grilling](./experimental/skills-zh/grilling/SKILL.md)：想把初步想法或已有方案整理成可执行的规格时，用它核对已有证据、分轮追问，并记录已定事项和待解问题。
 - [msgspec](./experimental/skills-zh/msgspec/SKILL.md)：定义结构体，配置字段和选项。按类型和约束验证数据，将输入转换为指定类型，并处理编码与解码。也介绍标签联合和自定义钩子的用法。
