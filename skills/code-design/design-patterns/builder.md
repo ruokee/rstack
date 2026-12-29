@@ -8,6 +8,12 @@ Put required information in the initial constructor, require it through typed st
 
 Use a builder when inputs arrive in stages or optional combinations make direct construction difficult. A named-field record or ordinary constructor is simpler for a small independent set of values. Cloning an existing value can fit small variations when its ownership and copying costs are acceptable.
 
+## Try the direct call first
+
+When the caller already has `start`, `end` and `step`, a checked `RangePlan::new(start, end, step)?` can establish the whole contract at once. If only `step` is optional, compare a default plus a method that takes `NonZeroUsize`. In Python, keyword arguments and defaults on a record often suffice.
+
+Now suppose one stage supplies the bounds and another decides which options to apply before validation. A builder can hold the incomplete choices, keep `values()` off that intermediate object and reject conflicting settings at `build`. If every intermediate value is already usable, compare configuring the product directly. Keep a builder when callers benefit from the distinction between incomplete and usable, or from separating construction steps from the representation.
+
 ## Consume intermediate state
 
 This complete Rust 2021 example illustrates consuming options and a checked cross-field rule. It constructs a half-open integer range with a nonzero step. Empty ranges are valid. Reversed bounds are rejected. For this small value, a checked constructor would also be a reasonable API.

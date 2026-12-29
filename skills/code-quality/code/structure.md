@@ -20,7 +20,7 @@ Strings, numbers, and mappings become a problem when callers repeatedly interpre
 
 Check which invalid states the representation excludes and whether its guarantees come from compile-time checks, runtime checks, or usage conventions. Trace invariants through construction, mutation, aliasing, access, and nested mutable data. Judge field-assignment restrictions separately from the mutability of nested data. Choose runtime validation according to the project's input contract.
 
-When fixing a demonstrated misuse requires changing the type model, use [type-driven-design](skill://type-driven-design). Show how the proposed types address the misuse at the call site. For example, distinct value types can prevent a unit or identity mix-up. An enum or record can make required combinations explicit.
+When fixing a demonstrated misuse requires changing the type model, use [type design](skill://code-design/type-design/overview.md). Show how the proposed types address the misuse at the call site. For example, distinct value types can prevent a unit or identity mix-up. An enum or record can make required combinations explicit.
 
 Keep checks at the responsible construction or mutation boundary. Extra types also introduce conversions and interfaces; choose them for the actual rule they enforce.
 

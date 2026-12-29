@@ -34,7 +34,11 @@ Preserve distinct lifetimes and consistency boundaries when moving code. Copying
 
 Enumerate affected producers, consumers, constructors, persistence formats, and documentation. If the switch order depends on finding who still uses the old path, use [blast-radius](skill://blast-radius) to trace those consumers and the behavior they rely on.
 
-Choose a switch order that keeps valid intermediate states. A coordinated replacement can be simpler when all consumers move together. Independently released consumers may require a deliberate compatibility period.
+Start with the agreed scope and rollout constraints. Map each old input, result and stored record to its target behavior. For representation changes use [existing types](./type-design/existing-types.md) to account for historical gaps.
+
+Switch consumers together when they ship together. If releases must be staged, keep a complete operation usable from producer through consumer at each step. Identify the starting representation, authoritative writer, direction of conversion, remaining readers and evidence that permits removal. An adapter still serving an external contract belongs in the target.
+
+For example, migrate an importer and display to new result types while writing the existing format for an old summary reader. When switching the reader, compare the same batch's immediate and restored results. Assess rollback of code, recovery of stored data and effects already delivered separately.
 
 Migrate all consumers within the chosen cutover and remove obsolete paths. Give any compatibility path an actual obligation and a removal condition. Preserve unique behavior coverage when updating checks. Assertions tied solely to a discarded internal shape should leave with that shape.
 

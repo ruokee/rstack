@@ -2,7 +2,7 @@
 
 A design question can start from usage: who does what under which conditions, and what result do they expect? When an order is partly shipped, for example, "cancel the order" may mean cancelling the remaining items, or it may mean refunding the shipped part. Laying both results out helps the user clarify intent, and it shows which distinctions the interface must express.
 
-Use [domain-driven-design](skill://domain-driven-design) to clarify business meaning, and [system-architecture](skill://system-architecture) to find who holds the data and owns recovery. [code-design](skill://code-design) helps work out how callers complete an operation, and [type-driven-design](skill://type-driven-design) helps express the data and state that operation needs. Following one call through produces evidence that can send you back to revise an earlier design.
+Use [domain-driven-design](skill://domain-driven-design) to clarify business meaning, and [system-architecture](skill://system-architecture) to find who holds the data and owns recovery. [code-design](skill://code-design) helps work out how callers complete an operation, and [type design](skill://code-design/type-design/overview.md) helps express the data and state that operation needs. Following one call through produces evidence that can send you back to revise an earlier design.
 
 [Sketching a migration order](../plan-task/plan.md) can expose a design question. If two units interpret the same field differently, compare what their readers would get. A [draft Spec](../write-spec/spec.md) can record the two interpretations while the decision is open.
 
@@ -32,11 +32,11 @@ Use [blast-radius](skill://blast-radius) to trace actual callers along public en
 
 ## Data representation
 
-When illegal combinations can be constructed; when absent, explicitly cleared, empty collection, and not-yet-obtained cases are mixed together; when two identifiers of the same kind can be swapped; when the internal model, transport format, and persistence format disagree; or when type escapes keep recurring, the data shape has not yet stated the judgment. Read [type-driven-design](skill://type-driven-design); read [existing models](skill://type-driven-design/references/existing-models.md) first when changing an existing model.
+When illegal combinations can be constructed; when absent, explicitly cleared, empty collection, and not-yet-obtained cases are mixed together; when two identifiers of the same kind can be swapped; when the internal model, transport format, and persistence format disagree; or when type escapes keep recurring, the data shape has not yet stated the judgment. Read [type design](skill://code-design/type-design/overview.md); read [existing types](skill://code-design/type-design/existing-types.md) first when changing an existing model.
 
 For example, take a history record with an explicit `null`, and hand it to the baseline and the candidate query. Then compare a record with a missing field the same way. If the agreement preserves old behavior, a candidate that returns records the baseline skipped is a regression. Identifiers work the same way: would swapping two identifiers with the same underlying type point at the wrong object? Starting from real calls shows which roles, units, or states deserve their own type.
 
-Trace how a record is constructed, updated, and read back, and find which step establishes each guarantee. When planning a migration, use the old and new field mapping to check how producers, consumers, and historical data batches read and write. A Python project can combine the existing model with [Python type models](skill://type-driven-design/references/python.md) from type-driven-design.
+Trace how a record is constructed, updated, and read back, and find which step establishes each guarantee. When planning a migration, use the old and new field mapping to check how producers, consumers, and historical data batches read and write. For language mechanisms, see the [Python](skill://code-design/type-design/python.md) and [Rust](skill://code-design/type-design/rust.md) guides in `code-design`.
 
 Go back to business rules when business meaning is still missing; do not let types decide the rule. Constructor internals, private field types, and in-module naming are left to implementation. External schemas, persistence formats, and semantic distinctions that change behavior must be settled at handoff.
 
@@ -70,7 +70,7 @@ A goal constrains design or implementation. Algorithms, data structures, caching
 
 ## State semantics
 
-Put state on the table when results depend on the allowed transitions and ordering; when cancel, retry, or recovery semantics are unclear; when multiple participants interleave operations; when a crash leaves state unexplained; or when state is visible to consumers and nobody states what each state promises. Read [type-driven-design](skill://type-driven-design) first for single-object semantics and representation; return to [boundaries](skill://system-architecture/core/boundaries.md) for protocol boundaries and write authority.
+Put state on the table when results depend on the allowed transitions and ordering; when cancel, retry, or recovery semantics are unclear; when multiple participants interleave operations; when a crash leaves state unexplained; or when state is visible to consumers and nobody states what each state promises. Read [type design](skill://code-design/type-design/overview.md) first for single-object semantics and representation; return to [boundaries](skill://system-architecture/core/boundaries.md) for protocol boundaries and write authority.
 
 Use [modeling](skill://thinking-method/references/modeling.md) to separate "local wait" from "external operation": the caller has timed out while the external operation may still succeed. Write down who can change state and who can observe the result, then walk both "the request completes first" and "the cancellation arrives first". These two paths help state what cancellation, a late result, and recovery should each do.
 

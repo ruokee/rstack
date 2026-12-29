@@ -2,7 +2,7 @@
 
 一个设计问题可以从用法问起：谁在什么情况下做什么，希望看到什么结果？例如，订单已经部分发货，此时说“取消订单”，可能指取消剩下的商品，也可能涉及已发货部分的退款。把两种结果摆出来，既能帮助用户澄清意图，也能看出接口需要表达哪些区别。
 
-用 [domain-driven-design](skill://domain-driven-design) 理清业务含义，用 [system-architecture](skill://system-architecture) 找到持有数据、承担恢复责任的人或组件。[code-design](skill://code-design) 帮助推敲调用方怎样完成操作，[type-driven-design](skill://type-driven-design) 帮助表达操作所需的数据和状态。沿同一次调用追下去，得到的证据可以让你回头修正早先的设计。
+用 [domain-driven-design](skill://domain-driven-design) 理清业务含义，用 [system-architecture](skill://system-architecture) 找到持有数据、承担恢复责任的人或组件。[code-design](skill://code-design) 帮助推敲调用方怎样完成操作，[类型设计](skill://code-design/type-design/overview.md) 帮助表达操作所需的数据和状态。沿同一次调用追下去，得到的证据可以让你回头修正早先的设计。
 
 [试排迁移顺序](../plan-task/plan.md)也能发现设计问题。两个单元对同一个字段各有理解时，对比两边的读者分别会得到什么结果。取舍待定时，可以把两种解释写进 [Spec 草稿](../write-spec/spec.md)。
 
@@ -32,11 +32,11 @@
 
 ## 数据表示
 
-非法组合能被构造出来，未提供、显式清空、空集合和尚未取得混在一起，两个同类标识可以互换，内部模型、传输格式和持久化格式含义不一，或者类型逃逸反复出现，都说明数据形状还没把判断说清。读 [type-driven-design](skill://type-driven-design)；改既有模型先读[已有模型](skill://type-driven-design/references/existing-models.md)。
+非法组合能被构造出来，未提供、显式清空、空集合和尚未取得混在一起，两个同类标识可以互换，内部模型、传输格式和持久化格式含义不一，或者类型逃逸反复出现，都说明数据形状还没把判断说清。读 [类型设计](skill://code-design/type-design/overview.md)；改既有模型先读[既有类型](skill://code-design/type-design/existing-types.md)。
 
 例如，取一条含显式 `null` 的历史记录，分别交给基线和候选查询；再对一条字段缺失的记录做相同的比较。如果约定保留旧行为，候选返回基线曾跳过的记录就是回归。标识也可以这样推敲：交换两个底层类型相同的标识会不会指向错误对象？从真实调用出发，可以判断哪些角色、单位或状态值得用独立类型表达。
 
-追踪一条记录怎样构造、更新和重新读取，找出每项保证由哪一步建立。安排迁移时，用新旧记录的字段映射核对生产者、消费者和历史数据各批次的读写方式。Python 项目可以结合现有模型，参考 [type-driven-design 的 Python 表示方法](skill://type-driven-design/references/python.md)选择合适的类型。
+追踪一条记录怎样构造、更新和重新读取，找出每项保证由哪一步建立。安排迁移时，用新旧记录的字段映射核对生产者、消费者和历史数据各批次的读写方式。语言机制见 `code-design` 的 [Python](skill://code-design/type-design/python.md) 和 [Rust](skill://code-design/type-design/rust.md) 专页。
 
 业务含义还缺时回业务规则，别让类型替规则作决定。构造器内部、私有字段类型、模块内命名留给实施；对外 schema、持久化格式和会改变行为的语义区别要到交接时明确。
 
@@ -70,7 +70,7 @@
 
 ## 状态语义
 
-结果取决于允许的转移和顺序，取消、重试或恢复的语义不清，多个参与者会交错操作，崩溃后状态解释不通，或者状态对消费者可见却没人说清每种状态承诺什么时，把状态放在桌面上。单对象语义和表示先读 [type-driven-design](skill://type-driven-design)；协议边界和写入权威回[系统边界](skill://system-architecture/core/boundaries.md)。
+结果取决于允许的转移和顺序，取消、重试或恢复的语义不清，多个参与者会交错操作，崩溃后状态解释不通，或者状态对消费者可见却没人说清每种状态承诺什么时，把状态放在桌面上。单对象语义和表示先读 [类型设计](skill://code-design/type-design/overview.md)；协议边界和写入权威回[系统边界](skill://system-architecture/core/boundaries.md)。
 
 用 [modeling](skill://thinking-method/references/modeling.md) 把“本地等待”和“外部操作”分开：调用方已经超时，外部操作仍可能成功。分别写出谁能改变状态、谁能观察结果，再走一遍“请求先完成”和“取消先到达”。这两条路径有助于说清取消、迟到的结果和恢复各应怎样处理。
 

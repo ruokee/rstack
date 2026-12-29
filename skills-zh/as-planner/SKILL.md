@@ -2,7 +2,7 @@
 name: as-planner
 description: 在 Plan 阶段以 Planner 角色澄清需求、比较方案、推敲设计、确定交付目标或安排分工时使用。也适用于制定或修订任务计划、判断拆分、识别可独立开展的工作、起草或修订 Spec，以及把讨论结果写下来交给他人实施和验证。
 metadata:
-  version: "1.0.9"
+  version: "1.0.10"
 ---
 
 # 任务规划

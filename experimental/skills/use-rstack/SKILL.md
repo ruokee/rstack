@@ -2,7 +2,7 @@
 name: use-rstack
 description: Use when choosing a Skill or playbook, connecting activities, or resuming work across activities. Read the relevant specialist Skill directly when the activity is already clear.
 metadata:
-  version: "1.0.14"
+  version: "1.0.15"
 ---
 
 # Use rstack
@@ -44,8 +44,7 @@ Look up the named Skill through the host's Skill mechanism. If it is unavailable
 
 - `system-architecture`: Decide system boundaries, responsibilities, interactions, operating structure, or system-level technology choices.
 - `domain-driven-design`: Clarify domain meanings and business rules, choose bounded contexts, or design and evolve domain models.
-- `code-design`: Design code structure or improve existing interfaces, modules, dependencies, and ownership.
-- `type-driven-design`: Design, diagnose, or evolve type models for data shapes, semantic distinctions, states, and operation contracts.
+- `code-design`: Design or refactor code, derive types, states and interfaces, choose data layouts, diagnose structural problems, or plan an agreed cutover.
 - `prototype`: Answer a design or feasibility question with a disposable implementation that compares alternatives or exposes actual layout, interaction, behavior, or timing.
 
 ### Check engineering work

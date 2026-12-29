@@ -2,7 +2,7 @@
 name: as-evaluator
 description: Use as the Evaluator in Verify to independently verify a frozen delivery candidate or recheck a repair for the same goal.
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # Verify a delivery candidate
@@ -41,7 +41,7 @@ When checking an interface promise, use [code-design](skill://code-design) to ju
 
 When the agreement requires keeping old behavior, find the version and entry that users rely on. Have the baseline and the candidate process the same input from the same state, and compare results from the same caller. For behavior the agreement explicitly changes, judge by the new agreement. If the documentation description conflicts with the measured baseline, keep both and point out which compatibility promise needs clarification.
 
-For example, the old update interface interprets an omitted field as "keep the original value" and an explicit empty value as "clear the original value". Use [type-driven-design](skill://type-driven-design) to find the two inputs that are easy to merge during parsing. For each version, start from a record whose field has a value, send an omit or clear request, then read the record back. If a gateway converts empty values into missing fields, use [blast-radius](skill://blast-radius) to trace old clients that pass through the gateway, and compare again from the entry they actually call.
+For example, the old update interface interprets an omitted field as "keep the original value" and an explicit empty value as "clear the original value". Use [type design](skill://code-design/type-design/overview.md) to find the two inputs that are easy to merge during parsing. For each version, start from a record whose field has a value, send an omit or clear request, then read the record back. If a gateway converts empty values into missing fields, use [blast-radius](skill://blast-radius) to trace old clients that pass through the gateway, and compare again from the entry they actually call.
 
 ### Observe the critical moment
 

@@ -25,6 +25,8 @@ Construct concrete dependencies where configuration and lifetime are known, then
 
 Explicit parameters usually make the graph visible. A container can manage genuinely varied scopes or assembly. A global service locator moves dependency discovery into hidden lookups, which makes construction and failures harder to trace.
 
+Runtime configuration can select a store and call a generic function in each branch. Compare an enum with a trait object when the implementation must outlive the branch under one type. See [Rust assembly](../type-design/rust.md#choose-the-implementation-at-the-right-scope).
+
 ## Keep the boundary useful
 
 Stable pure helpers and language-library operations often remain direct dependencies. A boundary earns its cost by containing a real policy, conversion, lifecycle, variation, or useful isolation requirement. Check the actual responsibility rather than the number of implementations.

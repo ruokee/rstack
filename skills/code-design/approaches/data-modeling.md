@@ -1,39 +1,47 @@
 # Data modeling
 
-Data modeling defines meaning, identity, legal shapes, and transformations. Start with the operations and invariants the data must support. A convenient serialization format is one constraint among them.
+Start with the questions a reader must answer and the changes a writer must make. Separate three decisions: which facts exist, what each boundary represents, and how the workload accesses the bytes.
 
-## Choose the logical shape
+## Identify a fact
 
-- Use records for fields that exist together and have independent values.
-- Use variants for mutually exclusive cases with different required data. Derive a status label from the variant instead of storing a separately writable label.
-- Give identifiers and units distinct types when confusing them would violate a real contract. A type alias can improve vocabulary while retaining the same underlying type; a newtype can enforce a distinction.
-- Separate a stored authority from a snapshot, projection, or derived value. Define how derived data stays current when it is retained.
-- State numeric range, precision, rounding, and missing-value semantics at the boundary that owns them.
+Pick one record. What does it represent, how is it identified, and for what instant or period is it true? Give each relationship its cardinality in both directions. Decide whether order, duplicates and missing values carry meaning. Try adding a second item, deleting the last one, moving an item and replaying the same input.
 
-For example, a payment can be pending, paid with a receipt, or failed with a reason. A closed sum type associates each payload with its case. Several independent booleans and optional fields would admit combinations the contract never uses.
+A profile has at most one current nickname. A change log can hold many updates for the same profile. An absent nickname in the profile means the user has none. An omitted field in an update means keep the current value. Storing just the final profile loses the sequence of changes. Keep history when an operation needs to reconstruct it.
 
-## Separate shape from validity
+Name the authority for each fact and the operation that changes it. A count obtained from rows is a projection. A count recorded on an issued invoice may be a historical fact. If storing both a derived count and its inputs, decide who refreshes it, when readers may see lag, and how to rebuild it. Check which facts must change atomically and what happens under concurrent updates.
 
-A well-shaped value can still violate a domain rule. A floating-point number can be non-finite. A date range can end before it starts. An identifier can refer to a missing record. Enforce each required property at the owner that has enough information.
+## Preserve meaning across boundaries
 
-Distinguish static guarantees, runtime parsing, checked construction, controlled mutation, and caller preconditions. Rust enums constrain variants at compilation. Public variants still permit direct construction. Python annotations support static checking. They do not validate arbitrary runtime input.
+For each input, stored representation and output, identify the schema owner and the distinctions consumers need. Use the same representation where meaning and lifetime agree. Introduce a conversion where they differ. Record which facts can be reconstructed and which are discarded. Include historical readers in [cutover design](../existing-code.md).
 
-Immutable values can preserve an established invariant by restricting mutation. Nested mutable objects and shared aliases need their own policy. Immutability alone does not establish validity at construction.
+For money, choose currency, units, accepted syntax, precision, rounding point and overflow behavior before converting amounts to integers. With half-up rounding to cents, two lines of 0.005 each yield 0.02 when rounded separately and 0.01 when summed first. The owner of the business rule decides which total is due.
 
-Restoring an observed state from storage and authorizing a transition into that state are different contracts. Read [State machine](./state-machine.md) when the permitted history matters.
+When two endpoints appear together, first decide whether a single endpoint is meaningful. For all-or-nothing intervals, [type design](../type-design/overview.md) can carry that decision through calls. For a state read from storage, [transition rules](./state-machine.md) determine what may happen next.
 
-## Make transformations explicit
+## Decide whether two shapes should share a type
 
-Identify the representations produced by parsing, validation, normalization, computation, and serialization. Combine stages when they share one useful contract; keep distinct meanings visible when later consumers need the difference.
+A local tool shows `User { id, name, email }` exactly as it stores it. Remove the `UserResponse` copy on paper. If every supported reader needs the same fields, updates and release schedule, the tool can use the record directly. Comparing field lists alone misses the deciding contract.
 
-For monetary input, define the currency, accepted decimal syntax, rounding point, and overflow behavior before converting to integer units. Rounding each row and rounding an aggregate can produce different results. Avoid letting the runtime's incidental numeric defaults choose a business rule.
+Now give the response an independent compatibility promise. The internal record may gain a field before the public API can expose it. Make the output owner select fields explicitly. A projection or serializer may suffice. Add a separate response type when consumers need that stable shape in their calls or the schema has a separate owner. If the distinction goes away, check whether the mapping still does useful work.
 
-## Choose physical layout from access
+A create request may have no ID yet. If the server assigns it, accepting an existing user with an optional ID forces every consumer to ask whether creation has happened. Limit that uncertainty to the input. Conversely, the same values can use different physical layouts behind one public interface.
 
-Logical shape and physical layout are separate decisions. An array of structures keeps each record's fields together. A structure of arrays can improve a scan over only a few fields, at the cost of coordinating parallel arrays and record updates.
+## Choose a physical layout
 
-Inspect actual representation. A Rust `Vec<Record>` stores its records contiguously, while each record's owned strings may refer to separate allocations. A Python list stores references to objects. Merely replacing dictionaries with typed records is insufficient evidence of cache locality or memory density.
+Trace the hot operation. Which fields does it touch together, in what order, at what volume, and how often do records change? Include the cost of producing and consuming the chosen layout.
 
-Measure representative access, allocation, copying, and retention. Borrow data when its lifetime permits it. Move owned values when ownership changes. Use bounded batches for large inputs, and justify in-place mutation through its ownership contract.
+- **Array of structures.** Processing most fields of one sample at a time favors keeping them together. A Rust `Vec<Sample>` holds the samples contiguously. A `String` field can still point to a separate allocation.
+- **Structure of arrays.** Scanning only timestamps and temperatures across many samples may benefit from dense columns. Give one owner responsibility for appends, removals and permutations across all columns. Sorting timestamps alone would pair readings with the wrong times.
+- **References.** A Python list stores references. Changing dictionaries to records changes per-object storage. Measure the representation actually traversed before predicting locality or density.
 
-See [Object-oriented](./object-oriented.md) for controlled state and [Functional core](./functional-core.md) for explicit transformations.
+Compare representative reads and updates at the same scale. Count allocations, copies, peak retained memory and conversions. Include assembly and reordering costs. Check a deletion or permutation for correct field pairing. Preserve a convenient public record view when the storage owner can provide it at acceptable cost. For large inputs consider bounded batches and [resource lifetimes](./resource-lifecycle.md) before borrowing or mutating in place.
+
+## Change one access pattern
+
+Take samples with a timestamp, temperature, humidity and device ID. Keep the same public sample throughout. Compare each change with a single append-only sequence:
+
+- A lookup by device across otherwise unrelated samples calls for a way to find positions. An index from device to positions can help even if rows stay intact. Account for index maintenance when deleting or moving rows.
+- A time-window query over time-ordered samples can search for two bounds and scan a slice. Out-of-order arrivals change the cost of keeping that order. Compare sorting sealed batches with maintaining an ordered index.
+- Repeated aggregates per device may justify partitions or a cached aggregate. Ask whether a late correction can retract a previous contribution, and which reader needs fresh results. For an occasional aggregate, compare one scan.
+
+An index changes how to find records. A column layout changes what travels through memory during the scan. A projection changes which facts are retained. Measure the bottleneck that motivated the change and include the writes that maintain the new structure.

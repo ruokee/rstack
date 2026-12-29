@@ -36,8 +36,7 @@ For the recommended setup, install all Skills from one directory: `./skills/` fo
 
 - [system-architecture](./skills/system-architecture/SKILL.md): Analyze, design, evaluate, select, and evolve systems built from software, people, processes, facilities, or external organizations. Trace responsibilities, handoffs, resources, state, and failure through concrete scenarios. Use the general core with software references for data, distributed guarantees, migration, technology choices, and AI systems.
 - [domain-driven-design](./skills/domain-driven-design/SKILL.md): Explore domain knowledge, build a ubiquitous language, choose bounded contexts and strategic priorities, express invariants and domain operations, and evolve models as understanding changes. Use focused references for identity, aggregates, lifecycle, events, implementation, and validation.
-- [code-design](./skills/code-design/SKILL.md): Design types, interfaces, modules, dependencies, and state ownership from real caller usage. Improve existing structures and revisit assumptions exposed during implementation.
-- [type-driven-design](./skills/type-driven-design/SKILL.md): Design types from operations and meaning. Diagnose existing models, complete the target design, and migrate producers and consumers in coherent batches. Use Python guidance and a complete batch import example to examine representations, caller readability, and actual guarantees.
+- [code-design](./skills/code-design/SKILL.md): Derive interfaces, modules and resource ownership from rules callers keep repeating. Use [type design](./skills/code-design/type-design/overview.md) to express valid uses and [data modeling](./skills/code-design/approaches/data-modeling.md) to choose facts and layout. Includes Python and Rust examples and guidance on diagnosing and migrating existing code.
 - [prototype](./skills/prototype/SKILL.md): Answer design choices and feasibility questions through low-cost, disposable prototypes. Compare meaningful alternatives under comparable conditions, observe the actual interface or runtime, and hand off evidence, tradeoffs, a recommendation, and a runnable artifact.
 
 ### Verification and review
@@ -64,6 +63,8 @@ Install an experimental Skill only when a task calls for it. English versions ar
 - [use-rstack](./experimental/skills/use-rstack/SKILL.md): Use this optional index to choose a Skill or playbook, connect activities, or resume work.
 
 ### Archive
+
+[code-design](./skills/code-design/SKILL.md) includes type design. The last standalone edition is [type-driven-design 1.0.5](./archive/skills/type-driven-design/).
 
 Use [verification-engineering](./skills/verification-engineering/SKILL.md) to design and maintain verification methods. The archive preserves [create-verification 1.0.0](./archive/skills/create-verification/).
 

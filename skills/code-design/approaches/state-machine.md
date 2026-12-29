@@ -72,6 +72,8 @@ fn main() {
 
 The enum defines legal shapes. The private field and transition operation control this object's history. Callers can construct a separate `State` value. They cannot replace the private field through this API. The caller remains responsible for the authority of the observation supplied to `apply`.
 
+This guard admits only `Pending`. Adding `Reviewing` leaves that decision intact. If each new state requires an explicit decision about permitted events, match the states exhaustively so the compiler prompts for it. Compare a late completion after cancellation in [job state](../type-design/job-state.md). Check the snapshot, permission to transition and preservation after rejection separately.
+
 ## Place effects at their consistency boundary
 
 The example changes local memory. A payment provider call has its own outcome, which may be unknown after a timeout. Represent uncertainty when it belongs to the domain. Converting that timeout into a known failure would permit incorrect later transitions.

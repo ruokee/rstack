@@ -10,7 +10,7 @@ Constructed partial-cancellation contract: five units are ordered, two are confi
 
 One implementation can expose methods on an order or fulfillment aggregate. Another can use immutable quantity facts and a pure decision function that returns a refusal or proposed new state and pending facts. Coordination loads the authority's current state, invokes the decision, and persists under the required concurrency condition. Both implementations need a successful protected commit before claiming a locally established fact.
 
-When the agreed outcomes require different data or permit different next steps, use [type-driven-design](skill://type-driven-design) to express those alternatives. For example, a discriminated result can carry a reason for refusal, a request ID on acceptance, or the cancelled quantity on confirmation.
+When the agreed outcomes require different data or permit different next steps, use [type design](skill://code-design/type-design/overview.md) to express those alternatives. For example, a discriminated result can carry a reason for refusal, a request ID on acceptance, or the cancelled quantity on confirmation.
 
 The type excludes only the combinations its definition makes impossible. Imported data, unsafe construction paths, competing writes, and external actions require their applicable runtime or persistence mechanisms.
 

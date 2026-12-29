@@ -11,6 +11,8 @@ A resource has a period of valid use and an obligation to release or finish it. 
 
 Ownership and usability are distinct. A failed write leaves a borrowed stream with its owner. Whether another operation can succeed depends on the underlying failure. Returning a connection after an error may require rollback, reset, or discard before reuse.
 
+To decide when a parameter or return value should transfer, borrow or copy data, see [Rust ownership](../type-design/rust-ownership.md).
+
 ## Separate writing from completion
 
 This Rust 2021 example borrows any `Write` implementation to write each string verbatim followed by a newline. The caller controls flushing and final release. `save_lines` owns a buffered file, creates or truncates its destination, and explicitly flushes before returning success. Run the program with an output path.

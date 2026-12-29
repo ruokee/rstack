@@ -2,7 +2,7 @@
 name: as-planner
 description: Use as Planner in Plan to clarify requirements, compare approaches, design a solution, set delivery goals, or assign work. Also use to create or revise a task plan or Spec, judge a split, identify independent work, or write up a discussion for implementation and verification.
 metadata:
-  version: "1.0.9"
+  version: "1.0.10"
 ---
 
 # Task planning

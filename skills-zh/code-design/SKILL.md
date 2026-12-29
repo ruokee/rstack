@@ -1,117 +1,58 @@
 ---
 name: code-design
-description: 设计新代码或改进既有代码结构时使用，包括选择数据的物理布局、在已定迁移范围内设计切换步骤。
+description: 设计或重构代码、设计类型和状态表示、定义接口、选择数据的物理布局、诊断结构问题、在既定迁移范围内规划切换时使用。
 metadata:
-  version: "1.0.5"
+  version: "1.0.6"
 ---
 
 # 代码设计
 
-选择足以清楚表达所需行为、持续维护规则的最小结构。从实际用法、状态、依赖和成本出发。函数、类型、模块或包都可以是合适的设计单位。
+从使用处判断设计。正确调用一次操作，或改动一条规则，使用者得额外知道、记住、检查和同步维护什么？把这份工作交给能够可靠完成它的最小单元。也要算上实现者新增的维护工作和运行时成本。
 
-## 明确问题
+## 先写一次调用
 
-读取需求、相关调用方、实现及已有决定。说明要支持的操作、调整结构的原因，以及需要保留的行为。区分已确认约束和对未来用法的假设。
+跟着一个真实输入走到结果和调用者的下一步。设计新代码时，在接入位置写出预期用法。再找一个会改变答案的例子。按委托决定交付到哪一步：解释问题、提出设计，或实施已授权的变更。
 
-沿一个代表性操作，从输入追踪到结果，定位决策、状态变化、外部效果及资源获取。新代码需要包含接入点。
+例如，一个调用者打开报表文件、逐行写入、关闭文件，随后报告成功。另一个调用者把多份报表写进同一条流。把 `close` 移进写行函数，第一处调用会更短。第二份报表却会写入已关闭的流。先写出两种用法：`save_report(path, rows)` 持有文件，委托 `write_report(out, rows)` 借用流写入。再问一句，写到一半失败时，读者会看到什么？释放文件和发布完整报表各自需要相应的机制。
 
-处理既有变化热点或调用方迁移时，读取[既有代码](./existing-code.md)。迁移时沿用已确认的使用方范围和发布约束。只有信息缺口或冲突会改变切换方案时，才继续追踪依赖。
+业务术语会改变答案时，找一个让两种理解产生不同结果的输入，用[领域建模](skill://domain-driven-design/discovery/language.md)澄清含义。决定哪些事项要向调用者保证、哪些留给实现者选择时，读 [leave breathe](skill://engineering-principles/references/leave-breathe.md)。
 
-设计问题应指出具体困难，例如多个调用方分别解释同一规则、资源归属不清楚，或状态表示容纳了非法组合。小范围变化沿用合适的现有结构时，只需说明局部设计决定。
+## 找到调用者反复做的判断
 
-## 描述用法
+按当前操作需要决定的事项选读。局部改动可以只处理一个问题。
 
-调用方对同一业务术语的理解有分歧时，读 `domain-driven-design` 的[形成共同语言](skill://domain-driven-design/discovery/language.md)。找出一个按两种解释会得到不同结果的案例，再按各自语境中的含义为操作命名。
+- **哪些关系要传到下一步？** 反复判空、强转、传反参数、按分支拆出同一组字段时，读[类型设计](./type-design/overview.md)。追查反复补救的原因见[既有类型](./type-design/existing-types.md)，追查校验结论在哪里丢失或过期见[保证的传递](./type-design/guarantees.md)。要选语言机制时直达 [Python](./type-design/python.md) 或 [Rust](./type-design/rust.md)。
+- **哪些事实要保存？** 判断身份、基数、权威值、投影、转换或物理布局时，读[数据建模](./approaches/data-modeling.md)。按列扫描可以只改变存储布局，沿用公开类型。
+- **一次调用承诺什么？** 参数、失败结果、执行顺序和可观察成本见[接口](./interfaces.md)。Rust 参数该借用还是移交、结果该返回视图还是独立值，见[所有权选择](./type-design/rust-ownership.md)。获取、移交、取消、完成和清理责任见[资源生命周期](./approaches/resource-lifecycle.md)。
+- **谁能做下一次变更？** 区分合法快照和合法历史见 [Rust 任务状态](./type-design/job-state.md)。合法转移和守卫见[状态机](./approaches/state-machine.md)，发布的事实和投递语义见[事件驱动](./approaches/event-driven.md)，调度、取消和在途工作上限见[异步并发](./approaches/async-concurrency.md)。用户明确要求建模状态或检查事件交错时，可用实验包 `statechart`。
+- **规则放在哪里？** 找到知道输入、能够执行规则、随规则一起变化的模块。要改动现有边界或在既定范围内规划切换时，读[既有代码](./existing-code.md)。从含义模糊的结果迁移到带载荷变体的完整过程见[批量导入](./type-design/worked-example.md)。
 
-写出调用方怎样完成操作，包含相关失败和边界情况，再从用法推导签名。需要定义输入、错误、顺序、归属或调用方所需知识时，读取[接口](./interfaces.md)。
+## 把规则交给能维持它的操作
 
-列出各项不变量及建立、维护它们的操作。说明谁拥有可变状态、谁可以修改，以及谁获取和释放资源。按操作需要说明部分完成、取消、并发及可观察成本。
+找到第一次掌握足够信息的位置，作出判断，把结论以接收方能直接使用的形式传下去。再试另一条构造路径、共享别名、重新加载、并发写入或两次外部操作之间的失败。若保证会失效，指出哪项操作能重新建立它，或告诉调用者何时需要重查。
 
-调用方能判断成功的含义、失败后留下的状态，以及各方承担的义务后，继续推导结构。
+订单可以带着已验证的购买数量。库存查询反映的是查询时的余量。两个订单可能同时争抢最后一件商品时，由能按并发规则预留库存的操作决定归属。再用预留凭据的类型说明取消时释放哪一笔。检查调用者丢失响应后还能怎样处理。
 
-## 选择表示
+按结构能承担的工作选择表达：
 
-先选择数据形状和操作，再安排文件。使用目标语言的直接机制：记录表达独立值，变体表达不同情况，函数表达转换，对象或模块提供受控的状态操作。间接层应承载实际决策、转换、生命周期或变化。
+- 短流程可以直接写成[命令式操作](./approaches/imperative.md)。同一策略用于不同外部操作时，可提取[纯计算](./approaches/functional-core.md)。由解释器统一定义规则含义时，可采用[声明式表达](./approaches/declarative.md)。
+- 让[对象](./approaches/object-oriented.md)控制相关状态的修改，让模块承担各调用方原本要自行推导的决定。试着拿掉这层边界，列出各调用方要接回哪些工作。参见[深模块](./design-principles/deep-modules.md)、[GRASP](./design-principles/grasp.md)、[Tell Don't Ask](./design-principles/tell-dont-ask.md) 和[迪米特法则](./design-principles/law-of-demeter.md)。
+- 实现会替换时，写出两种实现都要维持的行为。决定谁定义契约，谁选择实现。参见 [SOLID](./design-principles/solid.md)、[依赖倒置](./design-principles/dependency-inversion.md)和[组合优于继承](./design-principles/composition-over-inheritance.md)。
 
-表示方式容易让调用方混淆不同含义，或允许非法组合时，先明确哪些组合有效、各自允许哪些操作：
+## 比较剩下的工作
 
-- 设计新模型时，用 [type-driven-design](skill://type-driven-design) 从操作推导需要区分的情况。
-- 处理已有模型时，先读 `type-driven-design` 的[已有模型](skill://type-driven-design/references/existing-models.md)，找出原因再决定是否替换模型。
+用同一组成功和失败用例比较最简单的用法与拟议设计。用确实会改变选择的一条需求解释何时值得增加结构，再问取消这条要求能简化什么。改一条规则时，哪些调用方、表示和测试得跟着改？区分[共享知识](./design-principles/dry.md)和[偶然相似](./design-principles/rule-of-three.md)。移除只换名转发的层。判断复杂度见 [KISS](./design-principles/kiss.md)，判断预留的灵活性见 [YAGNI](./design-principles/yagni.md)。
 
-解释每项保证怎样实现。类型可以约束形状和允许的操作。构造及修改路径建立值的不变量。共享存储或同步机制需要处理竞争写入。命名和文档建立由调用方遵守的约定。
+转换、分配、复制、缓冲区保留、动态分派、I/O 和任务数会影响选择时，算清实际工作量。一次 `save_report` 调用可能把整份报表留在内存中。按真实负载和失败语义选择缓冲、流式写入或先写临时文件再发布。
 
-尝试通过公开构造、修改、过期观察或副作用之间的失败破坏不变量。修正表示，或将保证限定为机制实际支持的范围。分配、复制、I/O、缓冲、分发及任务数量影响要求时，将它们纳入设计。
+给出最终调用、它依赖的规则、谁负责维持规则，以及失败后的下一步。举一个会暴露违约的例子。例外反复增加时，回到边界背后的假设。判断候选质量见 [code-quality](skill://code-quality)，审查迁移见[变更安全性](skill://code-quality/code/change-safety.md)。设计取证方法时用 [verification-engineering](skill://verification-engineering)。
 
-## 比较剩余取舍
+## 按问题查设计模式
 
-存在影响结果的选择时再比较方案。有效候选改变责任或行为，例如借用写入器与拥有输出会话、封闭变体与可扩展接口、原子操作与分步操作。保留现有结构可行时也纳入比较。
+先写出语言本身就支持的直接用法。一次只改变一条要求，指出哪次调用因此出错，或哪项工作开始反复出现。再比较设计模式能接走什么责任。撤掉这条要求时，也试着撤掉对应的结构。
 
-当设计要定下调用方依赖的保证，或让操作者选择某次操作的范围时，读取 `engineering-principles` 的[留出呼吸空间（leave breathe）](skill://engineering-principles/references/leave-breathe.md)。
-
-用相同调用场景比较各方案，检查所需知识、不变量维护、修改范围、失败处理、资源成本及验证。选择一个方案，说明接受的代价。补齐会改变选择的事实或优先级。
-
-## 形成可用设计
-
-用重要场景检查拟议类型和操作，核对签名、示例及说明是否表达同一契约。提供实施及判断当前改动所需的信息：
-
-- 所选结构及决定它的约束。
-- 调用用法、合法状态、不变量维护，以及效果和资源的归属。
-- 失败后果及调用方之后可以采取的有效操作。
-- 受影响的调用方及既有代码迁移顺序。
-- 验证所承诺行为和成本的可观察检查。
-
-未决事项放在受阻操作旁边，说明解决它所需的信息。设计详细程度应匹配变化范围和风险。
-
-审查候选方案是否违反契约或增加维护工作时，按 `code-quality` 的[证据](skill://code-quality/SKILL.md#证据)要求判断。根据具体反例或已证实的维护成本决定怎样调整结构。
-
-审查移动代码或迁移用法的方案时，读 `code-quality` 的[变更安全性](skill://code-quality/code/change-safety.md)。沿一次调用或启动过程，检查行为会在哪里发生变化。
-
-## 重审失效假设
-
-重复类型逃逸、额外标志、调用方规则副本或竞争写入，都是检查模型的线索。将重复困难追溯到需求遗漏、实现错误或结构假设。孤立的边界情况按已有契约处理。
-
-结构造成困难时，用已观察的情况修订调用用法和状态归属，再将新契约贯彻到表示、调用方、迁移及检查中。
-
-## 按问题读取
-
-### 原则
-
-- 同一规则或表示的副本：[DRY](./design-principles/dry.md)。
-- 提取共同抽象的证据：[Rule of Three](./design-principles/rule-of-three.md)。
-- 使用或实现的复杂度：[KISS](./design-principles/kiss.md)。
-- 为未确认需求预留的灵活性：[YAGNI](./design-principles/yagni.md)。
-- 职责、替换、能力或依赖方向：[SOLID](./design-principles/solid.md)。
-- 为行为安排归属：[GRASP](./design-principles/grasp.md)。
-- 调用方沿另一模块的内部结构取值：[迪米特法则](./design-principles/law-of-demeter.md)。
-- 调用方根据另一所有者的可变状态作决定：[Tell Don't Ask](./design-principles/tell-dont-ask.md)。
-- 复用实现或提供可替换行为：[组合优于继承](./design-principles/composition-over-inheritance.md)。
-- 策略层契约、注入及组装：[依赖倒置](./design-principles/dependency-inversion.md)。
-- 有用能力相对于调用方所需知识的比例：[深模块](./design-principles/deep-modules.md)。
-
-### 模式
-
-- 选择产品的构造方式：[工厂](./design-patterns/factory.md)。
-- 选择相容的成套产品：[抽象工厂](./design-patterns/abstract-factory.md)。
-- 积累选项后完成合法构造：[构建器](./design-patterns/builder.md)。
-- 稳定操作中可变化的决策：[策略](./design-patterns/strategy.md)。
-- 订阅身份及通知语义：[观察者](./design-patterns/observer.md)。
-- 转换表示及错误契约：[适配器](./design-patterns/adapter.md)。
-- 围绕既有接口组合行为：[装饰器](./design-patterns/decorator.md)。
-- 协调子系统的一项完整用法：[外观](./design-patterns/facade.md)。
-- 分别表达请求和执行：[命令](./design-patterns/command.md)。
-- 按当前状态组织行为：[状态](./design-patterns/state.md)。
-- 跨已知节点种类增加操作：[访问者](./design-patterns/visitor.md)。
-- 面向领域的查询及持久化操作：[仓储](./design-patterns/repository.md)。
-- 协调跟踪的变更及事务完成：[工作单元](./design-patterns/unit-of-work.md)。
-
-### 结构方法
-
-- 显式执行顺序及局部修改：[命令式](./approaches/imperative.md)。
-- 由求值器解释的声明规则：[声明式](./approaches/declarative.md)。
-- 带受控操作的身份及状态：[面向对象](./approaches/object-oriented.md)。
-- 单独计算决策，再执行效果：[函数式核心](./approaches/functional-core.md)。
-- 合法数据形状、值的不变量及物理布局：[数据建模](./approaches/data-modeling.md)。
-- 事实、通知及投递保证：[事件驱动](./approaches/event-driven.md)。
-- 状态、守卫及允许的转移：[状态机](./approaches/state-machine.md)。
-- 借用、转移、完成及释放：[资源生命周期](./approaches/resource-lifecycle.md)。
-- 调度、取消及有界保留的工作：[异步并发](./approaches/async-concurrency.md)。
+- 构造：用[工厂](./design-patterns/factory.md)选择产品，用[抽象工厂](./design-patterns/abstract-factory.md)选择兼容的一组产品，用[构建器](./design-patterns/builder.md)积累选项。
+- 行为：替换[策略](./design-patterns/strategy.md)，按[状态](./design-patterns/state.md)组织行为，或用[访问者](./design-patterns/visitor.md)为已知节点增加操作。
+- 边界：用[适配器](./design-patterns/adapter.md)转换契约，用[装饰器](./design-patterns/decorator.md)包装操作，或用[外观](./design-patterns/facade.md)协调子系统。
+- 交付：用[命令](./design-patterns/command.md)分开请求和执行，或用[观察者](./design-patterns/observer.md)定义订阅关系。
+- 持久化：用[仓储](./design-patterns/repository.md)表达查询，或用[工作单元](./design-patterns/unit-of-work.md)协调一组受跟踪的修改。

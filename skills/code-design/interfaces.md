@@ -20,6 +20,25 @@ For example, `write_report(out, rows)` can borrow a caller-owned stream. `save_r
 
 Keep the contract as small as the operation permits. An optional control belongs in the public interface when a real caller needs it.
 
+## Let the next action choose the result
+
+Start with a user lookup in an in-memory collection. A search screen can render an empty result. `User | None` in Python or `Option<User>` in Rust carries enough information. Now read from storage that can fail. Returning the same absence on a timeout could prompt a caller to create a duplicate user.
+
+In Rust, `Result<Option<User>, StorageError>` answers two independent questions: did the query run successfully, and did it find a user? `Ok(None)` can lead to an empty screen. `Err(error)` carries the reason the query failed. For an operation requiring an existing user, translate the missing case to a distinct `LookupError::Missing` and return `Result<User, LookupError>`. Keep storage failures distinguishable. See the [adapter](./design-patterns/adapter.md) for a business refusal inside a successful call.
+
+In Python, a `find_user` returning `User | None` can propagate a storage exception to the owner of recovery. A `get_user` that requires a match can raise a specific missing-user exception. If the same consumer routinely decides what to do about every outcome, compare a [tagged result](./type-design/python.md) with explicit branches for found, missing and unavailable. Name the exception or variant the caller needs to act on. Preserve its cause through translation.
+
+## Ask what happened before failure
+
+Change the operation to `import_records(records)`. Suppose the caller gets an error and must decide whether to submit the batch again. Move the failure point:
+
+- Before commit with confirmed rollback, the caller can correct the input and resubmit. If part of the batch committed, expose the accepted items or a reliable checkpoint so it can resume at the right place.
+- After commit but before notification, retrying the import could duplicate data. Report the committed import separately from the pending notification. See [event delivery](./approaches/event-driven.md) when eventual notification is required.
+- After dispatch with a lost reply, completion may be unknown. If callers must recover, give them a correlation key before the reply can be lost, plus a way to query the result or safely repeat the same request. A fresh ID on each retry would defeat deduplication.
+- When the caller cancels a wait, identify who still owns the running work and how to observe its outcome. See [cancellation](./approaches/async-concurrency.md).
+
+Expose only distinctions that change the caller's actions. A single atomic local import can often rely on its transaction and propagate the original error.
+
 ## Locate each guarantee
 
 Separate what is represented from what is enforced. A variant can associate data with a state. A private constructor can restrict creation. A checked transition can preserve an invariant. A transaction can coordinate competing updates within its actual isolation rules.
