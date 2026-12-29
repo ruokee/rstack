@@ -14,7 +14,7 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 ## Skills
 
-正式 Skill 推荐按需安装。英文版位于 `./skills/`，中文版位于 `./skills-zh/`。
+推荐选择一种语言，整套安装正式 Skill，并让各个 Skill 独立自动触发。英文版位于 `./skills/`，中文版位于 `./skills-zh/`。
 
 ### 通用
 
@@ -26,7 +26,6 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 ### 工作流
 
-- [use-rstack](./skills-zh/use-rstack/SKILL.md)：为当前请求选择 Skill 或 playbook，沿用有效安排，衔接活动，保留完成及接续工作所需的证据。
 - [as-planner](./skills-zh/as-planner/SKILL.md)：澄清需求、比较方案、推敲设计、确定交付目标和分工。也可以单独委托制定或修订任务计划、判断拆分和依赖，或起草和修订 Spec。
 - [as-builder](./skills-zh/as-builder/SKILL.md)：在 Execute 阶段按约定完成改动，检查遗漏，修复缺陷。
 - [as-evaluator](./skills-zh/as-evaluator/SKILL.md)：在 Verify 阶段按约定独立验证候选，报告发现，复验修复版。
@@ -62,6 +61,7 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 - [msgspec](./experimental/skills-zh/msgspec/SKILL.md)：定义结构体，配置字段和选项。按类型和约束验证数据，将输入转换为指定类型，并处理编码与解码。也介绍标签联合和自定义钩子的用法。
 - [python-engineering](./experimental/skills-zh/python-engineering/SKILL.md)：审查 Python 项目的依赖管理、类型检查或测试方案时使用。制定项目约定时，也可以用它比较不同方案。
 - [statechart](./experimental/skills-zh/statechart/SKILL.md)：建模状态行为，表达安全性和进展性质，绘制读者视角的状态图，将检查对应到实际实现。按问题选择轻量推演或完整的 TLA+/TLC 示例，由用户显式请求调用。
+- [use-rstack](./experimental/skills-zh/use-rstack/SKILL.md)：可选索引，用于选择 Skill 或 Playbook、衔接活动或接续工作。
 
 ### 归档
 
@@ -73,17 +73,15 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 ## 使用
 
-直接安装所需的 Skill 并保留自动触发时，Agent 可以根据各个 Skill 的描述自行选择。
+默认情况下，Agent 根据各个 Skill 的描述直接选择方法，按项目指引查找适用的 Playbook。
 
-[use-rstack](./skills-zh/use-rstack/SKILL.md) 是可选的。如果把已安装的专业 Skill 全部设为手动触发，可以补装 `use-rstack` 并保留它的自动触发。它作为索引，帮助 Agent 按需选择和加载 Skill。这种用法要求宿主允许 Agent 按名称读取设为手动触发的 Skill。
-
-`use-rstack` 还可以帮助 Agent 选择 Playbook、衔接活动或接续工作。
+如果把专业 Skill 设为手动触发，可以单独安装 [use-rstack](./experimental/skills-zh/use-rstack/SKILL.md)，让这个索引自动触发。Agent 可以通过索引选择专业 Skill，按名称加载。这种用法要求宿主允许 Agent 按名称读取设为手动触发的 Skill。
 
 `skill://tech-writing/one/paragraphs.md` 这样的链接指向已安装的 `tech-writing` 包内的 `one/paragraphs.md`。宿主采用其他寻址方式时，按名称找到 Skill，再打开包内文件。
 
 ### Playbooks
 
-Playbook 是用 Markdown 保存的可复用工作流程，说明活动、依赖、选择、反馈及完成条件。`use-rstack` 查找和使用流程的方法见[使用 Playbook](./skills-zh/use-rstack/SKILL.md#使用-playbook)。
+Playbook 是用 Markdown 保存的可复用工作流程，说明活动、依赖、选择、反馈及完成条件。可选索引查找和使用流程的方法见[使用 Playbook](./experimental/skills-zh/use-rstack/SKILL.md#使用-playbook)。
 
 项目或工作区的 Playbook 放在相应根目录下的 `.agents/playbooks/`，个人的 Playbook 放在 `~/.agents/playbooks/`。也可以在请求中直接指定 Playbook，或从已有指引链接到它。
 

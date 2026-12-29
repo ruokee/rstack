@@ -42,7 +42,7 @@
 
 按下一位执行者怎样遇到这项工作来安排入口。手头只有一份相关流程时，从已经会读到的指引直接链接正文就够了。存在几份容易混淆的流程时，可以在索引里并列写出各自的适用条件，让 Agent 在打开正文之前就能作出选择。[pstack 的 `poteto-mode`](https://github.com/cursor/plugins/blob/5bf2b1544db739998121a306340631963c2ff3de/pstack/skills/poteto-mode/SKILL.md#playbooks) 就把「跟进到可合入」和「实际合入」分别指向 Babysit 和 Shipping。索引负责选路，各份正文负责选定之后的工作。
 
-正文的存放位置取决于谁维护它，以及执行者从哪里能够读到它。例如，[rstack 的 `use-rstack`](https://github.com/ruokee/rstack/blob/main/skills-zh/use-rstack/SKILL.md#使用-playbook) 先沿用户指定的路径和已有指针查找，默认查找项目、工作区和个人的 Playbook。简单流程可以是单个 `<name>.md`；有独立分支或配套材料时，可以用 `<name>/playbook.md` 作入口。其他环境沿用自己的发现方式。判断入口是否合适，要看目标 Agent 能否在需要时读到正确的那一份。
+正文的存放位置取决于谁维护它，以及执行者从哪里能够读到它。例如，[rstack 的 `use-rstack`](https://github.com/ruokee/rstack/blob/main/experimental/skills-zh/use-rstack/SKILL.md#使用-playbook) 先沿用户指定的路径和已有指针查找，默认查找项目、工作区和个人的 Playbook。简单流程可以是单个 `<name>.md`；有独立分支或配套材料时，可以用 `<name>/playbook.md` 作入口。其他环境沿用自己的发现方式。判断入口是否合适，要看目标 Agent 能否在需要时读到正确的那一份。
 
 ## 维护既有流程
 

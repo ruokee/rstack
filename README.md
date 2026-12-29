@@ -14,7 +14,7 @@ Skill categories, invocation choices, and personal or project adaptation are dev
 
 ## Skills
 
-Install recommended Skills as needed. English versions are in `./skills/`, and Chinese versions are in `./skills-zh/`.
+For the recommended setup, install all Skills from one directory: `./skills/` for English or `./skills-zh/` for Chinese. Leave automatic invocation enabled for each Skill.
 
 ### General
 
@@ -26,7 +26,6 @@ Install recommended Skills as needed. English versions are in `./skills/`, and C
 
 ### Workflows
 
-- [use-rstack](./skills/use-rstack/SKILL.md): Choose a Skill or playbook for the request, apply existing arrangements, connect activities, and preserve the evidence needed for completion or resumption.
 - [as-planner](./skills/as-planner/SKILL.md): Clarify requirements, compare approaches, design a solution, set delivery goals, and assign work. You can also ask just for a task plan, a split or dependency judgment, or a new or revised Spec.
 - [as-builder](./skills/as-builder/SKILL.md): In Execute, implement the agreed change, check for omissions, and repair defects.
 - [as-evaluator](./skills/as-evaluator/SKILL.md): In Verify, independently check the candidate against the agreed criteria, report findings, and recheck repairs.
@@ -62,6 +61,7 @@ Install an experimental Skill only when a task calls for it. English versions ar
 - [msgspec](./experimental/skills/msgspec/SKILL.md): Define structs and configure their fields and options. Validate data against types and constraints, convert inputs to a target type, and encode or decode data. Covers tagged unions and custom hooks.
 - [python-engineering](./experimental/skills/python-engineering/SKILL.md): Use it to review a Python project's dependency management, type checking, or testing practices. It also helps compare approaches when setting project conventions.
 - [statechart](./experimental/skills/statechart/SKILL.md): Model stateful behavior, express safety and progress properties, draw reader-facing statecharts, and connect checks to implementation. Use a lightweight walkthrough or the complete TLA+/TLC example according to the question. Invoked on an explicit user request.
+- [use-rstack](./experimental/skills/use-rstack/SKILL.md): Use this optional index to choose a Skill or playbook, connect activities, or resume work.
 
 ### Archive
 
@@ -73,17 +73,15 @@ The [archive](./archive/skills/) also contains `agent-doctor`, `create-playbook`
 
 ## Usage
 
-If you install the Skills you need and leave automatic invocation enabled, the Agent can choose them directly from their descriptions.
+By default, the Agent selects Skills directly from their descriptions and follows the project's guidance to find applicable playbooks.
 
-[use-rstack](./skills/use-rstack/SKILL.md) is optional. If you set all your specialist Skills to manual invocation, you can install `use-rstack` separately and leave automatic invocation enabled for it. It acts as an index that helps the Agent choose and load Skills on demand. This setup requires a host that lets the Agent read manual Skills by name.
-
-You can also use `use-rstack` to choose a playbook, connect activities, or resume work.
+If you set specialist Skills to manual invocation, you can install [use-rstack](./experimental/skills/use-rstack/SKILL.md) separately and leave automatic invocation enabled for this index. The Agent can then use it to select and load specialist Skills by name. This setup requires a host that lets the Agent read manual Skills by name.
 
 A link such as `skill://tech-writing/one/paragraphs.md` points to `one/paragraphs.md` in the installed `tech-writing` package. If your host uses a different addressing scheme, look up the Skill by name and open the file within it.
 
 ### Playbooks
 
-A playbook is a reusable Markdown workflow that describes activities, dependencies, choices, feedback, and completion conditions. [Use a playbook](./skills/use-rstack/SKILL.md#use-a-playbook) explains how `use-rstack` finds and applies one.
+A playbook is a reusable Markdown workflow that describes activities, dependencies, choices, feedback, and completion conditions. [Use a playbook](./experimental/skills/use-rstack/SKILL.md#use-a-playbook) explains how the optional index finds and applies one.
 
 Store project or workspace playbooks in `.agents/playbooks/` under the corresponding root and personal playbooks in `~/.agents/playbooks/`. You can also specify a playbook directly or link to it from existing guidance.
 
