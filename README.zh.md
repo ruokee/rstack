@@ -100,7 +100,7 @@ pnpm install --frozen-lockfile
 pnpm hooks:install
 ```
 
-- `pnpm check` 检查支持的文件格式。
+- `pnpm check` 检查正式 Skill 包和文件格式。它核对 `skills/` 与 `skills-zh/` 的包配对、目录名与 `SKILL.md` 中的 `name` 是否一致、双语版本是否相同、包内相对链接和跨包 `skill://` 目标能否解析（包括可选实验包），以及两份 README 是否列出全部正式包。
 - `pnpm docs:format` 格式化 Markdown。
 - `pnpm docs:lint` 检查 Markdown 格式。
 - pre-commit 钩子会自动格式化暂存文件。

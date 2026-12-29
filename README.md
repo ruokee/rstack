@@ -100,7 +100,7 @@ pnpm install --frozen-lockfile
 pnpm hooks:install
 ```
 
-- `pnpm check` checks formatting for supported files.
+- `pnpm check` checks formal Skill packages and file formatting. It verifies that `skills/` and `skills-zh/` contain matching packages, that each directory name matches the `name` in `SKILL.md`, that both language versions match, that package-relative links and `skill://` targets resolve (including optional experimental packages), and that both READMEs list every formal package.
 - `pnpm docs:format` formats Markdown.
 - `pnpm docs:lint` checks Markdown formatting.
 - The pre-commit hook automatically formats staged files.
