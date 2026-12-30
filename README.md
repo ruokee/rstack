@@ -16,6 +16,8 @@ Skill categories, invocation choices, and personal or project adaptation are dev
 
 For the recommended setup, install all Skills from one directory: `./skills/` for English or `./skills-zh/` for Chinese. Leave automatic invocation enabled for each Skill.
 
+Some Skills link to a `glossary.md` alongside `SKILL.md`. Use it to look up English and Chinese terms or to tell related concepts apart.
+
 ### General
 
 - [thinking-method](./skills/thinking-method/SKILL.md): Choose or combine eight methods for the question at hand: how, why, analogy, discussion, modeling, first-principle reasoning, hypothesis, and metacognition. Make important assumptions explicit in the current activity's document, then use them for planning, reflection, diagnosis, or hypothetical reasoning.

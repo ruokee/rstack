@@ -2,12 +2,12 @@
 name: engineering-judgment
 description: Use when deciding whether an engineering measure is warranted, how far to take it, or when to adopt, defer, or reverse it. Also use to assess proposals, compare alternatives, revisit decisions, or explain and apply engineering principles.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Engineering judgment
 
-Engineering judgment answers one question: what action fits here, and where can we stop? Start from a real use, failure, or change. Identify who needs what result and which of their steps this decision changes. The judgment may take the form of a local implementation, a reply to a review comment, or a recommendation that needs someone's decision.
+Engineering judgment answers one question: what action fits here, and where can we stop? Start from a real use, failure, or change. Identify who needs what result and which of their steps this decision changes. The judgment may take the form of a local implementation, a reply to a review comment, or a recommendation that needs someone's decision. Use the [glossary](./glossary.md) to look up a term or distinguish related concepts such as Business as Usual and Do Minimum.
 
 When the user names a principle, look it up in [Engineering principles](./principles/README.md) for its meaning, conditions, and counterexamples. When the user brings a choice, compare the concrete consequences directly. After choosing an approach, continue designing, implementing, or reviewing along the current task. A simple question deserves a conclusion with one example.
 

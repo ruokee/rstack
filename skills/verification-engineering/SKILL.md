@@ -2,12 +2,12 @@
 name: verification-engineering
 description: Use to decide what to verify, design scenarios or probes, judge whether evidence is sufficient, or build, audit, and prune verification methods and maps. Follow an established check directly for routine runs.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Verification engineering
 
-Start with the decision someone will make. What could go wrong while the checks they have today still pass? The answer tells you where to look. It can also tell you when to stop.
+Start with the decision someone will make. What could go wrong while the checks they have today still pass? The answer tells you where to look. It can also tell you when to stop. Use the [glossary](./glossary.md) to find the name of a technique or distinguish related concepts such as a criterion and a test oracle.
 
 Use this method whenever you need to make that judgment, even halfway through a run. Passing a new filename to an existing comparison is routine. Deciding which differences to ignore changes what the comparison can detect. A one-line filter can make that decision.
 
