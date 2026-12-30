@@ -2,7 +2,7 @@
 name: verification-engineering
 description: Use to decide what to verify, design scenarios or probes, judge whether evidence is sufficient, or build, audit, and prune verification methods and maps. Follow an established check directly for routine runs.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Verification engineering
@@ -15,7 +15,7 @@ Use this method whenever you need to make that judgment, even halfway through a 
 
 State the **claim** in terms of the object, conditions, and outcome that matter to the decision. A **criterion** says what would satisfy it. Get that rule from an agreement, a standard, an accepted example, or an independent derivation. The current implementation tells you what to investigate. When two sources imply different judgments, show the deciding example to the owner of the requirement.
 
-Before turning an edge case or invalid input into an acceptance check, read [Contract scope](skill://engineering-principles/references/contract-scope.md). Derive assertions from postconditions, including specified exceptions. When several results are valid, assert only their guaranteed properties. Keep out-of-contract observations separate from regression expectations.
+Before turning an edge case or invalid input into an acceptance check, read [Contract scope](skill://engineering-judgment/principles/contract-scope.md). Derive assertions from postconditions, including specified exceptions. When several results are valid, assert only their guaranteed properties. Keep out-of-contract observations separate from regression expectations.
 
 A **scenario** puts the object in conditions where the difference would show up. A **method** tells someone how to obtain the observation and apply the criterion. The observation becomes useful **evidence** when a reader can tell which object, operation, and moment it describes. A **conclusion** says how much of the claim that evidence settles.
 

@@ -8,7 +8,7 @@ Distinguish the service provider, the decision maker, the authoritative informat
 
 For every important handoff, specify the input and its identity, acceptance conditions, promised result, completion evidence, visible progress, and exception owner. State when responsibility transfers. A sender's dispatch and a recipient's acceptance are different events. Until acceptance is confirmed, someone must own the unresolved transfer.
 
-Constructed repair example: intake owns the customer promise and the case record. A parts coordinator confirms availability and expected arrival. A scheduler assigns ready work to a repair role. Acceptance confirms the repair result before the case closes. While parts are missing, name who tracks the case, updates the customer, and returns it to scheduling. Sending a request to a supplier leaves the customer obligation with the service unless the agreed contract transfers it.
+Constructed repair example: intake owns the customer promise and the case record. A parts coordinator confirms availability and expected arrival. A scheduler assigns ready work to a repair role. Acceptance confirms the repair result before the case closes. While parts are missing, name who tracks the case, updates the customer, and returns it to scheduling. Sending a request to a supplier leaves the customer obligation with the service unless the agreed contract transfers it. For assigning each guarantee to a party with enough facts and authority, see [Establishing guarantees](skill://engineering-judgment/references/guarantees.md).
 
 ## Separate boundary types
 

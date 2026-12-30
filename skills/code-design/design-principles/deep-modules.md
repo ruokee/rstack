@@ -26,4 +26,4 @@ For example, a report-saving operation can own opening, writing, and closing a f
 
 Split when parts have independent rules, lifetimes, or consumers. Keep coordinated work together when separating it makes every caller learn the same sequence. Small functions can support either design. Their size does not decide the boundary.
 
-A thin wrapper earns its place through a stable responsibility such as translation, access restriction, or lifecycle ownership. Removing a mere rename can reduce indirection. Read [Interfaces](../interfaces.md) for the full contract and [KISS](./kiss.md) for total complexity.
+A thin wrapper earns its place through a stable responsibility such as translation, access restriction, or lifecycle ownership. Removing a mere rename can reduce indirection. Read [Interfaces](../interfaces.md) for the full contract and [KISS](skill://engineering-judgment/principles/kiss.md) for total complexity.

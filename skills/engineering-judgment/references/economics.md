@@ -1,0 +1,25 @@
+# Investment and timing
+
+Use this method when a technically sound improvement is proposed and you need to decide whether to do it now, how far to go, or wait. Answer three questions separately. What would a greenfield design choose? Which operation or modification does the current state make genuinely expensive? What extra benefit does migrating the existing system give today?
+
+Compare the present arrangement, fixing one place, joining an already scheduled change, and wholesale replacement. Contracts, published behavior, and stored data decide what the transition must continue to support. A candidate that violates a hard commitment needs a capability added first or is eliminated; only someone authorized to change the commitment can accept that change.
+
+## Estimate along the next real modification
+
+Look at the next real change maintenance will face. If the old design forces two maintainers to synchronize one decision by hand every time, that repeated work is the interest on technical debt. If a plugin protocol is introduced before a second plugin exists, every modification in the meantime must account for configuration, loading, and compatibility; that is the cost of carry. Count build, run, correction, migration, and exit work as well. A team spending this week on a framework postpones another deliverable improvement; the best forgone use is the opportunity cost. Work already spent does not decide today's choice.
+
+Read the total ledger by who actually bears it. Moving a check to callers saves the library maintainer one piece of logic, but every integrator must understand the same precondition and users may see failure at the last step. Tradeoffs between different units, such as engineer hours and user-visible wrong promises, are stated separately rather than added together.
+
+## Find the switching value
+
+Estimate only to the point where the decision changes. Suppose sharing one check costs 6 hours up front, saves 45 minutes per future modification, and adds 15 minutes of coordination each time. Net saving is 30 minutes per use, so the 12th modification breaks even. If 16 modifications are certain in the same maintenance period, a coordination cost of 22.5 minutes per change reaches break-even. Asking whether maintainers can coordinate within 22.5 minutes is often more useful than refining code-line estimates. The value that makes two options change rank is the **Switching Value**. When real data supports only a range, compare both ends; if both ends select the same option, stop estimating.
+
+## Examples
+
+Suppose a dictionary is about to become a typed record. If missing keys and null values are distinguishable at one read site, fixing that interpretation point may be enough. If two writers are about to maintain new field combinations together, old writes would break the new constraints; migrating one place first would create two interpretations. Determine who owns writes during the transition first, then choose between a coordinated switch and a temporary compatibility mechanism.
+
+For YAGNI, separate deferring an imagined second layout from using an existing stable ID in links sent today. The stable ID preserves the option to move directories later at almost no cost. Building configuration and migration protocols for a future directory system spends on a capability that has not been requested. See [YAGNI](../principles/yagni.md).
+
+When only two modifications are expected soon, check whether it is still worth changing now. Start with a hard constraint: if two interpretations cannot ship at the same time because they write records the other consumer reads incorrectly, keeping the present arrangement is already out. Compare a local conversion at the write point with migrating the shared representation. If the local conversion satisfies the only obligation, prefer it. If several writers can break the same invariant afterward, include the shared write constraint in this change. Per-change labor savings then rank the remaining qualified options.
+
+Stop when the decision no longer changes within the supported range, or when a qualitative condition is clear enough, such as "if a second writer joins, local conversion stops working." When the remaining uncertainty is a preference or a new commitment, give the authorized person the alternatives and their consequences. For generating candidates, see [Find alternatives](./alternatives.md); for whether one more fact can change the decision, see [Evidence before deciding](./uncertainty.md); for sharing boundaries and the cost of carrying them, see [Change and sharing](./change.md). Principles: [YAGNI](../principles/yagni.md), [Keep Laziness](../principles/keep-laziness.md), [Build the tool first](../principles/build-the-tool-first.md), [Experience first](../principles/experience-first.md), and [Make foundational decisions first](../principles/foundational-decisions.md). For system architecture decision records and transition scenarios, see [Decisions](skill://system-architecture/core/decisions.md).

@@ -6,7 +6,7 @@ Improve structure to make a concrete operation or change easier. Begin with the 
 
 Trace a reported difficulty or an actual recent change. Look for repeated interpretation of one rule, callers depending on internal structure, state with competing owners, or unrelated changes passing through one module. Record the behavior involved and the work the current structure makes necessary.
 
-Line count, file hops, and a pattern name are investigation clues. The reason to change a boundary is its effect on correctness, caller knowledge, runtime cost, or the scope of future changes supported by current evidence.
+Line count, file hops, and a pattern name are investigation clues. The reason to change a boundary is its effect on correctness, caller knowledge, runtime cost, or the scope of future changes supported by current evidence. To compare keeping, removing, or adding a boundary by the work it leaves with callers, read [Change and sharing](skill://engineering-judgment/references/change.md).
 
 ## Separate contracts from accidents
 

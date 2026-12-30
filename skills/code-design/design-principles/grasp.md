@@ -36,7 +36,7 @@ Introduce an intermediary when it contains a useful conversion, coordination rul
 
 ## Protected variations
 
-Place a stable contract around an identified source of change. For example, a storage format can change behind a domain-facing query. State what remains stable and what variations it supports. Unconfirmed variation belongs under [YAGNI](./yagni.md).
+Place a stable contract around an identified source of change. For example, a storage format can change behind a domain-facing query. State what remains stable and what variations it supports. Unconfirmed variation belongs under [YAGNI](skill://engineering-judgment/principles/yagni.md).
 
 ## Resolve competing owners
 

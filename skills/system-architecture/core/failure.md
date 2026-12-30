@@ -24,4 +24,4 @@ State who takes responsibility, the current authoritative record, required resou
 
 Define acceptable data or record loss and acceptable restoration time from the actual obligation. A spare device addresses device failure. A recoverable record and a person able to use it address continuity of work. Match recovery evidence to the failure scenario, including the common dependency where relevant.
 
-For a missing part, the repair case should remain owned and visible. Its owner confirms the new supply plan, updates the promise, and returns ready work to scheduling. Recovery is complete when the required result and outstanding obligations are accounted for.
+For a missing part, the repair case should remain owned and visible. Its owner confirms the new supply plan, updates the promise, and returns ready work to scheduling. Recovery is complete when the required result and outstanding obligations are accounted for. For assigning the recovery guarantee and matching evidence to the obligation, see [Establishing guarantees](skill://engineering-judgment/references/guarantees.md).

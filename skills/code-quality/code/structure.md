@@ -12,7 +12,7 @@ A linear sequence, data table, flat dispatch, or necessary test setup can be lon
 
 Establish whether the locations express one rule with a shared authority and must change together. Independent product policies may look identical today. Derived or separately versioned representations may require generation or conformance checks rather than one runtime function.
 
-For one rule copied into multiple callers, identify an actual disagreement or synchronization cost. Put a jointly changing rule with its responsible owner, using a shared function or declarative data when callers can share that dependency. Separately deployed consumers may need generation or explicit conformance checks, which add build or checking work. Money and protocol rules warrant careful consistency checks. Their category and occurrence count alone do not choose an abstraction.
+For a rule copied into multiple callers, identify the actual disagreement or synchronization cost and report it. Decide the sharing boundary with [Change and sharing](skill://engineering-judgment/references/change.md), [DRY](skill://engineering-judgment/principles/dry.md), and [Rule of Three](skill://engineering-judgment/principles/rule-of-three.md). Money and protocol rules warrant careful consistency checks. Occurrence count alone does not choose an abstraction.
 
 ## Primitive representations
 
@@ -22,7 +22,7 @@ Check which invalid states the representation excludes and whether its guarantee
 
 When fixing a demonstrated misuse requires changing the type model, use [type design](skill://code-design/type-design/overview.md). Show how the proposed types address the misuse at the call site. For example, distinct value types can prevent a unit or identity mix-up. An enum or record can make required combinations explicit.
 
-Keep checks at the responsible construction or mutation boundary. Extra types also introduce conversions and interfaces; choose them for the actual rule they enforce.
+Keep checks at the responsible construction or mutation boundary. Extra types also introduce conversions and interfaces; choose them for the actual rule they enforce. For the contract and representation decisions behind them, see [Contract scope](skill://engineering-judgment/principles/contract-scope.md) and [Type-system discipline](skill://engineering-judgment/principles/type-system-discipline.md).
 
 ## Foreign data dependencies
 
@@ -44,11 +44,11 @@ A useful name, translation, stable contract, lifecycle, replaceable boundary, or
 
 For a suspected middleman, compare the knowledge required of every caller if it is removed. Report indirection when the wrapper adds navigation and propagation cost without an independent responsibility. Check changes to error mapping, units, ownership, and compatibility before suggesting removal.
 
-For a demonstrated translation defect, repair the responsible mapping while preserving the public contract. For a responsibility-free forwarding layer with proven navigation cost, simplify it only after accounting for all affected callers and their contract obligations. Further boundary design can use `code-design/design-patterns/adapter.md` or `code-design/design-patterns/facade.md`.
+For a demonstrated translation defect, repair the responsible mapping while preserving the public contract. For a responsibility-free forwarding layer with proven navigation cost, simplify it only after accounting for all affected callers and their contract obligations. Further boundary design can use `code-design/design-patterns/adapter.md` or `code-design/design-patterns/facade.md`. When the dispute is whether a wrapper has an independent responsibility, read [Change and sharing](skill://engineering-judgment/references/change.md) to compare what work disappears, moves, or transfers when it is removed.
 
 ## Unnecessary machinery
 
-Registries, configuration, parameters, and layers need a current responsibility or confirmed variation. Explain the concrete cost of tracing, extending, or calling them. When unused variation points cause that cost, prefer the direct operation or dependency that meets current contracts. Preserve extension points required by real consumers; simplification trades speculative flexibility for less maintenance.
+Registries, configuration, parameters, and layers need a current responsibility or confirmed variation. Explain the concrete cost of tracing, extending, or calling them. When unused variation points cause that cost, prefer the direct operation or dependency that meets current contracts. Preserve extension points required by real consumers; simplification trades speculative flexibility for less maintenance. For the general tradeoff, see [YAGNI](skill://engineering-judgment/principles/yagni.md) and [KISS](skill://engineering-judgment/principles/kiss.md).
 
 Dead-code claims need entry-point, registration, reflection, and dynamic-reference evidence. Comments become a maintenance issue when they contradict behavior or compensate for an avoidable structure. Public alternatives and necessary format duplication need their real consumer obligations checked.
 

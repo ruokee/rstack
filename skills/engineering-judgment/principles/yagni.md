@@ -25,4 +25,4 @@ Correct error handling, input-domain enforcement, resource release, and useful b
 
 Keep rules explicit, localize changeable decisions, and preserve checks for externally observable behavior. Prefer a direct expression over unused configuration. When a future requirement becomes real, derive its interface from the actual callers and constraints.
 
-Use [KISS](./kiss.md) to simplify required capability, [Rule of Three](./rule-of-three.md) for uncertain commonality, and [SOLID](./solid.md) when choosing a deliberate extension boundary.
+Use [KISS](./kiss.md) to simplify required capability, [Rule of Three](./rule-of-three.md) for uncertain commonality, and [SOLID](skill://code-design/design-principles/solid.md) when choosing a deliberate extension boundary. For comparing deferred capability with the cost of adding it during an already scheduled change, see [Investment and timing](../references/economics.md).

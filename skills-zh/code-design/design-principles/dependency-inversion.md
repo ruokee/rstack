@@ -33,4 +33,4 @@
 
 用于验证的替身需要保留当前检查所依赖的语义。内存存储的锁、事务隔离及失败行为可能不同。出现深层 patch 时，应同时检查生产边界和测试假设。
 
-完整契约参见[接口](../interfaces.md)。假想替换点参见 [YAGNI](./yagni.md)。
+完整契约参见[接口](../interfaces.md)。假想替换点参见 [YAGNI](skill://engineering-judgment/principles/yagni.md)。

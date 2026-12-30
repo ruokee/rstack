@@ -2,7 +2,7 @@
 name: as-builder
 description: 在 Execute 阶段以 Builder 角色实施已定交付目标，或修复同一目标的候选时使用。
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # 实施交付目标
@@ -25,7 +25,7 @@ metadata:
 
 编写文档、随代码更新使用说明或写交接记录时，用 [wellsaid](skill://wellsaid)。上下文中已有完整指引时直接沿用。
 
-- **实现已定行为。** 从一个实际调用入口走到结果，把受影响的调用方、配置和使用说明随改动一起更新。用 `engineering-principles` 的[留出选择空间](skill://engineering-principles/references/leave-breathe.md)区分对调用方的承诺和实现内部的选择。
+- **实现已定行为。** 从一个实际调用入口走到结果，把受影响的调用方、配置和使用说明随改动一起更新。用[留出呼吸空间](skill://engineering-judgment/principles/leave-breathe.md)区分对调用方的承诺和实现内部的选择。
 - **选择实现方式。** 要确定调用方需要提供什么、做什么，读 `code-design` 的[接口设计](skill://code-design/interfaces.md)。要确定谁负责释放资源，读[资源生命周期](skill://code-design/approaches/resource-lifecycle.md)。在哪里把内部连接归还连接池，由 Builder 决定。若要改变返回流的关闭责任，先交回 Planner 讨论。
 - **迁移既有用法。** 找一份迁移前就存在的输入，从旧调用方走一遍，检查新版本在这个入口能否兑现约定。若新发现的客户端会改变兼容承诺，把具体输入和影响交回 Planner。若不同版本的手册说法不一，用 [research](skill://research) 核对项目锁定的版本。若兼容性取决于事件顺序，用 [thinking-method](skill://thinking-method) 的[建模方法](skill://thinking-method/references/modeling.md)区分写入结果、发出通知和客户端读取，按约定的先后关系改动。
 - **围绕读者的任务写作。** 编写技术文档和错误消息时，用 [tech-writing](skill://tech-writing)。迁移指南要让读者知道自己的版本适用哪些步骤、应当看到什么结果。参数越界时，指出参数名、允许范围和修正方法。

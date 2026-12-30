@@ -23,4 +23,4 @@ Keep independently changing rules separate even when today's implementation is i
 
 For example, a customer discount and an employee benefit can both subtract ten percent today. Combining them makes a change to one policy affect the other. A shared rounding operation may still be valid if both policies use the same monetary contract.
 
-Use [Rule of Three](./rule-of-three.md) when commonality is uncertain. Use [Deep modules](./deep-modules.md) to judge whether a common operation reduces caller knowledge, and [KISS](./kiss.md) to compare the cost of the resulting structure.
+Use [Rule of Three](./rule-of-three.md) when commonality is uncertain. Use [Deep modules](./deep-modules.md) to judge whether a common operation reduces caller knowledge, and [KISS](./kiss.md) to compare the cost of the resulting structure. For comparing one authoritative rule with shared operations, generation, versioned contracts, and independent checks, see [Change and sharing](../references/change.md).

@@ -2,7 +2,7 @@
 name: as-builder
 description: Use as the Builder in Execute to implement an agreed delivery goal or repair a candidate for the same goal.
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # Deliver the change
@@ -25,7 +25,7 @@ For an improvement or optimization, consider [improve](skill://improve). If you 
 
 Use [wellsaid](skill://wellsaid) when writing documents, updating usage instructions alongside code, or writing the handoff. Reuse the full guidance if it is already in context.
 
-- **Implement the settled behavior.** Walk from a real call entry point to the result, and update affected callers, configuration, and usage instructions with the change. Use [leave breathe](skill://engineering-principles/references/leave-breathe.md) in `engineering-principles` to distinguish caller guarantees from implementation choices.
+- **Implement the settled behavior.** Walk from a real call entry point to the result, and update affected callers, configuration, and usage instructions with the change. Use [leave breathe](skill://engineering-judgment/principles/leave-breathe.md) to distinguish caller guarantees from implementation choices.
 - **Choose an implementation.** In `code-design`, read [Interfaces](skill://code-design/interfaces.md) to decide what a caller must supply or do, or [Resource lifecycle](skill://code-design/approaches/resource-lifecycle.md) to decide who releases a resource. You can choose where to return an internal connection to its pool. Take any proposed change to who must close a returned stream back to the Planner.
 - **Migrate existing usage.** Run a pre-migration input through the old caller and check that the new version honors the agreed behavior at that entry. If a newly discovered client would change the compatibility promise, take its input and the consequences to the Planner. If manuals disagree, use [research](skill://research) to check the version the project pins. If compatibility depends on event order, use the [modeling method](skill://thinking-method/references/modeling.md) in [thinking-method](skill://thinking-method) to separate writing the result, sending the notification, and the client reading it, then change them in the agreed order.
 - **Write for the reader's task.** For technical documentation and error messages, use [tech-writing](skill://tech-writing). In a migration guide, show readers which steps apply to their version and what result to expect. For an out-of-range value, identify the parameter, its allowed range, and how to correct the input.

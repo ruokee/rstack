@@ -85,7 +85,7 @@
 - 用数据样本试排迁移批次，可以看出目标类型还要保留哪些旧值。模型中已经确定的区别也能帮助安排生产者、消费者和历史数据的切换顺序。
 - 用一次真实负载的观察比较接口方案，或用一次取消操作推演状态转移，把所得证据带回影响它的设计选择。
 
-辅助方法各有位置。要分清使用者依赖的承诺与实施者可以调整的做法，读 [engineering-principles](skill://engineering-principles) 的[留出呼吸空间](skill://engineering-principles/references/leave-breathe.md)；拟增机制比原问题还复杂时，读[先减后加](skill://engineering-principles/references/subtract-before-add.md)，把现有做法也列为候选；一次错误切换会使后续观察失效时，读[验证后再推进](skill://engineering-principles/references/verify-before-advancing.md)，把检查安排在真正依赖该结果的动作前。
+辅助方法各有位置。要分清使用者依赖的承诺与实施者可以调整的做法，读[留出呼吸空间](skill://engineering-judgment/principles/leave-breathe.md)；拟增机制比原问题还复杂时，读[先减后加](skill://engineering-judgment/principles/subtract-before-add.md)，把现有做法也列为候选；一次错误切换会使后续观察失效时，读[验证后再推进](skill://engineering-judgment/principles/verify-before-advancing.md)，把检查安排在真正依赖该结果的动作前。多项候选方案暗中共享同一前提时，读[寻找替代](skill://engineering-judgment/references/alternatives.md)。
 
 [blast-radius](skill://blast-radius) 可以指出接口、类型和迁移会影响哪些消费者、历史数据和运行入口。[code-quality](skill://code-quality) 可以评估基线的实现和测试。对需要区分错误结果的场景，Evaluator 可以用一个错误候选检验已有断言是否观察到了那项承诺。
 

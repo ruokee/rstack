@@ -22,7 +22,7 @@ For the recommended setup, install all Skills from one directory: `./skills/` fo
 - [research](./skills/research/SKILL.md): Gather and assess evidence to answer research questions with traceable findings. Follow claims to primary sources and distinguish facts, inferences, and unresolved disagreements. For durable delivery, preserve source material and open questions so another session can continue the work.
 - [teach](./skills/teach/SKILL.md): Explain concepts, mechanisms, and methods. Build on what the learner already knows, adapt explanations to feedback, and offer practice when requested. Default to teaching in the conversation; prepare durable learning materials for an explicit need.
 - [diagnose](./skills/diagnose/SKILL.md): Investigate problems and anomalies through evidence, competing explanations, and discriminating checks. Handle repeatable, intermittent, historical, and workflow problems, state the strength of causal conclusions, and carry findings into an authorized repair. Read software-specific methods when the problem requires them.
-- [engineering-principles](./skills/engineering-principles/SKILL.md): Select principles for code, documentation, and configuration changes. Consult references for their purpose, conditions, tradeoffs, and examples.
+- [engineering-judgment](./skills/engineering-judgment/SKILL.md): Decide whether an engineering measure is warranted, how far to take it, or when to adopt, defer, or reverse it. Look up named principles and judgment methods for alternatives, contracts, guarantees, sharing, timing, and evidence.
 
 ### Workflows
 
@@ -64,6 +64,8 @@ Install an experimental Skill only when a task calls for it. English versions ar
 - [use-rstack](./experimental/skills/use-rstack/SKILL.md): Use this optional index to choose a Skill or playbook, connect activities, or resume work.
 
 ### Archive
+
+[engineering-principles 1.0.7](./archive/skills/engineering-principles/) is the last standalone edition of the engineering principles package. The principles now live in [engineering-judgment](./skills/engineering-judgment/SKILL.md), including the KISS, YAGNI, DRY, and Rule of Three entries that used to live in `code-design`. The archived copy keeps the text, links, and package layout of that release.
 
 [code-design](./skills/code-design/SKILL.md) includes type design. The last standalone edition is [type-driven-design 1.0.5](./archive/skills/type-driven-design/).
 

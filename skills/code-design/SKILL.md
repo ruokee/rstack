@@ -2,7 +2,7 @@
 name: code-design
 description: Use to design or refactor code, model types and states, define interfaces, choose physical data layouts, diagnose structural issues, or plan cutovers within an agreed migration scope.
 metadata:
-  version: "1.0.7"
+  version: "1.0.8"
 ---
 
 # Code design
@@ -15,9 +15,9 @@ Trace a real input to its result and the caller's next action. For new code, ske
 
 For example, a caller opens a report file, writes rows, closes it and announces success. A second caller writes to a stream shared with other reports. Moving `close` into the row writer would simplify one caller and break the other. Write the two uses first: `save_report(path, rows)` owns the file and delegates to `write_report(out, rows)`, which borrows the stream. Now ask what readers see if writing fails halfway. Releasing a file and publishing a complete report need different mechanisms.
 
-When a business term changes the answer, find an input on which the interpretations disagree. Resolve its meaning with [domain-driven-design](skill://domain-driven-design/discovery/language.md). When choosing which decisions callers can rely on and which stay local, read [leave breathe](skill://engineering-principles/references/leave-breathe.md).
+When a business term changes the answer, find an input on which the interpretations disagree. Resolve its meaning with [domain-driven-design](skill://domain-driven-design/discovery/language.md). When choosing which decisions callers can rely on and which stay local, read [leave breathe](skill://engineering-judgment/principles/leave-breathe.md).
 
-Before choosing a guard or a narrower type for a configuration value or parameter, read [Contract scope](skill://engineering-principles/references/contract-scope.md). Distinguish the parameter type from the contract's input domain. Identify the caller's preconditions and the inputs that require a specific response.
+Before choosing a guard or a narrower type for a configuration value or parameter, read [Contract scope](skill://engineering-judgment/principles/contract-scope.md). Distinguish the parameter type from the contract's input domain. Identify the caller's preconditions and the inputs that require a specific response. When multiple constructors or side effects need comparing, read [Establishing guarantees](skill://engineering-judgment/references/guarantees.md) to choose the property to protect before designing types.
 
 ## Find the decision callers keep making
 
@@ -43,7 +43,7 @@ Choose a structure by the work it owns:
 
 ## Compare the work left over
 
-Compare the simplest call and the proposed design on the same success and failure cases. Show which requirement justifies the extra structure and what becomes simpler if it goes away. If one rule changes, which callers, representations and tests must change with it? Compare [shared knowledge](./design-principles/dry.md) with [incidental similarity](./design-principles/rule-of-three.md). Remove layers that only rename or forward a call. Use [KISS](./design-principles/kiss.md) for complexity and [YAGNI](./design-principles/yagni.md) for speculative flexibility.
+Compare the simplest call and the proposed design on the same success and failure cases. Show which requirement justifies the extra structure and what becomes simpler if it goes away. If one rule changes, which callers, representations and tests must change with it? Compare [shared knowledge](skill://engineering-judgment/principles/dry.md) with [incidental similarity](skill://engineering-judgment/principles/rule-of-three.md). Remove layers that only rename or forward a call. Use [KISS](skill://engineering-judgment/principles/kiss.md) for complexity and [YAGNI](skill://engineering-judgment/principles/yagni.md) for speculative flexibility. When two flows or configurations should share a rule up to a boundary, read [Change and sharing](skill://engineering-judgment/references/change.md).
 
 Count conversions, allocations, copies, retained buffers, dispatches, I/O and tasks where they affect the choice. A single `save_report` call may buffer the entire report. Compare the actual workload and the required failure behavior before choosing buffering, streaming or staging a file for publication.
 

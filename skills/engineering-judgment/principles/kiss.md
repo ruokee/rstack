@@ -20,4 +20,4 @@ Check caller knowledge, mutable state, control flow, dependency count, and chang
 
 Correctness and required performance remain part of simplicity's target. Cleanup, failure reporting, and synchronization earn their cost when the operation needs them. Keep a necessary optimization near the behavior it changes, with the condition that makes it worthwhile.
 
-Read [Deep modules](./deep-modules.md) to contain necessary complexity, [YAGNI](./yagni.md) for speculative capability, and [DRY](./dry.md) when reducing repetition would add coupling.
+Read [Deep modules](./deep-modules.md) to contain necessary complexity, [YAGNI](./yagni.md) for speculative capability, and [DRY](./dry.md) when reducing repetition would add coupling. For tracing the complete operation and deciding where the remaining complexity belongs, see [Change and sharing](../references/change.md).

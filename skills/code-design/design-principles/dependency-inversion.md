@@ -33,4 +33,4 @@ Stable pure helpers and language-library operations often remain direct dependen
 
 For verification, a substitute must preserve the dependency semantics being tested. In-memory storage may differ in locking, transaction isolation, and failure behavior. Deep patching is a reason to examine both the production boundary and the check's assumptions.
 
-See [Interfaces](../interfaces.md) for the full contract and [YAGNI](./yagni.md) for speculative replacement points.
+See [Interfaces](../interfaces.md) for the full contract and [YAGNI](skill://engineering-judgment/principles/yagni.md) for speculative replacement points.

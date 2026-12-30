@@ -16,7 +16,7 @@ Protect a stable operation from a known direction of variation. An extension mec
 
 A closed enum with exhaustive matching makes a known set of variants visible and makes added variants require attention at affected matches. An extensible interface lets new implementations supply behavior without updating each consumer. The choice depends on whether variants or operations are expected to change independently.
 
-Choose a function parameter, generic parameter, trait, protocol, registry, or configuration according to the actual variation and language. A plugin protocol is justified by an actual extension obligation. An implementation count is insufficient to establish that obligation. See [YAGNI](./yagni.md).
+Choose a function parameter, generic parameter, trait, protocol, registry, or configuration according to the actual variation and language. A plugin protocol is justified by an actual extension obligation. An implementation count is insufficient to establish that obligation. See [YAGNI](skill://engineering-judgment/principles/yagni.md).
 
 ### Documentation example
 
@@ -30,7 +30,7 @@ Adding `foo` requires updating both the list and the count. Repeating that sente
 
 Keep the factory list in the mechanism's reference and link to it where readers need details. That reference lists `default`, `openai`, `anthropic`, and the new `foo`; the overview describes their shared responsibility. This keeps a change to the available factories local to their description.
 
-Counts derived from that list introduce another synchronization point when repeated manually. See [DRY](./dry.md). A complete reference needs the available implementations. A protocol specification needs exact limits. Choose the detail each reading task requires.
+Counts derived from that list introduce another synchronization point when repeated manually. See [DRY](skill://engineering-judgment/principles/dry.md). A complete reference needs the available implementations. A protocol specification needs exact limits. Choose the detail each reading task requires.
 
 ## Liskov substitution
 
@@ -58,4 +58,4 @@ Passing a concrete vendor client from outside is dependency injection. Translati
 
 Judge the complete operation. Splitting responsibilities can introduce extra coordination. An extension interface can weaken exhaustiveness. Narrow capabilities can complicate shared lifetimes. Abstraction can add dispatch and allocation costs depending on its representation.
 
-Choose the structure that protects the required behavior with the least unnecessary knowledge and machinery. Use [GRASP](./grasp.md) to assign responsibility and [KISS](./kiss.md) to compare the total complexity.
+Choose the structure that protects the required behavior with the least unnecessary knowledge and machinery. Use [GRASP](./grasp.md) to assign responsibility and [KISS](skill://engineering-judgment/principles/kiss.md) to compare the total complexity.

@@ -18,4 +18,4 @@ Keep uncertain cases direct when their future variation is the main justificatio
 
 Repeated caller-specific branches, mode flags, and type escapes indicate that the common contract needs examination. Trace each exception to its actual requirement. Split independently changing behavior, or replace the abstraction with the shared decision the cases really have.
 
-Use [KISS](./kiss.md) to compare total complexity and [YAGNI](./yagni.md) to separate current responsibilities from imagined capabilities.
+Use [KISS](./kiss.md) to compare total complexity and [YAGNI](./yagni.md) to separate current responsibilities from imagined capabilities. For deriving a sharing boundary from common and independent changes, see [Change and sharing](../references/change.md).

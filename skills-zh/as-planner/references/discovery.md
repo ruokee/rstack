@@ -32,7 +32,7 @@
 
 ## 方案依赖一个假设
 
-“后台队列能让首屏及时出现”依赖什么前提？用 [thinking-method 的假设分支](skill://thinking-method/references/hypothesis.md) 写出哪种观察会改变选择。已有运行记录可以提供证据；[prototype](skill://prototype) 可以用同一个操作比较不同设计的交互或耗时。规划试验时说明看什么、两种结果各自支持哪个决定。取得观察后，把条件和结论带回原来的问题。
+“后台队列能让首屏及时出现”依赖什么前提？用 [thinking-method 的假设分支](skill://thinking-method/references/hypothesis.md) 写出哪种观察会改变选择。已有运行记录可以提供证据；[prototype](skill://prototype) 可以用同一个操作比较不同设计的交互或耗时。规划试验时说明看什么、两种结果各自支持哪个决定。取得观察后，把条件和结论带回原来的问题。再取得一项观察是否值得付出成本，见[决定前的证据](skill://engineering-judgment/references/uncertainty.md)。
 
 ## 讨论反复打转
 

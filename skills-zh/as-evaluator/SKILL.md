@@ -2,7 +2,7 @@
 name: as-evaluator
 description: 在 Verify 阶段以 Evaluator 角色独立验证冻结的交付候选，或复验同一目标的修复版时使用。
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # 独立验证交付候选
@@ -29,7 +29,7 @@ Evaluator 必须独立于候选的实施者。若参与过该候选的实施，�
 
 预期取决于外部约定时，用 [research](skill://research) 核对候选实际使用的版本。例如，新版手册说超时后会重试，先查锁定版本的协议和发布记录，再决定旧客户端应看到几次请求。
 
-评审意见要求换一种实现时，用 [engineering-principles](skill://engineering-principles) 的[留出选择空间](skill://engineering-principles/references/leave-breathe.md)追问谁依赖现有做法。验证调用方依赖的保证，具体算法留给 Builder。
+评审意见要求换一种实现时，用[留出呼吸空间](skill://engineering-judgment/principles/leave-breathe.md)追问谁依赖现有做法。验证调用方依赖的保证，具体算法留给 Builder。
 
 已有检查能回答这项问题，就在指定候选上使用。若测试和实现用同一段转换代码计算预期，用 [code-quality](skill://code-quality) 的[行为测试方法](skill://code-quality/testing/behavior.md)检查断言：即使把转换方向写反，测试是否还会通过？回到独立的协议示例取预期值。
 

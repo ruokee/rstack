@@ -1,0 +1,9 @@
+# Deep modules
+
+John Ousterhout's _A Philosophy of Software Design_ describes a deep module as providing substantial useful behavior behind an interface that is inexpensive to learn. Depth compares delivered capability with required caller knowledge. Implementation length is a poor measure of either.
+
+Count the whole interface: configuration, call order, errors, lifetime, and performance alongside signatures. A one-line network call can require the caller to understand timeouts, retries, authentication, and response ownership. Its short spelling says little about depth. A parser can hide tokenization and grammar handling behind a stable input, result, and diagnostic contract, while callers still need to know accepted syntax, input limits, and failure locations. Those are useful obligations to expose.
+
+Preserve necessary control. Batching, cancellation, resource completion, and error details may be essential parts of a useful interface. Hiding them can force callers to bypass the module or reconstruct its internals. For example, a report-saving operation can own opening, writing, and closing a file, while a borrowed-writer operation separately supports an existing stream. Each hides formatting while making its own resource obligation clear.
+
+Judge a split by its callers. Split when parts have independent rules, lifetimes, or consumers. Keep coordinated work together when separating it makes every caller learn the same sequence. A thin wrapper earns its place through a stable responsibility such as translation, access restriction, or lifecycle ownership; a mere rename adds indirection. See [Hide details](./information-hiding.md), [KISS](./kiss.md), and [Minimize reader load](./minimize-reader-load.md). For implementation guidance, see [Deep modules](skill://code-design/design-principles/deep-modules.md) and [Interfaces](skill://code-design/interfaces.md).

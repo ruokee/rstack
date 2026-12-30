@@ -1,0 +1,11 @@
+# Composition over inheritance
+
+Reuse implementation and promise substitutable behavior as separate decisions. Composition assembles behavior through collaborators, delegation, and functions. Implementation inheritance reuses base behavior while tying the derived type to a base contract and extension mechanism.
+
+Identify the coupling. A subclass can depend on which internal methods its base calls, in which order, and with what state. Changing that sequence can break the subclass while preserving the base's public behavior. This is the fragile base class problem. A composed owner depends on a collaborator's explicit contract, and must still define ownership, lifetime, error propagation, and shared state. Composition reduces coupling only when that boundary actually contains knowledge.
+
+For example, a compressor can wrap a byte writer rather than inherit from a file. Compression owns framing and finalization; the writer owns its destination. The compressor must specify which failures leave partial output and who completes each resource.
+
+Select the language mechanism: a function or closure for a small calculation; a field holding or borrowing a collaborator with a distinct lifetime; a Rust trait with default methods and generic composition, or trait objects for dynamic dispatch; a Python protocol for structural capabilities without inheriting implementation; an abstract base class in languages and frameworks built around subclassing. Choose runtime replacement only when the operation needs it.
+
+Use inheritance deliberately for a stable behavioral specialization or a framework's extension mechanism. Exception hierarchies can serve when catch behavior relies on that relationship. Check the full [Liskov substitution](./liskov-substitution.md) contract before inheriting. Avoid inheriting broad behavior merely to reuse a helper; disabling inherited operations usually exposes a mismatch in the promised capability. A wrapper can narrow access, translate a contract, or own a lifecycle even when its methods are short; a wrapper reproducing the entire collaborator interface adds maintenance with little benefit. See [Deep modules](./deep-modules.md) and [Composition over inheritance](skill://code-design/design-principles/composition-over-inheritance.md).

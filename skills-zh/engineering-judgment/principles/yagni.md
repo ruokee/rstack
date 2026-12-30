@@ -25,4 +25,4 @@ Martin Fowler 将推定功能的成本分为四类：
 
 清楚表达规则，集中维护可变化的决定，保留可观察行为的检查。优先直接表达，避免未使用配置。后续需求变得真实时，再按实际调用方及约束推导接口。
 
-用 [KISS](./kiss.md) 简化所需能力。共性不明确时参见[三的原则](./rule-of-three.md)。选择实际扩展边界时参见 [SOLID](./solid.md)。
+用 [KISS](./kiss.md) 简化所需能力。共性不明确时参见[三的原则](./rule-of-three.md)。选择实际扩展边界时参见 [SOLID](skill://code-design/design-principles/solid.md)。比较暂缓的能力与在已排定改动中加入它的成本时，见[投入与时机](../references/economics.md)。

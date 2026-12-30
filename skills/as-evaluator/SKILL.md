@@ -2,7 +2,7 @@
 name: as-evaluator
 description: Use as the Evaluator in Verify to independently verify a frozen delivery candidate or recheck a repair for the same goal.
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # Verify a delivery candidate
@@ -29,7 +29,7 @@ Derive the expectation from one settled agreement, then choose a check that sepa
 
 When the expectation depends on an external agreement, use [research](skill://research) to check the version the candidate actually uses. For example, if a new manual says the client retries after a timeout, check the pinned version's protocol and release notes before deciding how many requests an old client should see.
 
-When review feedback asks for a different implementation, use [leave breathe](skill://engineering-principles/references/leave-breathe.md) in [engineering-principles](skill://engineering-principles) to ask who relies on the current approach. Verify the guarantee callers rely on and leave the specific algorithm to the Builder.
+When review feedback asks for a different implementation, use [leave breathe](skill://engineering-judgment/principles/leave-breathe.md) to ask who relies on the current approach. Verify the guarantee callers rely on and leave the specific algorithm to the Builder.
 
 If an existing check can answer the question, use it on the named candidate. If the test and the implementation compute the expectation with the same conversion code, use the [behavior testing method](skill://code-quality/testing/behavior.md) in [code-quality](skill://code-quality) to check the assertion: would the test still pass if the conversion direction were reversed? Take the expected value from an independent protocol example.
 

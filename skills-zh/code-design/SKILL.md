@@ -2,7 +2,7 @@
 name: code-design
 description: 设计或重构代码、设计类型和状态表示、定义接口、选择数据的物理布局、诊断结构问题、在既定迁移范围内规划切换时使用。
 metadata:
-  version: "1.0.7"
+  version: "1.0.8"
 ---
 
 # 代码设计
@@ -15,9 +15,9 @@ metadata:
 
 例如，一个调用者打开报表文件、逐行写入、关闭文件，随后报告成功。另一个调用者把多份报表写进同一条流。把 `close` 移进写行函数，第一处调用会更短。第二份报表却会写入已关闭的流。先写出两种用法：`save_report(path, rows)` 持有文件，委托 `write_report(out, rows)` 借用流写入。再问一句，写到一半失败时，读者会看到什么？释放文件和发布完整报表各自需要相应的机制。
 
-业务术语会改变答案时，找一个让两种理解产生不同结果的输入，用[领域建模](skill://domain-driven-design/discovery/language.md)澄清含义。决定哪些事项要向调用者保证、哪些留给实现者选择时，读 [leave breathe](skill://engineering-principles/references/leave-breathe.md)。
+业务术语会改变答案时，找一个让两种理解产生不同结果的输入，用[领域建模](skill://domain-driven-design/discovery/language.md)澄清含义。决定哪些事项要向调用者保证、哪些留给实现者选择时，读 [leave breathe](skill://engineering-judgment/principles/leave-breathe.md)。
 
-准备为配置项或参数加检查、收窄类型时，先读[契约范围](skill://engineering-principles/references/contract-scope.md)。区分参数类型和契约定义域。判断调用方应满足哪项前置条件，哪些输入要求实现明确响应。
+准备为配置项或参数加检查、收窄类型时，先读[契约范围](skill://engineering-judgment/principles/contract-scope.md)。区分参数类型和契约定义域。判断调用方应满足哪项前置条件，哪些输入要求实现明确响应。多个构造入口或副作用需要比较时，读[保证的建立](skill://engineering-judgment/references/guarantees.md)，先确定要保护的性质，再设计类型。
 
 ## 找到调用者反复做的判断
 
@@ -43,7 +43,7 @@ metadata:
 
 ## 比较剩下的工作
 
-用同一组成功和失败用例比较最简单的用法与拟议设计。用确实会改变选择的一条需求解释何时值得增加结构，再问取消这条要求能简化什么。改一条规则时，哪些调用方、表示和测试得跟着改？区分[共享知识](./design-principles/dry.md)和[偶然相似](./design-principles/rule-of-three.md)。移除只换名转发的层。判断复杂度见 [KISS](./design-principles/kiss.md)，判断预留的灵活性见 [YAGNI](./design-principles/yagni.md)。
+用同一组成功和失败用例比较最简单的用法与拟议设计。用确实会改变选择的一条需求解释何时值得增加结构，再问取消这条要求能简化什么。改一条规则时，哪些调用方、表示和测试得跟着改？区分[共享知识](skill://engineering-judgment/principles/dry.md)和[偶然相似](skill://engineering-judgment/principles/rule-of-three.md)。移除只换名转发的层。判断复杂度见 [KISS](skill://engineering-judgment/principles/kiss.md)，判断预留的灵活性见 [YAGNI](skill://engineering-judgment/principles/yagni.md)。两条流程或配置需要共享到某一边界时，读[变化与共享](skill://engineering-judgment/references/change.md)。
 
 转换、分配、复制、缓冲区保留、动态分派、I/O 和任务数会影响选择时，算清实际工作量。一次 `save_report` 调用可能把整份报表留在内存中。按真实负载和失败语义选择缓冲、流式写入或先写临时文件再发布。
 

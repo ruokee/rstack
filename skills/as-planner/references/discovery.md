@@ -32,7 +32,7 @@ A user reports fewer entries after an import. Use [diagnose](skill://diagnose) t
 
 ## Test an assumption
 
-"A background queue will make the first screen appear in time" depends on what premise? Use the [hypothesis branch](skill://thinking-method/references/hypothesis.md) of thinking-method to write down which observation would change the choice. Existing run records can supply evidence; [prototype](skill://prototype) can compare the interaction or duration of different designs on the same operation. When planning the experiment, state what to observe and which decision each of the two outcomes supports. After the observation, bring the conditions and conclusion back to the original question.
+"A background queue will make the first screen appear in time" depends on what premise? Use the [hypothesis branch](skill://thinking-method/references/hypothesis.md) of thinking-method to write down which observation would change the choice. Existing run records can supply evidence; [prototype](skill://prototype) can compare the interaction or duration of different designs on the same operation. When planning the experiment, state what to observe and which decision each of the two outcomes supports. After the observation, bring the conditions and conclusion back to the original question. For whether another observation is worth its cost, see [Evidence before deciding](skill://engineering-judgment/references/uncertainty.md).
 
 ## Break a circular discussion
 
