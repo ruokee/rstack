@@ -6,7 +6,7 @@ Which mistake should the design prevent: reading a missing result, overlooking a
 
 Suppose a job is pending, completed with a result, or failed with an error. One representation stores `status: Status`, `result: Option<String>` and `error: Option<String>` side by side. Three tags and two independent presence bits admit twelve combinations. The contract accepts three. A reader checking `status` still has an `Option` to unpack. Each writer must clear the previous payload too.
 
-Put the result or error on the variant that requires it. Keep common fields such as a job ID outside the enum. An empty string is a valid result here.
+Put the result or error on the variant that requires it. This is **making illegal states unrepresentable**: success requires a result and failure requires a reason. Keep common fields such as a job ID outside the enum. An empty string is a valid result here. Whether a failure can later become a success depends on transition rules.
 
 ```rust
 enum JobState {

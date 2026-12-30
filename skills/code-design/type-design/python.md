@@ -60,7 +60,7 @@ Change only the field declaration. In these `msgspec.Struct` examples, `UnsetTyp
 | `name: str \| UnsetType = UNSET` | `UNSET` | Error | Value |
 | `name: str \| None \| UnsetType = UNSET` | `UNSET` | `None` | Value |
 
-A nullable field can still be required. A default of `None` works when omission and clearing have the same effect. Use the sentinel when a later operation needs to know whether the sender supplied the field. Converting `UNSET` to `None` before `apply` would erase that choice.
+Optionality concerns whether the key may be absent. Nullability concerns whether the supplied value may be `None`. The first row requires the key and permits a null value. A default of `None` works when omission and clearing have the same effect. Use the sentinel when a later operation needs to know whether the sender supplied the field. Converting `UNSET` to `None` before `apply` would erase that choice.
 
 Try `decode(b'{"nickanme":"Ali"}')` with the first program. By default the unknown key is ignored, so the result is the same as `Update()`. If the writer should learn about typos, add `forbid_unknown_fields=True` to `Update` and try again. A reader expected to tolerate fields from a newer producer may need the default. Whether an empty patch is legal is a separate decision: even a strict decoder will accept `{}` here.
 
@@ -122,7 +122,7 @@ else:
     raise AssertionError("negative count accepted")
 ```
 
-`first` preserves the element type. An empty sequence raises `IndexError`. `total` only needs readable counts. The [Protocol](https://typing.python.org/en/latest/spec/protocol.html) accepts compatible implementations without inheritance. Add `total([Missing(UserId(7))])` to expose a missing capability. Add a case to the union in `describe` to see `assert_never` flag the unhandled case. A runtime protocol check only checks member presence.
+`first` illustrates parametric polymorphism: one implementation handles many element types and `T` carries the element type through to the result. An empty sequence raises `IndexError`. `total` only needs readable counts. The [Protocol](https://typing.python.org/en/latest/spec/protocol.html) uses structural subtyping: an independently defined class can qualify by providing members of compatible types. Add `total([Missing(UserId(7))])` to expose a missing capability. Add a case to the union in `describe` to see `assert_never` flag the unhandled case. A runtime protocol check only checks member presence.
 
 ## Separate a role from a range
 

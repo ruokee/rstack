@@ -16,7 +16,9 @@ For a rule copied into multiple callers, identify the actual disagreement or syn
 
 ## Primitive representations
 
-Strings, numbers, and mappings become a problem when callers repeatedly interpret units, distinguish identities, enforce combinations, or reconstruct legal states. A wrapper is useful when its normal creation and mutation paths actually preserve the required meaning.
+Look for **primitive obsession** where callers repeatedly infer units, roles, or rules from strings or numbers. Suppose three callers each interpret an integer amount and one mistakes cents for dollars. Locate where the unit was lost and check whether a wrapper would preserve it through construction and mutation. Keys and values in a mapping can also require this interpretation.
+
+Recurring groups of fields or parameters suggest **data clumps**. Remove the end of a range. Can the start alone mean “read to the end”? If only complete ranges are legal, find the callers that keep having to pair the endpoints.
 
 Check which invalid states the representation excludes and whether its guarantees come from compile-time checks, runtime checks, or usage conventions. Trace invariants through construction, mutation, aliasing, access, and nested mutable data. Judge field-assignment restrictions separately from the mutability of nested data. Choose runtime validation according to the project's input contract.
 
@@ -48,7 +50,7 @@ For a demonstrated translation defect, repair the responsible mapping while pres
 
 ## Unnecessary machinery
 
-Registries, configuration, parameters, and layers need a current responsibility or confirmed variation. Explain the concrete cost of tracing, extending, or calling them. When unused variation points cause that cost, prefer the direct operation or dependency that meets current contracts. Preserve extension points required by real consumers; simplification trades speculative flexibility for less maintenance. For the general tradeoff, see [YAGNI](skill://engineering-judgment/principles/yagni.md) and [KISS](skill://engineering-judgment/principles/kiss.md).
+Registries, configuration, parameters, and layers need a current responsibility or confirmed variation. Explain the concrete cost of tracing, extending, or calling them. When unused variation points cause that cost, prefer the direct operation or dependency that meets current contracts. Preserve extension points required by real consumers; simplification trades speculative flexibility for less maintenance. For the general tradeoff, see [YAGNI](skill://engineering-judgment/principles/yagni.md) and [KISS](skill://engineering-judgment/principles/kiss.md). Adding general machinery for imagined future changes is **speculative generality**. Third parties already using a published extension protocol give that extension point a present responsibility.
 
 Dead-code claims need entry-point, registration, reflection, and dynamic-reference evidence. Comments become a maintenance issue when they contradict behavior or compensate for an avoidable structure. Public alternatives and necessary format duplication need their real consumer obligations checked.
 

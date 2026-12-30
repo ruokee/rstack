@@ -24,7 +24,7 @@ Concurrency tests can use explicit synchronization to force a relevant race. Ran
 
 Use real dependencies when their semantics are required. A fake or mock should preserve the errors, ordering, transactions, cancellation, or concurrency that the tested behavior depends on. Echoing a configured return value checks setup rather than integration. Verify the application's real use of a dependency at the relevant boundary.
 
-For erratic failures, identify the state or interleaving, its observed impact, and a matching repair. A rerun that passes is another observation. It does not replace the explanation of the failure.
+A **flaky test** sometimes passes and sometimes fails on the same version under apparently similar conditions. Contrast a [fragile test](./maintenance.md) that fails consistently after a private rename because its assertions depend on implementation details. For intermittent failures, identify the state or interleaving, its observed impact, and a matching repair. A rerun that passes is another observation. It does not replace the explanation of the failure.
 
 ## Language guidance
 

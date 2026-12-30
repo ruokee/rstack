@@ -4,7 +4,7 @@ Model evolution follows new domain understanding. Repeated exceptions, duplicate
 
 ## Explain the new knowledge
 
-Describe the old understanding, the case it fails to explain, the new concept or rule, and the source that establishes it. Work with domain participants and implementers to compare meaningful alternatives. A better model should explain the important cases with fewer hidden conventions and support practical implementation.
+Describe the old understanding, the case it fails to explain, the new concept or rule, and the source that establishes it. Work with domain participants and implementers to compare meaningful alternatives. A better model should explain the important cases with fewer hidden conventions and support practical implementation. Using that insight to improve how a model and its code express existing rules is **refactoring toward deeper insight**.
 
 Distinguish the kind of change:
 
@@ -18,7 +18,7 @@ These changes can occur together in a migration. Identify which applies to each 
 
 Constructed case: the old system assumed whole-order fulfillment and stored only `cancelled`. The confirmed model now needs partial shipment, partial cancellation, and staged refunds. Some historical records have traceable line-level fulfillment and refund details.
 
-Represent ordered, shipped, and confirmed-cancelled quantities at the granularity the actual rules need. Keep request acceptance separate from fulfillment confirmation. Represent the refund obligation and its actual completion facts. Preserve `shipped + cancelled <= ordered` and the distinction between confirmed facts and pending work.
+Represent ordered, shipped, and confirmed-cancelled quantities at the granularity the actual rules need. Keep request acceptance separate from fulfillment confirmation. Represent the refund obligation and its actual completion facts. Preserve `shipped + cancelled <= ordered` and the distinction between confirmed facts and pending work. If support repeatedly derives the amount owed from cancelled quantities and payments, propose a refund obligation and ask accounting when it arises and ends. This is **making implicit concepts explicit**. Ask how much the customer is still owed. A **deep model** captures the distinctions needed to answer such questions.
 
 Compare an original whole-cancellation case with a case ordering five units, shipping two, and cancelling the remaining three. Whole cancellation remains explainable when all five are unshipped and fulfillment confirms cancellation. The partial case keeps the two shipped units as fulfilled history and the three cancelled units as a separate confirmed quantity. Refund completion follows its accounting facts.
 

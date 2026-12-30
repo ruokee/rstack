@@ -25,7 +25,7 @@ For `reserve(6000)` on the initial account:
 3. Atomically persist the accepted commitment and affected account facts under the condition that made the decision valid.
 4. Report acceptance only when that operation has committed.
 
-If A and B read version 0, a conditional commit can allow A to reserve 6000 and advance the account version. B's version-0 commit conflicts. B must use current facts for another domain decision; with 4000 available, its 6000 request is refused as insufficient credit. The opposite order has the symmetric result.
+This example uses **optimistic concurrency control** to check at commit whether the version used for the decision is still current. If A and B read version 0, a conditional commit can allow A to reserve 6000 and advance the account version. B's version-0 commit conflicts. B must use current facts for another domain decision; with 4000 available, its 6000 request is refused as insufficient credit. The opposite order has the symmetric result.
 
 A retry of persistence using an already accepted stale decision would repeat the error. Choose the conflict outcome explicitly. The caller may receive a conflict or arrange a fresh decision according to the operation contract.
 

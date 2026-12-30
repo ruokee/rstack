@@ -123,7 +123,7 @@ match config.backend {
 }
 ```
 
-The choice happens at runtime. Each call to `run` still has a concrete `S` and can use static dispatch. Keep the choice at [assembly](../design-principles/dependency-inversion.md) when the whole operation fits inside one branch.
+The choice happens at runtime. Each branch supplies a concrete `S`. The Rust compiler instantiates `run` for the concrete types, a process called monomorphization. Calls in each branch can use static dispatch because the compiler knows the target. Keep the choice at [assembly](../design-principles/dependency-inversion.md) when the whole operation fits inside one branch.
 
 Change what must survive the branch. If one service retains either implementation and the set is closed, let an enum own the alternatives and match on them. A new variant exposes the places that must consider it. If independently supplied implementations must coexist in a collection, consider `Box<dyn Storage>` for ownership or `&dyn Storage` for borrowing, provided the trait supports dynamic dispatch. `Service<S>` is a different concrete type for each `S`. Storing those services together needs a common representation.
 

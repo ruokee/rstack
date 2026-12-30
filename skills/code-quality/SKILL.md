@@ -2,12 +2,12 @@
 name: code-quality
 description: Use when checking the quality of code, tests, code designs, refactoring candidates, or migration candidates, or selecting or configuring quality settings such as formatting, lint, custom rules, and type checking.
 metadata:
-  version: "1.0.5"
+  version: "1.0.6"
 ---
 
 # Code quality
 
-Judge code, tests, and code designs against the project's confirmed contracts, constraints, and quality goals. Quality tooling needs explicit checking capabilities and effective scope. The current task supplies scope, output format, and workflow.
+Judge code, tests, and code designs against the project's confirmed contracts, constraints, and quality goals. Quality tooling needs explicit checking capabilities and effective scope. The current task supplies scope, output format, and workflow. Use the [glossary](./glossary.md) to identify a code smell or distinguish review terms such as counterexample and counterevidence.
 
 ## Evidence
 
@@ -15,7 +15,7 @@ Judge code, tests, and code designs against the project's confirmed contracts, c
 - Separate observed facts, inferences, judgments, and recommendations. A behavioral finding needs a counterexample within the confirmed contract: a legal input or execution, the required result, and the result derived from the implementation or design. Keep the supplied definitions and confirmed preconditions fixed in that counterexample. A maintenance finding demonstrates cost in current use, actual change history, or a confirmed upcoming change.
 - Before reporting missing validation or recommending removal of a guard, read [Contract scope](skill://engineering-judgment/principles/contract-scope.md). Identify the affected use or promised response. Check for a precondition violation by the caller and for an implicit interface that callers depend on.
 - When deciding where to observe a promised behavior, use [Prove it works](skill://engineering-judgment/principles/prove-it-works.md). Identify who should see the result and when the promise must hold.
-- Check the strongest relevant counterevidence: an established precondition, a wrapper's translation responsibility, or an interaction that is itself contractual. Withdraw or narrow findings when that evidence changes the conclusion.
+- Check the strongest relevant counterevidence: an established precondition, a wrapper's translation responsibility, or an interaction that is itself contractual. Withdraw or narrow findings when that evidence changes the conclusion. For example, a provider uses `CLOSED` for both settlement and termination. A wrapper that distinguishes the two refutes the claim that it merely forwards. If a change maps every `CLOSED` to `Paid`, a terminated transaction is a counterexample.
 - In a code excerpt, the supplied declarations and stated collaborator contracts define the example's entities. Establish additional external behavior or module ownership from inspected sources or confirmed contracts. A reproduction demonstrates behavior under its setup; its assumptions need independent support.
 - Zero findings is valid. Combine manifestations of one cause while retaining the locations and distinct consequences needed to act.
 

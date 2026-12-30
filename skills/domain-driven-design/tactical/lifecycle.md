@@ -1,6 +1,6 @@
 # Model the lifecycle
 
-Creation establishes a new object under the applicable rules. Restoration reconstructs an existing object from recorded facts. Access and retirement preserve the meaning of its identity and obligations.
+Creation establishes a new object under the applicable rules. **Reconstitution** restores an existing domain object from recorded facts. Access and retirement preserve the meaning of its identity and obligations.
 
 ## Create a new object
 

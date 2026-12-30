@@ -1,6 +1,6 @@
 # Change safety
 
-Structural changes and migrations need to preserve the behavior required by the project's contract: values, errors, events, persisted results, order, resource ownership, and stated cost bounds. Refactoring preserves externally observable behavior. An intentional behavior correction has its own changed contract.
+Structural changes and migrations need to preserve the behavior required by the project's contract: values, errors, events, persisted results, order, resource ownership, and stated cost bounds. Refactoring preserves externally observable behavior. An intentional behavior correction has its own changed contract. Use **observational equivalence** to ask which contexts may use the code and what they can observe. One permitted context that distinguishes the two versions supplies a counterexample. State the scope actually checked.
 
 ## Behavior evidence
 

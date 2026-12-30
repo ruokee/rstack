@@ -2,12 +2,12 @@
 name: domain-driven-design
 description: Use when clarifying domain concepts or business rules, defining bounded contexts, designing or assessing domain models, or evolving models as domain understanding changes.
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # Domain-driven design
 
-Build a domain model with the people who understand and perform the work. A model selects aspects of a domain for a particular purpose. Make its language, rules, boundaries, and software expression support that purpose, and revise them as understanding grows.
+Build a domain model with the people who understand and perform the work. A model selects aspects of a domain for a particular purpose. Make its language, rules, boundaries, and software expression support that purpose, and revise them as understanding grows. Use the [glossary](./glossary.md) to look up terms or distinguish the problem domain, a subdomain, and a bounded context.
 
 ## Work from a case
 

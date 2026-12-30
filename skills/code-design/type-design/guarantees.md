@@ -4,7 +4,7 @@ Choose one fact a consumer relies on. Find the first operation that knows enough
 
 ## Return the knowledge gained
 
-Suppose `validate_port(n)` checks a remote port and returns `None`. After `validate_port(n); endpoint(host, n)`, the checker still sees an `int`. A second caller can pass an unchecked integer. If the only consumer uses the value immediately, checking inside that operation may suffice. If several operations depend on the same range, give them a value that carries it.
+Suppose `validate_port(n)` checks a remote port and returns `None`. After `validate_port(n); endpoint(host, n)`, the checker still sees an `int`. A second caller can pass an unchecked integer. If the only consumer uses the value immediately, checking inside that operation may suffice. If several operations depend on the same range, give them a value that carries it. This is the point of [Parse, Don't Validate](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/): a parser checks the input and preserves what it learned in the result for the next caller.
 
 A remote service port ranges from 1 through 65535. If callers agree to supply a valid port, an `int` can suffice. The next two examples assume the application promises to reject invalid ports. Does that promise cover only external input, or also code that constructs `Port` directly? Save each program separately as `port.py`. With Python 3.12+ and `msgspec` installed, run `ty check port.py` and `python port.py`. Both finish silently.
 

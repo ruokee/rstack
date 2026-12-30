@@ -1,6 +1,8 @@
 # Explore domain knowledge
 
-A domain is an area of knowledge or activity. Domain discovery turns accounts of that work into a model that explains useful decisions. Learn from the people who make, carry out, and answer for those decisions. Include implementers so that discoveries can change software and implementation difficulties can change the model.
+A domain is an area of knowledge or activity. To frame the **problem domain**, start with decisions participants make repeatedly, in their words. Change one fact and see whose decision changes. In partial cancellation, the quantity shipped affects how many units remain eligible. Choosing a queue or a direct call to deliver the request belongs to the solution space. Retain any technical constraints already agreed.
+
+Have domain participants and implementers try competing explanations on the same case. Use disagreements to refine concepts and rules, then test the new explanation against difficulties in implementation. This back-and-forth is **knowledge crunching**.
 
 ## Establish the evidence
 

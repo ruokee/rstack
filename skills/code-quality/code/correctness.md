@@ -18,7 +18,7 @@ If a payment contract distinguishes business refusal from transport unavailabili
 
 ## State
 
-Trace the relevant creation, mutation, and observation paths. Check stale snapshots, shared mutable aliases, competing writers, and invalid transitions. A check followed later by a write can allow another actor to invalidate the checked condition.
+Trace the relevant creation, mutation, and observation paths. Check stale snapshots, shared mutable aliases, competing writers, and invalid transitions. A check followed later by a write can allow another actor to invalidate the checked condition. This is a time-of-check to time-of-use race (TOCTOU). A buyer reads the stock and releases the lock. Another buyer takes the last item before the first reacquires the lock. The first buyer now relies on stale information even if every memory access was synchronized.
 
 For a multi-effect operation, identify what has completed at each failure point and what the caller learns. A database transaction covers its actual transactional resources. Remote calls and messages need their own confirmed completion semantics.
 

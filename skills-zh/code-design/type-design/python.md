@@ -60,7 +60,7 @@ else:
 | `name: str \| UnsetType = UNSET` | `UNSET` | 报错 | 原值 |
 | `name: str \| None \| UnsetType = UNSET` | `UNSET` | `None` | 原值 |
 
-可空字段也可以是必填字段。省略和清空的效果相同时，默认值可以用 `None`。后续操作仍需知道发送者是否提供过字段时，才用哨兵。若在调用 `apply` 前把 `UNSET` 归一成 `None`，这项区别又会消失。
+可省略性（Optionality）决定键能否缺失，可空性（Nullability）决定提供的值能否是 `None`。第一行要求提供键，允许值为空。省略和清空的效果相同时，默认值可以用 `None`。后续操作仍需知道发送者是否提供过字段时，才用哨兵。若在调用 `apply` 前把 `UNSET` 归一成 `None`，这项区别又会消失。
 
 在第一个程序里试 `decode(b'{"nickanme":"Ali"}')`。拼错的键默认会被忽略，结果与 `Update()` 相同。若写入者需要知道拼写有误，给 `Update` 加上 `forbid_unknown_fields=True` 再试。需要兼容新版生产者额外字段的读取方，可能更适合默认行为。空更新是否合法另行决定。即使拒绝未知字段，这里的 `{}` 仍可解码。
 
@@ -122,7 +122,7 @@ else:
     raise AssertionError("negative count accepted")
 ```
 
-`first` 保留元素类型。空序列会抛出 `IndexError`。`total` 只需读取计数。符合 [Protocol](https://typing.python.org/en/latest/spec/protocol.html) 的实现可以独立定义。加一行 `total([Missing(UserId(7))])`，观察检查器怎样报告能力缺失。给 `describe` 的参数联合加一种情形，观察 `assert_never` 如何暴露遗漏。运行时协议检查只检查成员是否存在。
+`first` 用同一份实现处理不同的元素类型，签名里的 `T` 把输入元素类型传到返回值。这是参数多态（Parametric Polymorphism）。空序列会抛出 `IndexError`。`total` 只需读取计数。[Protocol](https://typing.python.org/en/latest/spec/protocol.html) 使用结构子类型（Structural Subtyping）：独立定义的类只要提供类型相符的成员，就能满足协议。加一行 `total([Missing(UserId(7))])`，观察检查器怎样报告能力缺失。给 `describe` 的参数联合加一种情形，观察 `assert_never` 如何暴露遗漏。运行时协议检查只检查成员是否存在。
 
 ## 区分角色和值域
 

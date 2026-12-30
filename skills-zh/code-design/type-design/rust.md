@@ -123,7 +123,7 @@ match config.backend {
 }
 ```
 
-选择发生在运行时。进入各分支后，`run` 的 `S` 都是具体类型，仍可静态分发。整个操作可以在一个分支内完成时，把选择留在[组装位置](../design-principles/dependency-inversion.md)。
+选择发生在运行时。每个分支都给出具体的 `S`。Rust 编译器用这些类型实例化 `run`，这个过程叫单态化（Monomorphization）。各分支内调用的实现可以在编译期确定，这叫静态分发（Static Dispatch）。整个操作可以在一个分支内完成时，把选择留在[组装位置](../design-principles/dependency-inversion.md)。
 
 改变一条要求：分支结束后，同一个服务还得持有选中的实现。候选集合封闭时，可以让枚举持有各实现，通过匹配分派。增加变体时能找出需要考虑它的地方。若一个集合还要容纳外部独立提供的实现，且 trait 支持动态分发，可以用 `Box<dyn Storage>` 持有，或用 `&dyn Storage` 借用。不同 `S` 对应不同的 `Service<S>` 具体类型。放进同一集合需要共同的表示。
 

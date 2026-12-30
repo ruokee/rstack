@@ -2,12 +2,12 @@
 name: code-design
 description: Use to design or refactor code, model types and states, define interfaces, choose physical data layouts, diagnose structural issues, or plan cutovers within an agreed migration scope.
 metadata:
-  version: "1.0.8"
+  version: "1.0.9"
 ---
 
 # Code design
 
-Judge a design at the point of use. What must someone know, remember, check, or keep in sync to make a correct call or change a rule? Give that work to the smallest part of the program that can do it reliably. Count the work it adds for implementers and at runtime too.
+Judge a design at the point of use. What must someone know, remember, check, or keep in sync to make a correct call or change a rule? Give that work to the smallest part of the program that can do it reliably. Count the work it adds for implementers and at runtime too. Use the [glossary](./glossary.md) to find the name of a technique or distinguish an alias, a new type, and a value constraint.
 
 ## Start with a call
 
