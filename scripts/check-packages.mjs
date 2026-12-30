@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
 import * as markdownPlugin from "prettier/plugins/markdown";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -264,6 +265,23 @@ function checkSkillUri(language, file, line, target) {
   }
 }
 
+function checkKeywords(directory) {
+  const file = `${directory}/keywords.yaml`;
+  const source = path.join(repoRoot, file);
+  if (!fs.existsSync(source)) return;
+  const content = fs.readFileSync(source, "utf8");
+  let keywords;
+  try {
+    keywords = parse(content)?.keywords;
+  } catch (error) {
+    report(file, null, "invalid keyword file", error.message, "valid YAML");
+    return;
+  }
+  if (!Array.isArray(keywords) || keywords.some((word) => typeof word !== "string" || !word.trim())) {
+    report(file, null, "invalid keywords", JSON.stringify(keywords), "a list of nonblank strings");
+  }
+}
+
 function checkPackages() {
   const packageInfo = new Map();
 
@@ -274,6 +292,7 @@ function checkPackages() {
     for (const name of names) {
       stats.packages += 1;
       const directory = `${language.root}/${name}`;
+      checkKeywords(directory);
       const skillFile = `${directory}/SKILL.md`;
       const absoluteSkillFile = path.join(repoRoot, skillFile);
       const info = { language, name, directory, skillFile, frontmatter: null };

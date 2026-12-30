@@ -2,7 +2,7 @@
 name: code-design
 description: Use to design or refactor code, model types and states, define interfaces, choose physical data layouts, diagnose structural issues, or plan cutovers within an agreed migration scope.
 metadata:
-  version: "1.0.9"
+  version: "1.0.10"
 ---
 
 # Code design

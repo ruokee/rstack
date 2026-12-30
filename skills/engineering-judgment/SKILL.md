@@ -2,7 +2,7 @@
 name: engineering-judgment
 description: Use when deciding whether an engineering measure is warranted, how far to take it, or when to adopt, defer, or reverse it. Also use to assess proposals, compare alternatives, revisit decisions, or explain and apply engineering principles.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Engineering judgment

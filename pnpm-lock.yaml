@@ -29,6 +29,9 @@ importers:
       simple-git-hooks:
         specifier: ^2.14.0
         version: 2.14.0
+      yaml:
+        specifier: 2.9.0
+        version: 2.9.0
 
 packages:
 

@@ -2,7 +2,7 @@
 name: verification-engineering
 description: 需要决定验证什么、设计场景或探针、判断证据是否充分，或建设、审计、精简验证方法和验证地图时使用。日常运行已有检查时直接遵循操作说明。
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # 验证工程

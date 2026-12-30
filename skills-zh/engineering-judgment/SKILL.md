@@ -2,7 +2,7 @@
 name: engineering-judgment
 description: 判断一项工程措施是否必要、做到什么程度、何时采用或撤销时使用。也用于审视工程建议、寻找替代、比较取舍、重审已有决定，以及解释或应用具体工程原则。
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # 工程判断

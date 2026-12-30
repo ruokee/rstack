@@ -18,6 +18,8 @@ Skill 分类、触发方式、个人适配及项目适配随具体收录项逐�
 
 部分 Skill 在 `SKILL.md` 中链接到同目录的 `glossary.md`。需要查阅中英文术语或辨别相近概念时，可打开这份术语表。
 
+支持关键词推荐的宿主还可以读取 `SKILL.md` 同级的可选文件 `keywords.yaml`。例如，`keywords: [Shotgun Surgery, 霰弹式修改]` 可让任一语言版本提供这两个检索词。从实际请求中挑选辨识度高的词，按需分别列出不同拼写。匹配方式和推荐形式由宿主决定。常规自动发现仍使用名称和描述。
+
 ### 通用
 
 - [thinking-method](./skills-zh/thinking-method/SKILL.md)：为当前问题选择或组合机制解释、原因分析、类比、讨论、建模、第一性原理、假设和元认知八种方法。将重要假设写入当前活动的文档，用于计划、复盘、诊断或情境推演。
@@ -104,7 +106,7 @@ pnpm install --frozen-lockfile
 pnpm hooks:install
 ```
 
-- `pnpm check` 检查正式 Skill 包和文件格式。它核对 `skills/` 与 `skills-zh/` 的包配对、目录名与 `SKILL.md` 中的 `name` 是否一致、双语版本是否相同、包内相对链接和跨包 `skill://` 目标能否解析（包括可选实验包），以及两份 README 是否列出全部正式包。
+- `pnpm check` 检查正式 Skill 包和文件格式。它核对 `skills/` 与 `skills-zh/` 的包配对、目录名与 `SKILL.md` 中的 `name` 是否一致、双语版本是否相同、包内相对链接和跨包 `skill://` 目标能否解析（包括可选实验包），以及两份 README 是否列出全部正式包。 还会检查可选文件 `keywords.yaml` 的 `keywords` 字段是否为非空白字符串组成的列表。
 - `pnpm docs:format` 格式化 Markdown。
 - `pnpm docs:lint` 检查 Markdown 格式。
 - pre-commit 钩子会自动格式化暂存文件。

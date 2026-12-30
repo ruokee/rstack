@@ -15,7 +15,8 @@
     "prettier": "^3.9.6",
     "prettier-plugin-markdown-table-layout": "github:ruokee/prettier-plugin-markdown-table-layout#v0.1.1",
     "prettier-plugin-zhfmt": "^0.1.1",
-    "simple-git-hooks": "^2.14.0"
+    "simple-git-hooks": "^2.14.0",
+    "yaml": "2.9.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged",

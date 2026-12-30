@@ -2,7 +2,7 @@
 name: verification-engineering
 description: Use to decide what to verify, design scenarios or probes, judge whether evidence is sufficient, or build, audit, and prune verification methods and maps. Follow an established check directly for routine runs.
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # Verification engineering

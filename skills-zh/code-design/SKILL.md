@@ -2,7 +2,7 @@
 name: code-design
 description: 设计或重构代码、设计类型和状态表示、定义接口、选择数据的物理布局、诊断结构问题、在既定迁移范围内规划切换时使用。
 metadata:
-  version: "1.0.9"
+  version: "1.0.10"
 ---
 
 # 代码设计

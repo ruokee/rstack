@@ -18,6 +18,8 @@ For the recommended setup, install all Skills from one directory: `./skills/` fo
 
 Some Skills link to a `glossary.md` alongside `SKILL.md`. Use it to look up English and Chinese terms or to tell related concepts apart.
 
+A Skill may also ship `keywords.yaml` next to `SKILL.md` for hosts that suggest Skills by keyword. For example, `keywords: [Shotgun Surgery, 霰弹式修改]` makes both phrases available in either language package. Pick distinctive phrases from real requests. List spelling variants separately. The host decides how to match and present them. Normal discovery still uses the name and description.
+
 ### General
 
 - [thinking-method](./skills/thinking-method/SKILL.md): Choose or combine eight methods for the question at hand: how, why, analogy, discussion, modeling, first-principle reasoning, hypothesis, and metacognition. Make important assumptions explicit in the current activity's document, then use them for planning, reflection, diagnosis, or hypothetical reasoning.
@@ -104,7 +106,7 @@ pnpm install --frozen-lockfile
 pnpm hooks:install
 ```
 
-- `pnpm check` checks formal Skill packages and file formatting. It verifies that `skills/` and `skills-zh/` contain matching packages, that each directory name matches the `name` in `SKILL.md`, that both language versions match, that package-relative links and `skill://` targets resolve (including optional experimental packages), and that both READMEs list every formal package.
+- `pnpm check` checks formal Skill packages and file formatting. It verifies that `skills/` and `skills-zh/` contain matching packages, that each directory name matches the `name` in `SKILL.md`, that both language versions match, that package-relative links and `skill://` targets resolve (including optional experimental packages), and that both READMEs list every formal package. It also checks that optional `keywords.yaml` files declare `keywords` as a list of nonblank strings.
 - `pnpm docs:format` formats Markdown.
 - `pnpm docs:lint` checks Markdown formatting.
 - The pre-commit hook automatically formats staged files.
